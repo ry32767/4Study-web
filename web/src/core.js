@@ -90,7 +90,9 @@ export function dueFor(question, attempts) {
 }
 export function selectDaily(questions, attempts, day = jstDay(), budget = 20) {
   const versions = new Map();
-  for (const q of questions.filter((q) => q.status === "verified")) {
+  for (const q of questions.filter(
+    (q) => q.status === "verified" && q.answer_format !== "memory",
+  )) {
     if (!versions.has(q.id) || versions.get(q.id).version < q.version)
       versions.set(q.id, q);
   }
@@ -151,20 +153,18 @@ export function validateQuestions(input) {
       fields.some((f) => typeof q[f] !== "string" || q[f].length > 20000) ||
       !/^[\w-]{1,100}$/.test(q.id) ||
       !q.subject.trim() ||
-      !q.unit.trim() ||
-      !q.prompt.trim() ||
-      !q.answer.trim()
+      !q.unit.trim()
     )
       throw new Error("問題の必須項目が不足しています。");
     if (
       !Number.isInteger(q.version) ||
       q.version < 1 ||
-      !Number.isFinite(q.max_points) ||
-      q.max_points <= 0 ||
-      q.max_points > 1000 ||
-      !Number.isInteger(q.minutes) ||
-      q.minutes < 1 ||
-      q.minutes > 120
+      (q.max_points != null &&
+        (!Number.isFinite(q.max_points) ||
+          q.max_points <= 0 ||
+          q.max_points > 1000)) ||
+      (q.minutes != null &&
+        (!Number.isInteger(q.minutes) || q.minutes < 1 || q.minutes > 120))
     )
       throw new Error("版・配点・目安時間が不正です。");
     if (
@@ -185,6 +185,53 @@ export function validateQuestions(input) {
     const original_result = q.original_result ?? "unknown";
     const source_question = q.source_question ?? "";
     const source_fidelity = q.source_fidelity ?? "unverified";
+    if (
+      (!q.prompt.trim() ||
+        !q.answer.trim() ||
+        q.max_points == null ||
+        q.minutes == null) &&
+      (q.status !== "needs_review" ||
+        !q.source_id.trim() ||
+        !q.source_page.trim() ||
+        !source_question.trim())
+    )
+      throw new Error(
+        "出題には確認済み本文・答え・配点・時間が必要です。仮登録には出典と問題番号を入力してください。",
+      );
+    const answer_format = q.answer_format ?? "written";
+    const context_ref = q.context_ref ?? "";
+    const shared_context = q.shared_context ?? {};
+    if (
+      !["written", "short", "memory"].includes(answer_format) ||
+      (answer_format === "short" && q.answer.length > 200) ||
+      typeof context_ref !== "string" ||
+      (context_ref &&
+        (!/^[\w-]{1,100}@[1-9]\d*$/.test(context_ref) ||
+          context_ref === keyOf(q))) ||
+      typeof shared_context !== "object" ||
+      Array.isArray(shared_context) ||
+      Object.keys(shared_context).some(
+        (k) => !["text", "figure", "alt"].includes(k),
+      ) ||
+      (shared_context.text !== undefined &&
+        (typeof shared_context.text !== "string" ||
+          shared_context.text.length > 20000)) ||
+      (shared_context.alt !== undefined &&
+        (typeof shared_context.alt !== "string" ||
+          shared_context.alt.length > 200)) ||
+      (shared_context.figure !== undefined &&
+        (typeof shared_context.figure !== "string" ||
+          shared_context.figure.length > 750000 ||
+          !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(
+            shared_context.figure,
+          ))) ||
+      (Object.keys(shared_context).length > 0 &&
+        !shared_context.text?.trim() &&
+        !shared_context.figure)
+    )
+      throw new Error(
+        "回答形式、共通本文、図、共通の出典参照を確認してください。",
+      );
     if (
       !["exact", "adapted", "unverified"].includes(source_fidelity) ||
       (source_fidelity === "exact" &&
@@ -255,6 +302,9 @@ export function validateQuestions(input) {
             original_result,
             source_question,
             source_fidelity,
+            answer_format,
+            context_ref,
+            shared_context,
           }),
         ),
     );

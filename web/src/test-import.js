@@ -18,7 +18,15 @@ const fields = [
   "supersedes",
 ];
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const clean = (row) => Object.fromEntries(fields.map((key) => [key, row[key]]));
+const clean = (row) => ({
+  ...Object.fromEntries(fields.map((key) => [key, row[key]])),
+  series: row.series ?? "",
+  deviation: row.deviation ?? null,
+  deviation_source: row.deviation_source ?? "",
+  answer_source_id: row.answer_source_id ?? "",
+  solution_source_id: row.solution_source_id ?? "",
+  grading_source_id: row.grading_source_id ?? "",
+});
 
 // Validate the complete batch before the first write; owner IDs are never imported.
 export function prepareTests(input, existing = []) {

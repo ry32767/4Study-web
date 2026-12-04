@@ -41,6 +41,9 @@ test("import unknown-date test, show all-time chart, and reimport without duplic
   await page
     .getByRole("button", { name: "テスト記録を取り込む", exact: true })
     .click();
+  await expect(page.locator("#notice")).toContainText(
+    "1件のテスト記録を追加しました",
+  );
   await page.locator("#test-record-file").setInputFiles(file);
   await expect(page.locator("#test-import-preview")).toContainText("0件追加");
   await page.getByRole("button", { name: "テストの記録", exact: true }).click();

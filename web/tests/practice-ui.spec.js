@@ -58,36 +58,31 @@ for (const width of [1440, 390]) {
     await page.getByRole("button", { name: "この問題を覚える" }).click();
     const card = page.locator(".memory-card").first();
     const flip = card.locator(".sticky-answer").first();
-    await expect(card.locator(".revealed-answer").first()).toBeHidden();
-    await expect(
-      card.getByRole("button", { name: "間違えた ＋1" }).first(),
-    ).toBeDisabled();
+    const record = page.locator(".memory-record");
+    const plus = record.getByRole("button", { name: "間違えた ＋1" });
+    await expect(record).toHaveCount(0);
+    const original = await flip.boundingBox();
     await flip.focus();
     await page.keyboard.press("Enter");
-    await expect(card.locator(".revealed-answer").first()).toBeVisible();
-    await expect(flip).toHaveAttribute("aria-label", /答え：.*押すと隠す/);
-    await card.getByRole("button", { name: "間違えた ＋1" }).first().click();
-    await expect(card.locator(".recall-count").first()).toHaveText(
-      "間違えた回数：1回",
-    );
-    await expect(
-      card.getByRole("button", { name: "間違えた ＋1" }).first(),
-    ).toBeDisabled();
+    await expect(flip).toHaveAttribute("aria-expanded", "true");
+    await expect(record).toHaveCount(1);
+    await plus.click();
+    await expect(flip.locator(".memory-count")).toHaveText("1");
+    await expect(plus).toBeDisabled();
     await flip.click();
     await flip.click();
-    await card.getByRole("button", { name: "覚えていた" }).first().click();
-    await expect(card.locator(".recall-count").first()).toHaveText(
-      "間違えた回数：1回",
-    );
+    await expect(plus).toBeDisabled();
+    await record.getByRole("button", { name: "−1" }).click();
+    await expect(flip.locator(".memory-count")).toHaveCount(0);
+    await plus.click();
+    await page.getByRole("button", { name: "新しい復習" }).click();
     await flip.click();
-    await flip.click();
-    await card.getByRole("button", { name: "間違えた ＋1" }).first().click();
-    await expect(card.locator(".recall-count").first()).toHaveText(
-      "間違えた回数：2回",
-    );
-    await flip.click();
+    await plus.click();
+    await expect(flip.locator(".memory-count")).toHaveText("2");
+    expect((await flip.boundingBox()).width).toBe(original.width);
+    await expect(record).toHaveCount(1);
     await page.screenshot({
-      path: testInfo.outputPath(`memory-${width}.png`),
+      path: testInfo.outputPath("memory-" + width + ".png"),
       fullPage: true,
     });
     expect(
@@ -101,13 +96,11 @@ for (const width of [1440, 390]) {
       .getByRole("button", { name: "覚える", exact: true })
       .first()
       .click();
-    await page.getByLabel("暗記で間違えた印がある問題だけ").check();
-    await expect(page.locator(".recall-count").first()).toHaveText(
-      "間違えた回数：2回",
-    );
-    await expect(page.locator(".recall-count").nth(1)).toHaveText(
-      "間違えた回数：0回",
-    );
+    await page
+      .getByLabel("暗記ワークシート")
+      .selectOption("source:" + samples[4].source_id);
+    await page.getByLabel("間違えた箇所のある範囲").check();
+    await expect(page.locator(".memory-count")).toHaveText("2");
     const data = await page.evaluate(() =>
       JSON.parse(
         localStorage.getItem(
@@ -115,7 +108,7 @@ for (const width of [1440, 390]) {
         ),
       ),
     );
-    expect(data.recall_events).toHaveLength(3);
+    expect(data.recall_events).toHaveLength(4);
     expect(data.attempts).toHaveLength(2);
     expect(data.attempts[1].response).toBe(samples[4].choices[1]);
     expect(errors).toEqual([]);
@@ -155,17 +148,20 @@ for (const width of [1440, 390]) {
       .getByRole("button", { name: "覚える", exact: true })
       .first()
       .click();
+    await page.getByText("教科・教材の絞り込み", { exact: true }).click();
     await page.locator("#subject").selectOption("論理表現");
     await expect(page.locator(".recall-line")).toHaveCount(2);
     await page.locator(".sticky-answer").first().click();
-    await expect(
-      page.locator(".sticky-answer .revealed-answer").first(),
-    ).toBeVisible();
-    await page.getByRole("button", { name: "すべて隠す" }).click();
-    await expect(page.locator(".revealed-answer").first()).toBeHidden();
-    await expect(
-      page.getByRole("button", { name: "間違えた ＋1" }).first(),
-    ).toBeDisabled();
+    await expect(page.locator(".sticky-answer").first()).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await page.getByRole("button", { name: "付箋をすべて戻す" }).click();
+    await expect(page.locator(".sticky-answer").first()).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    await expect(page.locator(".memory-record")).toHaveCount(0);
     await page.screenshot({
       path: testInfo.outputPath(`worksheet-${width}.png`),
       fullPage: true,

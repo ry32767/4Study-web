@@ -71,7 +71,24 @@ test("migration, RLS, immutable versions, corrections, idempotency and daily RPC
         "utf8",
       ),
     );
+    await db.exec(
+      await readFile(
+        new URL(
+          "../../supabase/migrations/20261204140144_study_workbench.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
     await db.exec("set role anon");
+    await assert.rejects(
+      db.query("select * from public.study_records"),
+      /permission denied/,
+    );
+    await assert.rejects(
+      db.query("select public.request_classroom(false)"),
+      /permission denied/,
+    );
     await assert.rejects(
       db.query("select * from public.recall_events"),
       /permission denied/,
@@ -95,6 +112,78 @@ test("migration, RLS, immutable versions, corrections, idempotency and daily RPC
     await db.query("select public.import_questions($1::jsonb)", [
       JSON.stringify(normalized),
     ]);
+    const revInsert =
+      "insert into public.study_records(user_id,id,kind,record_key,revision,payload) values($1,$2,'plan','day:2026-12-04',$3,'{}') on conflict(user_id,id) do nothing";
+    const rev = "77777777-7777-4777-8777-777777777777";
+    await db.query(revInsert, [first, rev, 1]);
+    await db.query(revInsert, [first, rev, 1]);
+    await assert.rejects(
+      db.query(revInsert, [first, second, 1]),
+      /revision conflict/,
+    );
+    await assert.rejects(
+      db.query(revInsert, [second, rev, 1]),
+      /Invalid study owner/,
+    );
+    await assert.rejects(
+      db.query("update public.study_records set revision=2"),
+      /permission denied/,
+    );
+    const before = (
+      await db.query("select (public.request_classroom(false)).id")
+    ).rows[0];
+    const manual = (
+      await db.query("select (public.request_classroom(true)).id")
+    ).rows[0];
+    assert.deepEqual(before, manual);
+    await db.query(
+      "update public.classroom_requests set status='failed' where id=$1",
+      [before.id],
+    );
+    assert.deepEqual(
+      (await db.query("select (public.request_classroom(false)).id")).rows[0],
+      before,
+    );
+    assert.notDeepEqual(
+      (await db.query("select (public.request_classroom(true)).id")).rows[0],
+      before,
+    );
+    await db.exec(`set request.jwt.claim.sub = '${second}'`);
+    assert.equal(
+      (await db.query("select * from public.study_records")).rows.length,
+      0,
+    );
+    assert.equal(
+      (await db.query("select * from public.classroom_requests")).rows.length,
+      0,
+    );
+    await db.exec(`set request.jwt.claim.sub = '${first}'`);
+    const sessionInsert =
+      "insert into public.recall_events(user_id,id,question_id,question_version,blank_id,occurred_at,result,session_id,supersedes) values($1,$2,$3,1,$4,'2026-05-01T00:00:00Z',$5,$6,$7) on conflict(user_id,id) do nothing";
+    const session = "44444444-4444-4444-8444-444444444444";
+    const mark = "55555555-5555-4555-8555-555555555555";
+    const undo = "66666666-6666-4666-8666-666666666666";
+    const args = (id, type, previous = null) => [
+      first,
+      id,
+      samples[4].id,
+      samples[4].blanks[0].id,
+      type,
+      session,
+      previous,
+    ];
+    await db.query("begin");
+    await db.query(sessionInsert, args(mark, "wrong"));
+    await db.query(sessionInsert, args(mark, "wrong"));
+    await db.query("savepoint duplicate");
+    await assert.rejects(
+      db.query(sessionInsert, args(rev, "wrong")),
+      /Recall session conflict/,
+    );
+    await db.query("rollback to duplicate");
+    await db.query(sessionInsert, args(undo, "undo", mark));
+    await db.query(sessionInsert, args(rev, "wrong"));
+    await db.query("rollback");
     await db.query("select public.import_questions($1::jsonb)", [
       JSON.stringify(normalized),
     ]);

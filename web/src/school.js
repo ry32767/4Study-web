@@ -101,7 +101,7 @@ export function schoolSummary(
       const label = dimension(t.subject, t.course, t.exam_title);
       if (label === null) continue;
       ensure(label);
-      if (t.score === null) continue;
+      if (t.score === null || t.max_points == null) continue;
       if (t.taken_on ? !within(`${t.taken_on}T00:00:00+09:00`) : days !== 0)
         continue;
       add(
@@ -159,6 +159,9 @@ export function validateTest(row) {
     !text("course", 100, true) ||
     !text("source_id", 200) ||
     !text("analysis_id", 200) ||
+    ["answer_source_id", "solution_source_id", "grading_source_id"].some(
+      (field) => row[field] !== undefined && !text(field, 200),
+    ) ||
     !text("memo", 4000)
   )
     throw new Error("テスト名・教科・科目・記録項目を確認してください。");
@@ -179,17 +182,18 @@ export function validateTest(row) {
   if (!["midterm", "final", "quiz", "mock", "other"].includes(row.exam_kind))
     throw new Error("テスト種別が不正です。");
   if (
-    !Number.isFinite(row.max_points) ||
-    row.max_points <= 0 ||
-    row.max_points > 10000 ||
+    (row.max_points !== null &&
+      (!Number.isFinite(row.max_points) ||
+        row.max_points <= 0 ||
+        row.max_points > 10000)) ||
     (row.score !== null &&
       (!Number.isFinite(row.score) ||
         row.score < 0 ||
-        row.score > row.max_points)) ||
+        row.score > (row.max_points ?? 10000))) ||
     (row.average !== null &&
       (!Number.isFinite(row.average) ||
         row.average < 0 ||
-        row.average > row.max_points))
+        row.average > (row.max_points ?? 10000)))
   )
     throw new Error("得点・平均点は満点の範囲で記録してください。");
   if (
@@ -201,6 +205,17 @@ export function validateTest(row) {
       row.rank > row.participants)
   )
     throw new Error("順位・受験者数を確認してください。");
+  if (
+    (row.series !== undefined && !text("series", 200)) ||
+    (row.deviation_source !== undefined && !text("deviation_source", 200)) ||
+    (row.deviation != null &&
+      (!Number.isFinite(row.deviation) ||
+        row.deviation < 0 ||
+        row.deviation > 150 ||
+        !row.series?.trim() ||
+        !row.deviation_source?.trim()))
+  )
+    throw new Error("偏差値には模試・テスト系列名と出典を入力してください。");
   if (
     SCHOOL.some((g) => g.label === row.subject) &&
     schoolGroup(row.subject, row.course) !== row.subject

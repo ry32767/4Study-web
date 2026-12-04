@@ -36,6 +36,7 @@ for (const width of [1440, 390]) {
     await page.getByLabel("テスト名", { exact: true }).fill("合成・2学期中間");
     await page.locator("dialog select[name=subject]").selectOption("数CIII");
     await page.getByLabel("学校の科目名").fill("数CIII");
+    await page.getByLabel("満点（任意）").fill("100");
     await page.getByLabel("得点（空欄は未採点）").fill("101");
     await page.getByRole("button", { name: "テスト結果を保存" }).click();
     await expect(page.getByRole("alert")).toContainText("満点");

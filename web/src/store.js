@@ -1,13 +1,37 @@
 import { createClient } from "@supabase/supabase-js";
 import { samples } from "./sample.js";
 import { SCHEMA_VERSION, selectDaily, validateQuestions } from "./core.js";
+import { latestRecords } from "./planner.js";
+import { validateTest } from "./school.js";
 
 const DEMO_USER = "00000000-0000-4000-8000-000000000000";
 const env = import.meta.env || {};
+export const localEnabled = !!env.DEV && env.VITE_STUDY_MODE !== "cloud";
 export const client =
-  env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY
-    ? createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY)
+  !localEnabled && env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY
+    ? createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, {
+        global: {
+          fetch: (input, options) =>
+            fetch(input, {
+              ...options,
+              signal: options?.signal
+                ? AbortSignal.any([options.signal, AbortSignal.timeout(12000)])
+                : AbortSignal.timeout(12000),
+            }),
+        },
+      })
     : null;
+const LOCAL_USER = "00000000-0000-4000-8000-000000000001";
+const tables = [
+  "questions",
+  "attempts",
+  "activities",
+  "daily_sets",
+  "test_results",
+  "recall_events",
+  "study_records",
+];
+const empty = () => Object.fromEntries(tables.map((table) => [table, []]));
 function read(key, fallback) {
   const text = localStorage.getItem(key);
   if (text === null) return fallback;
@@ -20,25 +44,28 @@ function read(key, fallback) {
   }
 }
 export class Store {
-  constructor(user = null, connection = client) {
+  constructor(user = null, connection = client, local = false) {
     this.user = user;
     this.connection = connection;
-    this.owner = user?.id || DEMO_USER;
+    this.local = local;
+    this.owner = user?.id || (local ? LOCAL_USER : DEMO_USER);
     this.prefix = `four-study:v1:${connection ? new URL(connection.supabaseUrl).hostname : "local"}:${this.owner}`;
-    this.data = {
-      questions: [],
-      attempts: [],
-      activities: [],
-      daily_sets: [],
-      test_results: [],
-      recall_events: [],
-    };
+    this.data = empty();
   }
   get demo() {
+    return !this.user && !this.local;
+  }
+  get onDevice() {
     return !this.user;
   }
   get pending() {
-    return this.demo ? [] : read(`${this.prefix}:queue`, []);
+    return this.onDevice ? [] : read(`${this.prefix}:queue`, []);
+  }
+  get conflicts() {
+    return this.onDevice ? [] : read(`${this.prefix}:conflicts`, []);
+  }
+  privateValue(key, fallback) {
+    return read(`${this.prefix}:${key}`, fallback);
   }
   write(key, value) {
     localStorage.setItem(`${this.prefix}:${key}`, JSON.stringify(value));
@@ -52,27 +79,15 @@ export class Store {
     return navigator.locks.request(this.prefix, task);
   }
   async load() {
-    if (this.demo) {
-      this.data = read(`${this.prefix}:demo`, {
-        questions: samples,
-        attempts: [],
-        activities: [],
-        daily_sets: [],
-        test_results: [],
-      });
-      this.data.test_results ??= [];
-      this.data.recall_events ??= [];
+    if (this.onDevice) {
+      this.data = {
+        ...empty(),
+        questions: this.demo ? samples : [],
+        ...this.privateValue("demo", {}),
+      };
       return;
     }
     // No cloud data cache: a signed-out/shared browser must not display previous user's data.
-    const tables = [
-      "questions",
-      "attempts",
-      "activities",
-      "daily_sets",
-      "test_results",
-      "recall_events",
-    ];
     const rows = await Promise.all(
       tables.map(async (table) => {
         let all = [],
@@ -105,7 +120,8 @@ export class Store {
     tables.forEach((t, i) => {
       this.data[t] = rows[i];
     });
-    for (const item of this.pending) this.merge(item.table, item.row);
+    for (const item of this.pending)
+      for (const row of item.rows ?? [item.row]) this.merge(item.table, row);
   }
   merge(table, row) {
     if (!this.data[table].some((r) => r.id === row.id))
@@ -115,48 +131,176 @@ export class Store {
     this.write("demo", this.data);
   }
   async record(table, row) {
-    const owned = { ...row, user_id: this.owner };
-    if (this.demo) {
-      const next = { ...this.data, [table]: [...this.data[table], owned] };
-      this.write("demo", next);
-      this.data = next;
-      return;
-    }
-    if (!this.demo) {
-      await this.lock(() => {
+    return this.recordBatch(table, [row]);
+  }
+  async recordBatch(table, rows) {
+    if (!rows.length) return;
+    const owned = rows.map((row) => ({ ...row, user_id: this.owner }));
+    await this.lock(() => {
+      if (this.onDevice) {
+        const latest = this.privateValue("demo", this.data);
+        const existing = latest[table] ?? [];
+        for (const row of owned) {
+          if (table === "study_records") {
+            const previous = latestRecords(existing, row.kind).find(
+              (r) => r.record_key === row.record_key,
+            );
+            if (row.revision !== (previous?.revision ?? 0) + 1)
+              throw new Error(
+                "別のタブで更新されました。再読み込みして変更内容を確認してください。",
+              );
+          }
+          if (table === "recall_events" && row.session_id) {
+            const prior = existing.filter(
+              (r) =>
+                r.session_id === row.session_id &&
+                r.question_id === row.question_id &&
+                r.question_version === row.question_version &&
+                r.blank_id === row.blank_id,
+            );
+            const active = prior.find(
+              (r) =>
+                r.result === "wrong" &&
+                !prior.some((undo) => undo.supersedes === r.id),
+            );
+            if (
+              (row.result === "wrong" && active) ||
+              (row.result === "undo" && active?.id !== row.supersedes)
+            )
+              throw new Error(
+                "別のタブで記録が変更されました。再読み込みしてください。",
+              );
+          }
+        }
+        const next = {
+          ...this.data,
+          ...latest,
+          [table]: [
+            ...existing,
+            ...owned.filter((r) => !existing.some((e) => e.id === r.id)),
+          ],
+        };
+        this.write("demo", next);
+        this.data = next;
+      } else {
         const queue = this.pending;
-        queue.push({ table, row: owned });
-        this.write("queue", queue); // Persist before showing success; storage failure leaves UI unsaved.
-      });
-    }
-    this.merge(table, owned);
+        queue.push({ table, rows: owned });
+        this.write("queue", queue);
+        for (const row of owned) this.merge(table, row);
+      }
+    });
     await this.flush();
   }
   async flush() {
-    if (this.demo) return;
+    if (this.onDevice) return;
+    let conflict = false;
     await this.lock(async () => {
       for (const item of this.pending) {
+        const rows = item.rows ?? [item.row];
         const { error } = await this.connection
           .from(item.table)
-          .upsert(item.row, {
+          .upsert(rows.length === 1 ? rows[0] : rows, {
             onConflict: "user_id,id",
             ignoreDuplicates: true,
           });
+        const ids = new Set(rows.map((row) => row.id));
+        const remove = () =>
+          this.write(
+            "queue",
+            this.pending.filter(
+              (p) =>
+                p.table !== item.table || !ids.has((p.rows ?? [p.row])[0].id),
+            ),
+          );
+        if (
+          error?.code === "23505" &&
+          ["study_records", "recall_events"].includes(item.table)
+        ) {
+          this.write("conflicts", [
+            ...this.conflicts,
+            { table: item.table, rows },
+          ]);
+          this.data[item.table] = this.data[item.table].filter(
+            (r) => !ids.has(r.id),
+          );
+          remove();
+          conflict = true;
+          continue;
+        }
         if (error)
           throw new Error(
             "端末には記録済みです。未同期のため、接続後に「同期」を押してください。",
           );
-        this.write(
-          "queue",
-          this.pending.filter((p) => p.row.id !== item.row.id),
-        );
+        remove();
       }
     });
+    if (conflict) {
+      await this.load();
+      throw new Error(
+        "別端末の更新を取り込みました。変更案を見直してください。競合した入力は設定から書き出せます。",
+      );
+    }
+  }
+  async saveStudy(kind, record_key, payload, base) {
+    const previous = latestRecords(this.data.study_records, kind).find(
+      (r) => r.record_key === record_key,
+    );
+    const revision = previous?.revision ?? 0;
+    if (base !== undefined && base !== revision)
+      throw new Error("計画の版が変わりました。差分を再確認してください。");
+    const row = {
+      id: crypto.randomUUID(),
+      kind,
+      record_key,
+      revision: revision + 1,
+      payload,
+      created_at: new Date().toISOString(),
+    };
+    try {
+      await this.record("study_records", row);
+    } catch (error) {
+      if (
+        !this.pending.some(
+          (item) =>
+            item.table === "study_records" &&
+            (item.rows ?? [item.row]).some((pending) => pending.id === row.id),
+        )
+      )
+        throw error;
+    }
+    return row;
+  }
+  async classroomStatus(manual = null) {
+    if (this.onDevice) return [];
+    if (manual !== null) {
+      const { error } = await this.connection.rpc("request_classroom", {
+        p_manual: manual,
+      });
+      if (error)
+        throw new Error(
+          "Classroomの更新を依頼できませんでした。接続を確認してください。",
+        );
+    }
+    const table = this.connection.from("classroom_requests");
+    const { data, error } = await table
+      .select("*")
+      .eq("user_id", this.owner)
+      .order("requested_at", { ascending: false })
+      .limit(1);
+    const success = await table
+      .select("*")
+      .eq("user_id", this.owner)
+      .eq("status", "success")
+      .order("finished_at", { ascending: false })
+      .limit(1);
+    if (error || success.error)
+      throw new Error("Classroomの更新状況を取得できませんでした。");
+    return [...data, ...success.data];
   }
   async plan(day, budget) {
     let plan = this.data.daily_sets.find((p) => p.day === day);
     if (plan) return plan;
-    if (this.demo) {
+    if (this.onDevice) {
       plan = {
         ...selectDaily(this.data.questions, this.data.attempts, day, budget),
         user_id: this.owner,
@@ -178,7 +322,18 @@ export class Store {
   }
   async importQuestions(input) {
     const rows = validateQuestions(input);
-    if (this.demo) {
+    const contexts = new Map(
+      [...this.data.questions, ...rows].map((q) => [`${q.id}@${q.version}`, q]),
+    );
+    for (const row of rows.filter((q) => q.context_ref)) {
+      const target = contexts.get(row.context_ref);
+      if (
+        target?.status !== "verified" ||
+        !Object.keys(target.shared_context ?? {}).length
+      )
+        throw new Error("参照先の確認済み共通本文または図が見つかりません。");
+    }
+    if (this.onDevice) {
       const keys = new Map(
         this.data.questions.map((q) => [`${q.id}@${q.version}`, q]),
       );
@@ -208,6 +363,72 @@ export class Store {
       await this.load();
     }
     return rows.length;
+  }
+  async restoreDevice(input) {
+    if (
+      !this.local ||
+      input?.schema_version !== SCHEMA_VERSION ||
+      !Number.isInteger(input.pending_count) ||
+      input.pending_count < 0
+    )
+      throw new Error("4Studyから書き出した記録JSONを選んでください。");
+    const restored = empty();
+    const questions = validateQuestions(input.questions);
+    const keys = new Set(questions.map((q) => `${q.id}@${q.version}`));
+    restored.questions = questions.map((q) => ({ ...q, user_id: this.owner }));
+    const seen = new Set();
+    for (const table of tables.filter((name) => name !== "questions")) {
+      const rows = input[table] ?? [];
+      if (!Array.isArray(rows) || rows.length > 200000)
+        throw new Error("書き出しファイルの記録形式を確認してください。");
+      restored[table] = rows.map((row) => {
+        const id = row?.id ?? (table === "daily_sets" ? row?.day : null);
+        if (!id || seen.has(`${table}:${id}`) || row.user_id !== input.user_id)
+          throw new Error("記録IDの重複または所有者の不一致があります。");
+        seen.add(`${table}:${id}`);
+        if (
+          ["attempts", "recall_events"].includes(table) &&
+          !keys.has(`${row.question_id}@${row.question_version}`)
+        )
+          throw new Error("演習・暗記の参照先がファイルにありません。");
+        if (
+          table === "daily_sets" &&
+          (!Array.isArray(row.items) ||
+            row.items.some(
+              (i) => !keys.has(`${i.question_id}@${i.question_version}`),
+            ))
+        )
+          throw new Error("日次プランの参照先がファイルにありません。");
+        if (table === "test_results") validateTest(row);
+        if (
+          table === "study_records" &&
+          (!row.payload ||
+            Array.isArray(row.payload) ||
+            typeof row.record_key !== "string" ||
+            !Number.isInteger(row.revision))
+        )
+          throw new Error("課題・計画の記録形式を確認してください。");
+        return { ...row, user_id: this.owner };
+      });
+    }
+    await this.lock(() => {
+      const existing = this.privateValue("demo", {});
+      if (
+        tables.some(
+          (table) =>
+            existing[table]?.length &&
+            !(
+              table === "daily_sets" &&
+              existing[table].every((p) => p.items?.length === 0)
+            ),
+        )
+      )
+        throw new Error(
+          "入力済みの記録があります。復元には空の端末内領域を使ってください。",
+        );
+      this.write("demo", restored);
+      this.data = restored;
+    });
   }
   export() {
     return {
