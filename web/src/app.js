@@ -1,13 +1,14 @@
 import { authoringBrief } from "./authoring.js";
 import { prepareTests } from "./test-import.js";
 import { openCatalogWorksheet, worksheetCatalog } from "./worksheet-catalog.js";
+import { memoryScope, memoryView, memoryUnits } from "./worksheet-view.js";
 import "./style.css";
+import "./worksheet.css";
 import { Store, client, localEnabled } from "./store.js";
 import { samples } from "./sample.js";
 import { SCHOOL, schoolGroup, schoolSummary, validateTest } from "./school.js";
 import { analysisView, testsView, testDialog, testTrend } from "./school-ui.js";
 import {
-  memoryView,
   questionList,
   mistakeCount,
   practiceMistakes,
@@ -87,6 +88,8 @@ const state = {
   planDraft: null,
   classroom: [],
   memoryOpen: new Set(),
+  memorySeen: new Set(),
+  memoryUnit: 0,
   memoryActive: "",
   recallSession: "",
   reviewOnly: true,
@@ -149,6 +152,8 @@ function login(message = "") {
   state.planDraft = null;
   state.classroom = [];
   state.memoryOpen.clear();
+  state.memorySeen.clear();
+  state.memoryUnit = 0;
   state.memoryActive = "";
   state.practiceDrafts.clear();
   state.paperEdit = state.goalEdit = state.goalParent = "";
@@ -337,7 +342,6 @@ function exercises() {
 function memory() {
   return memoryView(state.store.data, state, {
     esc,
-    head,
     filters: exerciseFilters(),
     catalog: worksheetCatalog,
   });
@@ -429,6 +433,16 @@ function settings() {
 }
 async function render(focus = false) {
   if (!state.store) return login();
+  const oldSheet = app.querySelector("[data-worksheet]");
+  const openDetails = [
+    ...(oldSheet?.querySelectorAll("[data-disclosure][open]") ?? []),
+  ].map((el) => el.dataset.disclosure);
+  const picturePositions = [
+    ...(oldSheet?.querySelectorAll("[data-picture]") ?? []),
+  ].map((el) => [
+    el.dataset.picture,
+    { scroll: el.scrollLeft, zoom: el.classList.contains("is-zoomed") },
+  ]);
   const content = {
     today,
     inbox: () => inboxView(state, { esc, head }),
@@ -454,13 +468,32 @@ async function render(focus = false) {
           .join("")}</div>`,
     )
     .join("");
-  app.innerHTML = `<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">4</span>4Study</div><nav aria-label="主なメニュー">${nav}</nav></aside>
+  const status = `<div class="status"><span class="badge ${state.store.pending.length ? "warn" : ""}">${state.store.demo ? "サンプル" : state.store.local ? "端末に保存" : state.store.pending.length ? `未同期 ${state.store.pending.length}件` : "同期済み"}</span>
+    ${!state.store.onDevice ? '<button data-action="sync">同期</button>' : ""}<button data-action="logout">${state.store.onDevice ? "入口へ戻る" : "ログアウト"}</button></div>`;
+  app.innerHTML =
+    state.tab === "memory"
+      ? `<div class="recall-shell"><header class="recall-header"><div class="recall-head-inner"><button class="recall-brand" type="button" data-action="tab" data-tab="today" aria-label="4Studyの今日の学習へ"><b aria-hidden="true">4</b>4Study</button><span>覚える</span><details class="recall-menu"><summary>学習メニュー</summary><div class="recall-menu-sheet"><nav aria-label="主なメニュー">${nav}</nav>${status}</div></details></div></header><main id="main">${content}</main></div>`
+      : `<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">4</span>4Study</div><nav aria-label="主なメニュー">${nav}</nav></aside>
     <div class="main-wrap"><header class="top"><div class="breadcrumb"><span>4Study</span><span aria-hidden="true">/</span><strong>${titles[state.tab] || "解く"}</strong></div>
-    <div class="status"><span class="badge ${state.store.pending.length ? "warn" : ""}">${state.store.demo ? "サンプル" : state.store.local ? "端末に保存" : state.store.pending.length ? `未同期 ${state.store.pending.length}件` : "同期済み"}</span>
-    ${!state.store.onDevice ? '<button data-action="sync">同期</button>' : ""}<button data-action="logout">${state.store.onDevice ? "入口へ戻る" : "ログアウト"}</button></div></header><main id="main">${content}
+    ${status}</header><main id="main">${content}
     ${state.tab === "settings" && state.store.conflicts.length ? '<div class="panel"><p>別端末と競合した変更が保留されています。</p><button data-action="conflicts">保留した入力を書き出す</button></div>' : ""}
     ${state.tab === "settings" && state.store.local ? '<section class="panel"><h2>端末内に記録を復元</h2><form id="restore-device" class="stack"><label>4Studyの書き出しJSON<input type="file" name="backup" accept="application/json,.json" required></label><label class="check"><input type="checkbox" required>空の端末内領域にこのファイルを復元する</label><button class="primary" type="submit">端末内に復元する</button><p role="alert" class="error"></p></form></section>' : ""}</main></div></div>`;
   document.title = `4Study — ${titles[state.tab] || "問題を解く"}`;
+  const currentSheet = app.querySelector("[data-worksheet]");
+  if (
+    currentSheet &&
+    currentSheet.dataset.worksheet === oldSheet?.dataset.worksheet
+  ) {
+    for (const el of currentSheet.querySelectorAll("[data-disclosure]"))
+      el.open = openDetails.includes(el.dataset.disclosure);
+    const pictures = new Map(picturePositions);
+    for (const frame of currentSheet.querySelectorAll("[data-picture]")) {
+      const previous = pictures.get(frame.dataset.picture);
+      if (!previous) continue;
+      setMemoryZoom(frame, previous.zoom);
+      frame.scrollLeft = previous.scroll;
+    }
+  }
   if (focus) {
     document.querySelector("#page-title")?.focus();
     const nav = document.querySelector(".sidebar nav");
@@ -690,7 +723,24 @@ let sheetImport = null;
 function resetMemory() {
   state.memoryOpen.clear();
   state.memoryActive = "";
-  state.memoryBulk = false;
+}
+
+function setMemoryZoom(frame, zoom) {
+  frame.classList.toggle("is-zoomed", zoom);
+  const button = frame.nextElementSibling.querySelector("button");
+  button.setAttribute("aria-pressed", zoom);
+  button.textContent = zoom ? "図を元の大きさに戻す" : "穴埋め図を拡大";
+}
+
+async function selectMemoryUnit(index, focusSelector) {
+  state.memoryUnit = index;
+  state.memoryActive = "";
+  await render();
+  const target = document.querySelector(focusSelector);
+  target?.focus({ preventScroll: true });
+  document
+    .querySelector(`#memory-range-${index} .recall-unit-head`)
+    ?.scrollIntoView({ block: "start" });
 }
 
 async function selectCatalogWorksheet(id) {
@@ -706,6 +756,7 @@ async function selectCatalogWorksheet(id) {
       "";
   state.exactOnly = state.onlyMarked = false;
   state.memorySheet = id;
+  state.memoryUnit = 0;
   state.tab = "memory";
 }
 function recallRow(item, previous = null) {
@@ -752,6 +803,22 @@ async function refreshClassroom(manual = null) {
   }
 }
 document.addEventListener("click", async (event) => {
+  const jump = event.target.closest('.recall-sheet a[href^="#recall-q-"]');
+  if (jump) {
+    const target = document.getElementById(jump.hash.slice(1));
+    if (target) {
+      event.preventDefault();
+      for (
+        let detail = target.closest("details");
+        detail;
+        detail = detail.parentElement.closest("details")
+      )
+        detail.open = true;
+      target.scrollIntoView({ block: "center" });
+      target.focus({ preventScroll: true });
+    }
+    return;
+  }
   const button = event.target.closest("button[data-action]");
   if (!button || state.busy) return;
   const action = button.dataset.action;
@@ -965,6 +1032,13 @@ document.addEventListener("click", async (event) => {
       state.source = q.source_id;
       state.exactOnly = false;
       state.memorySheet = `source:${q.source_id}`;
+      const targetUnit = memoryUnits(sheetData(state.store.data, state)).find(
+        (unit) =>
+          unit.panes.some((pane) =>
+            pane.items.some((item) => keyOf(item.q) === keyOf(q)),
+          ),
+      );
+      state.memoryUnit = targetUnit?.index ?? 0;
       resetMemory();
       state.tab = "memory";
       state.practice = null;
@@ -972,6 +1046,30 @@ document.addEventListener("click", async (event) => {
       document
         .querySelector(`[data-memory-key="${CSS.escape(keyOf(q))}"]`)
         ?.scrollIntoView({ block: "start" });
+    } else if (action === "memory-unit") {
+      const index = Number(button.dataset.unit);
+      await selectMemoryUnit(
+        index,
+        button.closest(".recall-next")
+          ? ".recall-unit-head h2"
+          : `.recall-index [data-unit="${index}"]`,
+      );
+    } else if (action === "memory-mode") {
+      state.onlyMarked = button.dataset.marked === "true";
+      resetMemory();
+      await render();
+      document
+        .querySelector(`[data-action="memory-mode"][aria-pressed="true"]`)
+        ?.focus({ preventScroll: true });
+    } else if (action === "memory-zoom") {
+      const frame = document.getElementById(
+        button.getAttribute("aria-controls"),
+      );
+      setMemoryZoom(frame, !frame.classList.contains("is-zoomed"));
+    } else if (action === "memory-paper-dialog") {
+      document.querySelector("#recall-paper-dialog").showModal();
+    } else if (action === "memory-finish") {
+      document.querySelector("#recall-finish-dialog").showModal();
     } else if (
       [
         "hide-answers",
@@ -984,18 +1082,37 @@ document.addEventListener("click", async (event) => {
       ].includes(action)
     ) {
       const sheet = sheetData(state.store.data, state);
-      const items = sheet.visible.flatMap((section) => section.items);
+      const activeUnit = memoryScope(memoryUnits(sheet), state.memoryUnit);
+      const items = state.onlyMarked
+        ? sheet.visible
+            .flatMap((section) => section.items)
+            .filter(
+              (item) =>
+                mistakeCount(
+                  state.store.data.recall_events,
+                  item.q,
+                  item.b.id,
+                ) > 0,
+            )
+        : (activeUnit?.panes.flatMap((section) => section.items) ?? []);
       let focusNumber = state.memoryActive;
-      if (action === "hide-answers" || action === "memory-new") resetMemory();
+      if (action === "hide-answers") {
+        for (const item of items) state.memoryOpen.delete(String(item.number));
+        state.memoryActive = "";
+      }
       if (action === "memory-new") {
+        resetMemory();
+        state.memorySeen.clear();
         state.recallSession = crypto.randomUUID();
         state.store.write("recall-session", state.recallSession);
         notice("新しい復習を始めました。");
       }
       if (action === "memory-show") {
-        state.memoryOpen = new Set(items.map((item) => String(item.number)));
+        for (const item of items) {
+          state.memoryOpen.add(String(item.number));
+          state.memorySeen.add(`${sheet.key}:${item.number}`);
+        }
         state.memoryActive = "";
-        state.memoryBulk = true;
       }
       if (action === "memory-close") state.memoryActive = "";
       if (action === "flip-blank") {
@@ -1005,6 +1122,7 @@ document.addEventListener("click", async (event) => {
           if (state.memoryActive === focusNumber) state.memoryActive = "";
         } else {
           state.memoryOpen.add(focusNumber);
+          state.memorySeen.add(`${sheet.key}:${focusNumber}`);
           state.memoryActive = focusNumber;
         }
       }
@@ -1017,22 +1135,16 @@ document.addEventListener("click", async (event) => {
         if (action === "memory-plus" && !previous)
           await saveRecalls([recallRow(item)]);
       }
-      const positions = new Map(
-        Array.from(document.querySelectorAll("[data-picture]"), (diagram) => [
-          diagram.dataset.picture,
-          diagram.scrollLeft,
-        ]),
-      );
       await render();
-      for (const diagram of document.querySelectorAll("[data-picture]"))
-        diagram.scrollLeft = positions.get(diagram.dataset.picture) ?? 0;
       const focus = ["flip-blank", "memory-close"].includes(action)
         ? document.querySelector('[data-number="' + focusNumber + '"]')
         : document.querySelector(
             '[data-action="' + action + '"]:not(:disabled)',
           );
       (
-        focus ?? document.querySelector(".memory-record button:not(:disabled)")
+        focus ??
+        document.querySelector(".memory-record button:not(:disabled)") ??
+        document.querySelector(".recall-footer button")
       )?.focus({ preventScroll: true });
     } else if (action === "close") button.closest("dialog").close();
     else if (action === "reveal") {
@@ -1136,8 +1248,12 @@ document.addEventListener("change", async (event) => {
     if (el.id === "source") {
       state.source = el.value;
       state.memorySheet = "";
+      state.memoryUnit = 0;
     }
-    if (el.id === "memory-sheet") state.memorySheet = el.value;
+    if (el.id === "memory-sheet") {
+      state.memorySheet = el.value;
+      state.memoryUnit = 0;
+    }
     if (state.tab === "memory") resetMemory();
     if (el.id === "exact-only") state.exactOnly = el.checked;
     await render();
@@ -1151,7 +1267,7 @@ document.addEventListener("change", async (event) => {
     document.getElementById(el.id)?.focus();
   }
   if (el.id === "memory-jump")
-    document.getElementById(el.value)?.scrollIntoView();
+    await selectMemoryUnit(Number(el.value), "#memory-jump");
   if (el.id === "include-variants") {
     state.includeVariants = el.checked;
     if (!el.checked && state.kind === "variant") state.kind = "";
@@ -1319,8 +1435,7 @@ document.addEventListener("submit", async (event) => {
       }
       await saveRecalls(rows);
       await render();
-      document.querySelector(".memory-paper")?.setAttribute("open", "");
-      document.querySelector("#memory-paper input")?.focus();
+      document.querySelector("#recall-paper-dialog")?.showModal();
       if (!rows.length)
         notice("指定した箇所は今回の復習ですでに記録されています。");
       return;

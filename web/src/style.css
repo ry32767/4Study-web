@@ -971,59 +971,6 @@ h2 {
   }
 }
 
-/* Worksheet: keep each answer in its blank instead of adding text beside it. */
-.worksheet-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 12px;
-  margin: 16px 0;
-}
-.worksheet-toolbar label {
-  flex: 1;
-  min-width: 0;
-}
-.worksheet {
-  background: var(--surface, white);
-  border: 1px solid var(--border);
-  padding: 20px;
-  gap: 0;
-}
-.worksheet .memory-card {
-  padding: 12px 0;
-  border-bottom: 2px solid var(--border);
-}
-.worksheet .section-title {
-  margin-bottom: 4px;
-}
-.worksheet h2 {
-  font-size: 18px;
-}
-.worksheet .recall-line {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 16px;
-  padding: 8px 0;
-  align-items: center;
-}
-.worksheet .recall-line .prose {
-  margin: 0;
-}
-.worksheet .recall-line .actions {
-  gap: 6px;
-}
-.worksheet .recall-line .actions button {
-  font-size: 13px;
-  padding: 8px;
-  min-height: 44px;
-}
-.worksheet .recall-status:empty {
-  display: none;
-}
-.worksheet .recall-status {
-  grid-column: 1 / -1;
-  margin: 0;
-}
 .sticky-answer {
   min-width: 9em;
   min-height: 44px;
@@ -1054,20 +1001,6 @@ h2 {
 }
 #attempt-form.is-grading #grading {
   border-top: 1px solid var(--border);
-}
-@media (max-width: 800px) {
-  .worksheet {
-    padding: 12px;
-  }
-  .worksheet .recall-line {
-    grid-template-columns: 1fr;
-  }
-  .worksheet .recall-line .actions {
-    flex-wrap: wrap;
-  }
-  .worksheet .recall-count {
-    font-size: 12px;
-  }
 }
 /* Navigation and planning */
 .shell {
@@ -1312,51 +1245,6 @@ details .stack {
   margin-bottom: 0;
 }
 
-/* Memory sheets keep sticker geometry stable while answers and badges change. */
-.memory-layout {
-  display: grid;
-  grid-template-columns: minmax(140px, 0.25fr) minmax(0, 1fr);
-  gap: 18px;
-  margin-bottom: 16px;
-  align-items: start;
-}
-.memory-toc {
-  position: sticky;
-  top: 15px;
-  background: #eaf0ff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
-}
-.memory-links {
-  display: grid;
-  gap: 3px;
-}
-.memory-toc a {
-  color: #29499f;
-  display: block;
-  padding: 6px 4px;
-  overflow-wrap: anywhere;
-}
-.memory-jump {
-  display: none;
-}
-.memory-card h2 {
-  margin-bottom: 12px;
-}
-.memory-card {
-  scroll-margin-top: 18px;
-  border-radius: var(--radius);
-}
-.memory-card .recall-line {
-  padding: 9px 0;
-}
-.memory-card .recall-line p {
-  margin: 0;
-}
-.memory-paper {
-  margin-bottom: 80px;
-}
 .sticky-answer {
   --recall-color: var(--sticky);
   position: relative;
@@ -1462,21 +1350,6 @@ details .stack {
   display: inline-block;
   padding: 2px 6px;
 }
-.memory-review {
-  margin-top: 12px;
-  padding: 8px 12px;
-  background: var(--tint);
-  border-radius: var(--small-radius);
-}
-.memory-review ul {
-  margin-bottom: 0;
-  list-style: none;
-  padding-left: 0;
-  columns: 3 11rem;
-}
-.memory-review li {
-  break-inside: avoid;
-}
 .memory-record {
   position: fixed;
   z-index: 5;
@@ -1510,9 +1383,6 @@ details .stack {
 }
 body:has(.memory-record) #notice {
   bottom: 114px;
-}
-.worksheet-toolbar {
-  margin-top: 15px;
 }
 .test-trend {
   width: 100%;
@@ -1612,19 +1482,6 @@ body:has(.memory-record) #notice {
   }
   .plan-edit-row .check {
     grid-column: 1/-1;
-  }
-  .memory-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
-  }
-  .memory-toc {
-    position: static;
-  }
-  .memory-jump {
-    display: grid;
-  }
-  .memory-links {
-    display: none;
   }
   .memory-record {
     bottom: max(8px, env(safe-area-inset-bottom));

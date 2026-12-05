@@ -92,13 +92,20 @@ test("the paper recall list validates the entire input before saving", async ({
   await page
     .getByLabel("暗記ワークシート")
     .selectOption("source:" + samples[4].source_id);
-  await page.getByText("紙の結果を記録", { exact: true }).click();
+  await page
+    .getByRole("button", { name: "紙の結果を記録", exact: true })
+    .click();
   const numbers = page.getByLabel(/シート番号/);
   await numbers.fill("１、99");
   await page.getByRole("button", { name: "まとめて記録" }).click();
   await expect(page.locator(".memory-count")).toHaveCount(0);
   await numbers.fill("０１、02〜02、01");
   await page.getByRole("button", { name: "まとめて記録" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "閉じる" })
+    .click();
+  await page.getByRole("button", { name: "間違えた箇所のある範囲" }).click();
   await expect(page.locator(".memory-count")).toHaveText(["1", "1"]);
 });
 
@@ -179,7 +186,7 @@ test("a diagram label reveals its answer within the masked area", async ({
 
 test("a published worksheet can be added from Remember and keeps its recall history", async ({
   page,
-}) => {
+}, testInfo) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/");
   await page.getByRole("button", { name: "端末内で使う" }).click();
@@ -194,19 +201,42 @@ test("a published worksheet can be added from Remember and keeps its recall hist
   await expect(page.locator("#memory-sheet option").first()).toContainText(
     "農業の暗記シート",
   );
+  const choose = page.getByLabel("範囲", { exact: true });
+  const choices = await choose.locator("option").allTextContents();
+  expect(choices).toHaveLength(8);
+  await page.screenshot({
+    path: testInfo.outputPath("agriculture-mobile.png"),
+  });
+  const numbers = [];
+  let illustrations = 0;
+  for (let i = 0; i < choices.length; i++) {
+    await choose.selectOption(String(i));
+    await expect(page.locator(".recall-unit-head h2")).toHaveText(choices[i]);
+    await expect(
+      page.getByRole("heading", { name: "1文で説明", exact: true }),
+    ).toBeVisible();
+    numbers.push(
+      ...(await page
+        .locator(".memory-list [data-number]")
+        .evaluateAll((pins) => pins.map((pin) => Number(pin.dataset.number)))),
+    );
+    illustrations += await page.locator(".memory-list img").count();
+  }
+  expect([...numbers].sort((a, b) => a - b)).toEqual(
+    Array.from({ length: 301 }, (_, index) => index + 1),
+  );
+  expect(illustrations).toBe(40);
+  await choose.selectOption("5");
   await expect(
-    page.locator(".memory-list [data-action=flip-blank]"),
-  ).toHaveCount(301);
-  await expect(page.locator(".memory-list img")).toHaveCount(28);
-  await expect(
-    page.getByRole("heading", { name: "1文で説明", exact: true }),
-  ).toHaveCount(8);
+    page.getByText("図表の読み取りへ", { exact: true }),
+  ).toBeVisible();
   const legend = page.locator('.diagram-pin[data-number="260"]');
   await expect(legend).not.toContainText("トウモロコシ");
   await legend.click();
   await expect(legend).toContainText("トウモロコシ・大豆");
   await page.getByRole("button", { name: "間違えた ＋1" }).click();
   await expect(legend.locator(".memory-count")).toHaveText("1");
+  await choose.selectOption("6");
   const coffee = page.locator('.diagram-pin[data-number="300"]');
   const soy = page.locator('.diagram-pin[data-number="301"]');
   await expect(coffee).not.toContainText("コーヒー豆");
@@ -226,5 +256,17 @@ test("a published worksheet can be added from Remember and keeps its recall hist
   await expect(picker.locator(`option[value="${id}"]`)).toHaveText(
     "農業の暗記シート · 第1版",
   );
+  await choose.selectOption("5");
   await expect(legend.locator(".memory-count")).toHaveText("1");
+  await page.setViewportSize({ width: 1068, height: 893 });
+  const units = page.getByRole("navigation", { name: "暗記範囲" });
+  await expect(units.getByRole("button")).toHaveCount(8);
+  await expect(units.getByRole("button").nth(5)).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await page.getByRole("link", { name: "図表の読み取りへ" }).click();
+  await page.screenshot({
+    path: testInfo.outputPath("agriculture-desktop.png"),
+  });
 });
