@@ -9,6 +9,7 @@ import {
   weekPlan,
   goalLevel,
   latestRecords,
+  minuteLabel,
   nextMilestone,
   paperSummary,
   proposePlan,
@@ -143,26 +144,47 @@ export function dashboardView(state, { esc, head }) {
 }
 
 function availabilitySettings(store, day) {
+  const settings = find(store, "calendar", day)?.payload;
   const {
     from = "17:00",
     to = "21:00",
     override = null,
     busy = [],
-  } = find(store, "calendar", day)?.payload ?? {};
+  } = settings ?? {};
+  const painted = Array.isArray(settings?.intervals);
+  const paintedRanges = painted
+    ? clockRanges(settings)
+        .map(({ start, end }) => `${minuteLabel(start)}–${minuteLabel(end)}`)
+        .join("、") || "なし（0分）"
+    : "";
+  const nextMidnight = Date.parse(`${shiftDay(day, 1)}T00:00:00+09:00`);
   return {
-    from,
-    to,
-    override: override ?? "",
-    busy: busy
-      .map(({ start, end }) => `${timeText(start)}-${timeText(end)}`)
-      .join("\n"),
+    painted,
+    paintedRanges,
+    fields: {
+      from,
+      to,
+      override: override ?? "",
+      busy: busy
+        .map(
+          ({ start, end }) =>
+            `${timeText(start)}-${Date.parse(end) === nextMidnight ? "24:00" : timeText(end)}`,
+        )
+        .join("\n"),
+    },
   };
 }
 
 export function fillAvailabilityForm(form, day, state) {
-  for (const [name, value] of Object.entries(
-    availabilitySettings(state.store, day),
-  ))
+  const { fields, painted, paintedRanges } = availabilitySettings(
+    state.store,
+    day,
+  );
+  const legacy = form.querySelector("[data-availability-legacy]");
+  legacy.hidden = legacy.disabled = painted;
+  form.querySelector("[data-availability-painted]").hidden = !painted;
+  form.querySelector("[data-painted-ranges]").textContent = paintedRanges;
+  for (const [name, value] of Object.entries(fields))
     form.elements.namedItem(name).value = value;
 }
 
@@ -186,7 +208,11 @@ function availabilityForm(state, { days, today, budgets }, esc) {
     ? state.availabilityDay
     : options[0];
   if (!day) return "";
-  const { from, to, busy, override } = availabilitySettings(state.store, day);
+  const {
+    fields: { from, to, busy, override },
+    painted,
+    paintedRanges,
+  } = availabilitySettings(state.store, day);
   return `<section class="panel"><h2>使える時間</h2><ul class="metric-list">${days
     .filter((date) => date >= today)
     .map(
@@ -196,11 +222,12 @@ function availabilityForm(state, { days, today, budgets }, esc) {
     .join("")}</ul>
     <details ${state.availabilityOpen ? "open" : ""}><summary>予定と学習時間を入力</summary><form id="availability-form" data-work="availability" class="stack">
     <label>日付<select id="availability-day" name="day">${options.map((date) => option(date, dateText(date), day, esc)).join("")}</select></label>
-    <div class="two"><label>開始<input name="from" type="time" value="${esc(from)}" required></label><label>終了<input name="to" type="time" value="${esc(to)}" required></label></div>
+    <div data-availability-painted ${painted ? "" : "hidden"}><p><strong>色塗りで設定した学習枠</strong><br><span data-painted-ranges>${esc(paintedRanges)}</span></p><p class="meta">週間時間割で学習枠を編集できます。計画には予定を除いた合計を使います。色塗りした日は分数の上書きは適用されません。</p></div>
+    <fieldset data-availability-legacy ${painted ? "hidden disabled" : ""}><legend>手入力の学習枠</legend><div class="two"><label>開始<input name="from" type="time" value="${esc(from)}" required></label><label>終了<input name="to" type="time" value="${esc(to)}" required></label></div>
+    <label>上書き（使える分数）<input name="override" type="number" min="0" max="1440" placeholder="${state.budget}" value="${esc(override)}"></label><p class="meta">分数を入力すると、時間帯と予定から求めた合計の代わりに使用します。</p></fieldset>
     <label>予定で使えない時間（例 18:00-19:00）<textarea name="busy" rows="2" maxlength="500">${esc(busy)}</textarea></label>
-    <label>上書き（使える分数）<input name="override" type="number" min="0" max="1440" placeholder="${state.budget}" value="${esc(override)}"></label>
     <button type="submit">時間を保存して案を更新</button><p role="alert" class="error"></p></form></details>
-    <p class="meta">${find(state.store, "calendar", "busy") ? "Googleカレンダーの取得済み時間帯を使用" : "カレンダー未連携 · 手入力で設定できます"}</p></section>`;
+    <p class="meta">${["busy", `google-calendar-busy:${weekStart(day)}`].some((key) => find(state.store, "calendar", key)) ? "Googleカレンダーの取得済み時間帯を使用" : "カレンダー未連携 · 手入力で設定できます"}</p></section>`;
 }
 
 function progressForm(item, p, esc) {
@@ -806,7 +833,9 @@ export async function applyWorkbench(
         throw new Error("計画の期間内で学習日を選んでください。");
       const from = str("from"),
         to = str("to");
-      if (from >= to && number(data, "override") === null)
+      const previous = find(store, "calendar", day);
+      const painted = Array.isArray(previous?.payload.intervals);
+      if (!painted && from >= to && number(data, "override") === null)
         throw new Error("終了は開始より後にしてください。");
       const busy = str("busy")
         .split("\n")
@@ -815,25 +844,31 @@ export async function applyWorkbench(
           const match = line
             .trim()
             .match(
-              /^([01]\d|2[0-3]):([0-5]\d)\s*[-–〜]\s*([01]\d|2[0-3]):([0-5]\d)$/,
+              /^((?:[01]\d|2[0-3]):[0-5]\d)\s*[-–〜]\s*((?:[01]\d|2[0-3]):[0-5]\d|24:00)$/,
             );
           if (!match)
             throw new Error(
               "予定を1行ずつ「18:00-19:00」の形式で入力してください。",
             );
-          const start = `${day}T${match[1]}:${match[2]}:00+09:00`;
-          const end = `${day}T${match[3]}:${match[4]}:00+09:00`;
+          const start = `${day}T${match[1]}:00+09:00`;
+          const end =
+            match[2] === "24:00"
+              ? `${shiftDay(day, 1)}T00:00:00+09:00`
+              : `${day}T${match[2]}:00+09:00`;
           if (end <= start)
             throw new Error("予定の終了時刻を確認してください。");
           return { start, end };
         });
-      await store.saveStudy("calendar", day, {
-        ...find(store, "calendar", day)?.payload,
-        from,
-        to,
-        busy,
-        override: number(data, "override"),
-      });
+      await store.saveStudy(
+        "calendar",
+        day,
+        {
+          ...previous?.payload,
+          ...(painted ? {} : { from, to, override: number(data, "override") }),
+          busy,
+        },
+        previous?.revision ?? 0,
+      );
       state.availabilityDay = day;
       state.availabilityOpen = false;
       const context = planContext(state);
@@ -869,7 +904,10 @@ export async function applyWorkbench(
         );
         state.weekPaint.delete(day);
       }
-      if (state.tab === "today") {
+      if (
+        state.tab === "today" &&
+        (!context.saved || state.planDraft?.key === context.key)
+      ) {
         const updated = planContext(state);
         state.planDraft = {
           key: updated.key,

@@ -259,6 +259,88 @@ test("weekly calendar paints availability and retains it across Sunday-first wee
   });
 });
 
+test("availability forms preserve painted windows, midnight, and the confirmed plan", async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date("2026-12-06T03:00:00Z") });
+  await page.goto("/");
+  await page.evaluate(() => {
+    const row = (kind, record_key, payload) => ({
+      id: crypto.randomUUID(),
+      kind,
+      record_key,
+      payload,
+      revision: 1,
+      created_at: "2026-12-06T03:00:00Z",
+    });
+    localStorage.setItem(
+      "four-study:v1:local:00000000-0000-4000-8000-000000000001:demo",
+      JSON.stringify({
+        study_records: [
+          row("calendar", "2026-12-06", {
+            intervals: [
+              { start: 1080, end: 1140 },
+              { start: 1380, end: 1440 },
+            ],
+            override: 5,
+          }),
+          row("calendar", "2026-12-07", { intervals: [] }),
+          row("calendar", "2026-12-08", {
+            from: "18:15",
+            to: "19:45",
+            override: 60,
+          }),
+          row("calendar", "google-calendar-busy:2026-12-06", { busy: [] }),
+          row("plan", "week:2026-12-06", {
+            period: "week",
+            start: "2026-12-06",
+            end: "2026-12-12",
+            items: [],
+            waiting: [],
+          }),
+        ],
+      }),
+    );
+  });
+  await page.getByRole("button", { name: "端末内で使う" }).click();
+  await page.getByRole("button", { name: "週間計画を開く" }).click();
+  await expect(page.locator(".date-chip")).toHaveText("確定 · 第1版");
+  const week = page.locator("[data-week-calendar]");
+  await week.getByRole("button", { name: "学習枠を塗る" }).click();
+  await week
+    .locator('[data-day="2026-12-06"] [data-minute="1020"]')
+    .press("Space");
+  await week.getByRole("button", { name: "学習枠を保存" }).click();
+  await expect(page.locator(".date-chip")).toHaveText("確定 · 第1版");
+  await expect(
+    page.getByText("Googleカレンダーの取得済み時間帯を使用"),
+  ).toBeVisible();
+  const editor = page.locator("#availability-form");
+  const edit = page.getByText("予定と学習時間を入力", { exact: true });
+  const ranges = editor.locator("[data-painted-ranges]");
+  const day = editor.getByLabel("日付");
+  await edit.click();
+  await expect(ranges).toHaveText("17:00–17:30、18:00–19:00、23:00–24:00");
+  await expect(editor.getByLabel("上書き（使える分数）")).toBeDisabled();
+  await day.selectOption("2026-12-07");
+  await expect(ranges).toHaveText("なし（0分）");
+  await day.selectOption("2026-12-08");
+  await expect(editor.getByLabel("開始")).toHaveValue("18:15");
+  await expect(editor.getByLabel("終了")).toHaveValue("19:45");
+  await expect(editor.getByLabel("上書き（使える分数）")).toBeEnabled();
+  await expect(editor.getByLabel("上書き（使える分数）")).toHaveValue("60");
+  await day.selectOption("2026-12-06");
+  const busy = editor.getByLabel("予定で使えない時間", { exact: false });
+  await busy.fill("23:30-24:00");
+  await editor.getByRole("button", { name: "時間を保存して案を更新" }).click();
+  await expect(week.locator(".calendar-date").first()).toContainText(
+    "枠 120分",
+  );
+  await edit.click();
+  await expect(ranges).toHaveText("17:00–17:30、18:00–19:00、23:00–24:00");
+  await expect(busy).toHaveValue("23:30-24:00");
+});
+
 test.describe("touch calendar", () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 900 } });
   test("a touch drag paints consecutive half-hours", async ({
