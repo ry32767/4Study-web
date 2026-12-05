@@ -124,7 +124,9 @@ test("教材を教科、分野、教材の順で複数選択できる", async ({
   ).toHaveCount(0);
 
   await filters.getByRole("button", { name: "絞り込みを解除" }).click();
-  await filters.getByRole("checkbox", { name: "論理表現", exact: true }).check();
+  await filters
+    .getByRole("checkbox", { name: "論理表現", exact: true })
+    .check();
   await expect(results.locator(".section-title")).toContainText("106問");
   await results.getByRole("button", { name: "このセットを解く" }).click();
   await expect(
