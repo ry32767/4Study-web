@@ -177,26 +177,54 @@ test("a diagram label reveals its answer within the masked area", async ({
   await expect(pin).toHaveText("01");
 });
 
-test("the online agriculture worksheet opens the revised figure labels", async ({
+test("a published worksheet can be added from Remember and keeps its recall history", async ({
   page,
 }) => {
-  await page.goto("/study/geography-agriculture.html#q-260");
-  const legend = page.locator("#q-260 button");
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "端末内で使う" }).click();
+  await page
+    .getByRole("button", { name: "覚える", exact: true })
+    .first()
+    .click();
+  const id = "GEO-AGRI-MEMORY-20261205";
+  const picker = page.getByLabel("暗記ワークシート");
+  await picker.selectOption("catalog:" + id);
+  await expect(picker).toHaveValue(id);
+  await expect(page.locator("#memory-sheet option").first()).toContainText(
+    "農業の暗記シート",
+  );
+  await expect(
+    page.locator(".memory-list [data-action=flip-blank]"),
+  ).toHaveCount(301);
+  await expect(page.locator(".memory-list img")).toHaveCount(28);
+  await expect(
+    page.getByRole("heading", { name: "1文で説明", exact: true }),
+  ).toHaveCount(8);
+  const legend = page.locator('.diagram-pin[data-number="260"]');
   await expect(legend).not.toContainText("トウモロコシ");
   await legend.click();
   await expect(legend).toContainText("トウモロコシ・大豆");
-  await page.goto("/study/geography-agriculture.html#q-310");
-  const coffee = page.locator("#q-310 button");
-  const soy = page.locator("#q-311 button");
+  await page.getByRole("button", { name: "間違えた ＋1" }).click();
+  await expect(legend.locator(".memory-count")).toHaveText("1");
+  const coffee = page.locator('.diagram-pin[data-number="300"]');
+  const soy = page.locator('.diagram-pin[data-number="301"]');
   await expect(coffee).not.toContainText("コーヒー豆");
-  await expect(soy).not.toContainText("大豆");
   await coffee.click();
   await expect(coffee).toContainText("コーヒー豆");
   await soy.click();
   await expect(soy).toContainText("大豆");
-  await page.getByText("品目名を入れた図を見る", { exact: true }).click();
-  await expect(page.locator(".diagram-key-answer")).toHaveText([
-    "コーヒー豆",
-    "大豆",
-  ]);
+  const chart = soy.locator("..").locator("img");
+  await expect
+    .poll(() => chart.evaluate((img) => img.naturalWidth))
+    .toBeGreaterThan(0);
+
+  await page.goto("/study/geography-agriculture.html");
+  await expect(page).toHaveURL(/worksheet=GEO-AGRI-MEMORY-20261205/);
+  await page.getByRole("button", { name: "端末内で使う" }).click();
+  await expect(picker).toHaveValue(id);
+  await expect(picker.locator(`option[value="${id}"]`)).toHaveText(
+    "農業の暗記シート · 第1版",
+  );
+  await expect(legend.locator(".memory-count")).toHaveText("1");
 });

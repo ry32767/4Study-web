@@ -10,7 +10,12 @@ import {
   shiftDay,
   weekStart,
 } from "./planner.js";
-import { figureFootprint, recallBlanks } from "./practice.js";
+import {
+  figureFootprint,
+  hasFigureSize,
+  recallBlanks,
+  validWorksheetFigure,
+} from "./practice.js";
 
 const states = {
   todo: "未着手",
@@ -336,7 +341,7 @@ export function validateSheet(input, questions) {
     questions.filter((q) => q.status === "verified").map((q) => [keyOf(q), q]),
   );
   const sections = input.sections.map(
-    ({ title, page, figure, alt, figures, items }) => {
+    ({ title, page, figure, alt, figures, items, practice }) => {
       const images = figures ?? (figure ? [{ src: figure, alt }] : []);
       if (
         typeof title !== "string" ||
@@ -352,14 +357,20 @@ export function validateSheet(input, questions) {
         images.some(
           (image) =>
             !image ||
-            typeof image.src !== "string" ||
+            !validWorksheetFigure(image.src) ||
             image.src.length > 750000 ||
-            !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(
-              image.src,
-            ) ||
             (image.alt != null &&
-              (typeof image.alt !== "string" || image.alt.length > 200)),
-        )
+              (typeof image.alt !== "string" || image.alt.length > 200)) ||
+            (image.title != null &&
+              (typeof image.title !== "string" || image.title.length > 200)) ||
+            ((image.width != null || image.height != null) &&
+              !hasFigureSize(image)),
+        ) ||
+        (practice != null &&
+          [practice.prompt, practice.answer].some(
+            (value) =>
+              typeof value !== "string" || !value.trim() || value.length > 2000,
+          ))
       )
         throw new Error(
           "範囲、出典ページ、図（PNG・JPEG・WebP）を確認してください。",
@@ -367,7 +378,15 @@ export function validateSheet(input, questions) {
       return {
         title,
         page: String(page),
-        figures: images.map(({ src, alt }) => ({ src, alt: alt || "" })),
+        figures: images.map(({ src, alt, title, width, height }) => ({
+          src,
+          alt: alt || "",
+          ...(title ? { title } : {}),
+          ...(width != null ? { width, height } : {}),
+        })),
+        ...(practice
+          ? { practice: { prompt: practice.prompt, answer: practice.answer } }
+          : {}),
         items: items.map(
           ({
             number,

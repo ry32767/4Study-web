@@ -51,6 +51,22 @@ export function figureFootprint({ x, y, width, height }) {
     : null;
 }
 
+export function validWorksheetFigure(src) {
+  return (
+    typeof src === "string" &&
+    (/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(src) ||
+      /^study\/worksheets\/[a-z0-9_-]{1,100}\/[0-9a-f]{20}\.(?:png|jpeg|webp)$/.test(
+        src,
+      ))
+  );
+}
+
+export function hasFigureSize({ width, height }) {
+  return [width, height].every(
+    (v) => Number.isSafeInteger(v) && v > 0 && v <= 8192,
+  );
+}
+
 export function questionList(data, state) {
   const latest = new Map();
   for (const q of data.questions.filter((q) => q.status === "verified"))
@@ -120,14 +136,7 @@ export function sheetData(data, state) {
           : section.figure
             ? [{ src: section.figure, alt: section.alt }]
             : []
-        ).map((image) =>
-          image &&
-          /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(
-            image.src,
-          )
-            ? image
-            : null,
-        ),
+        ).map((image) => (validWorksheetFigure(image?.src) ? image : null)),
         items: section.items.flatMap((item) => {
           if (!Number.isSafeInteger(item?.number) || item.number < 1) return [];
           const q = data.questions.find(
@@ -145,6 +154,7 @@ export function sheetData(data, state) {
       available.set(row.record_key, {
         label: row.payload.title,
         version: row.revision,
+        catalogVersion: row.payload.catalogVersion,
         sections,
       });
   }
@@ -172,7 +182,9 @@ export function sheetData(data, state) {
     for (const b of recallBlanks(q))
       section.items.push({ number: ++sheet.count, q, b });
   }
-  const matched = new Set(questionList(data, state).map((q) => q.id));
+  const matched = new Set(
+    questionList(data, { ...state, reviewOnly: false }).map((q) => q.id),
+  );
   const sheets = [...available].filter(([, sheet]) =>
     sheet.sections.some((s) => s.items.some(({ q }) => matched.has(q.id))),
   );
@@ -203,12 +215,19 @@ export function recommended(data, state, day) {
     }));
 }
 
-export function memoryView(
-  data,
-  state,
-  { esc, head, filters, agricultureUrl },
-) {
+export function memoryView(data, state, { esc, head, filters, catalog }) {
   const { key, sheet, sheets, visible } = sheetData(data, state);
+  const versions = new Map(
+    latestRecords(data.study_records ?? [], "sheet").map(
+      ({ record_key, payload }) => [record_key, payload.catalogVersion ?? 0],
+    ),
+  );
+  const offered = catalog.filter(
+    ({ id, version }) => version > (versions.get(id) ?? 0),
+  );
+  const publicOptions = offered.length
+    ? `<optgroup label="公開ワークシート">${offered.map((entry) => `<option value="catalog:${esc(entry.id)}">${esc(entry.subject)} ／ ${esc(entry.title)}（${entry.blanks}空欄）を${versions.has(entry.id) ? "更新" : "追加"}</option>`).join("")}</optgroup>`
+    : "";
   const answer = (item) => {
     const { q, b, number, x, y } = item;
     const count = mistakeCount(data.recall_events, q, b.id);
@@ -241,6 +260,17 @@ export function memoryView(
       const lines = Map.groupBy(within, (i) =>
         i.line != null ? `line:${i.line}` : `number:${i.number}`,
       );
+      const practice = section.practice
+        ? `<section class="memory-review"><h3>1文で説明</h3><p>${esc(section.practice.prompt)}</p><details><summary>解答例</summary><p>${esc(section.practice.answer)}</p></details></section>`
+        : "";
+      const answerKey = sheet.catalogVersion
+        ? `<details class="memory-review"><summary>解答一覧</summary><ul>${[
+            ...section.items,
+          ]
+            .sort((a, b) => a.number - b.number)
+            .map(({ number, b }) => `<li>${number}　${esc(b.answer)}</li>`)
+            .join("")}</ul></details>`
+        : "";
       return `<section class="memory-card" id="memory-range-${index}"><h2>${esc(section.title)}</h2>
       ${figures
         .map((figure, idx) => {
@@ -248,9 +278,12 @@ export function memoryView(
             (i) => onFigure(i) && (i.figureIndex ?? 0) === idx,
           );
           if (!figure || !pins.length) return "";
-          const drawing = `<div class="memory-figure"><img src="${esc(figure.src)}" alt="${esc(figure.alt || section.title)}">${pins.map(answer).join("")}</div>`;
+          const size = hasFigureSize(figure)
+            ? ` width="${figure.width}" height="${figure.height}"`
+            : "";
+          const drawing = `<div class="memory-figure"><img loading="lazy" src="${esc(figure.src)}" alt="${esc(figure.alt || section.title)}"${size}>${pins.map(answer).join("")}</div>`;
           const boxed = pins.some(figureFootprint);
-          return `<figure>${boxed ? `<div class="memory-figure-scroll" data-picture="${index}-${idx}" tabindex="0" aria-label="${esc(figure.alt || section.title)}">${drawing}</div>` : drawing}
+          return `<figure>${figure.title ? `<h3>${esc(figure.title)}</h3>` : ""}${boxed ? `<div class="memory-figure-scroll" data-picture="${index}-${idx}" tabindex="0" aria-label="${esc(figure.alt || section.title)}">${drawing}</div>` : drawing}
           ${
             state.memoryBulk
               ? `<figcaption>${pins
@@ -265,13 +298,13 @@ export function memoryView(
           }</figure>`;
         })
         .join("")}
-      ${[...lines.values()].map((entries) => `<div class="recall-line" data-memory-key="${esc(keyOf(entries[0].q))}"><p class="prose">${entries.map((i) => `${esc(i.b.before)} ${answer({ ...i, x: null, y: null })} ${esc(i.b.after)}`).join("")}</p></div>`).join("")}</section>`;
+      ${[...lines.values()].map((entries) => `<div class="recall-line" data-memory-key="${esc(keyOf(entries[0].q))}"><p class="prose">${entries.map((i) => `${esc(i.b.before)} ${answer({ ...i, x: null, y: null })} ${esc(i.b.after)}`).join("")}</p></div>`).join("")}
+      ${practice}${answerKey}</section>`;
     })
     .join("");
   return `${head("覚える", "暗記シートの付箋から答えを確認する")}
-    <p class="meta"><a href="${esc(agricultureUrl)}" target="_blank" rel="noopener">地理総合・農業の暗記シート（Web版）</a></p>
     <details class="memory-filters"><summary>教科・教材の絞り込み</summary>${filters}</details>
-    <div class="worksheet-toolbar"><label>暗記ワークシート<select id="memory-sheet">${sheets.map(([id, entry]) => `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(entry.label)}${entry.version ? ` · 第${entry.version}版` : ""}</option>`).join("")}</select></label>
+    <div class="worksheet-toolbar"><label>暗記ワークシート<select id="memory-sheet">${sheets.length ? "" : '<option value="" selected disabled>暗記ワークシートを選ぶ</option>'}${sheets.map(([id, entry]) => `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(entry.label)}${entry.version ? ` · 第${entry.version}版` : ""}</option>`).join("")}${publicOptions}</select></label>
       <div class="actions"><button data-action="memory-show">付箋をすべてはがす</button><button data-action="hide-answers">付箋をすべて戻す</button><button data-action="memory-new">新しい復習</button></div></div>
     <label class="check memory-filter"><input id="only-marked" type="checkbox" ${state.onlyMarked ? "checked" : ""}>間違えた箇所のある範囲</label>
     ${

@@ -1,5 +1,6 @@
 import { authoringBrief } from "./authoring.js";
 import { prepareTests } from "./test-import.js";
+import { openCatalogWorksheet, worksheetCatalog } from "./worksheet-catalog.js";
 import "./style.css";
 import { Store, client, localEnabled } from "./store.js";
 import { samples } from "./sample.js";
@@ -180,6 +181,20 @@ async function enter(user = null, local = false) {
   }
   if (store.demo) await store.plan(jstDay(), state.budget);
   if (generation !== state.generation) return;
+  const requested = new URLSearchParams(location.search).get("worksheet");
+  if (worksheetCatalog.some(({ id }) => id === requested)) {
+    try {
+      await selectCatalogWorksheet(requested);
+    } catch (error) {
+      if (state.store === store) {
+        state.tab = "memory";
+        await render();
+        notice(error.message);
+      }
+      return;
+    }
+  }
+  if (generation !== state.generation) return;
   await render();
 }
 function doneToday(q) {
@@ -320,17 +335,12 @@ function exercises() {
   <section class="panel"><div class="section-title"><h2>${esc(state.subject || modes.find(([mode]) => mode === state.practiceMode)[1])}</h2></div>${rows.map(({ q, reason }) => row(q, reason)).join("") || '<p class="empty">ここで解ける問題はありません。教科・単元から探すか、教材を登録してください。</p>'}</section>`;
 }
 function memory() {
-  return memoryView(
-    state.store.data,
-    { ...state, reviewOnly: false },
-    {
-      esc,
-      head,
-      filters: exerciseFilters(),
-      agricultureUrl:
-        import.meta.env.BASE_URL + "study/geography-agriculture.html",
-    },
-  );
+  return memoryView(state.store.data, state, {
+    esc,
+    head,
+    filters: exerciseFilters(),
+    catalog: worksheetCatalog,
+  });
 }
 function trend() {
   const all = activeAttempts(state.store.data.attempts);
@@ -681,6 +691,22 @@ function resetMemory() {
   state.memoryOpen.clear();
   state.memoryActive = "";
   state.memoryBulk = false;
+}
+
+async function selectCatalogWorksheet(id) {
+  const store = state.store;
+  await openCatalogWorksheet(store, id);
+  if (state.store !== store) return;
+  resetMemory();
+  state.source =
+    state.subject =
+    state.unit =
+    state.kind =
+    state.originalResult =
+      "";
+  state.exactOnly = state.onlyMarked = false;
+  state.memorySheet = id;
+  state.tab = "memory";
 }
 function recallRow(item, previous = null) {
   return {
@@ -1087,6 +1113,26 @@ document.addEventListener("click", async (event) => {
 document.addEventListener("change", async (event) => {
   const el = event.target;
   if (["source", "memory-sheet", "exact-only"].includes(el.id)) {
+    if (el.id === "memory-sheet" && el.value.startsWith("catalog:")) {
+      if (state.busy) return;
+      const store = state.store;
+      state.busy = el.disabled = true;
+      el.setAttribute("aria-busy", "true");
+      notice("公開ワークシートを読み込んでいます…");
+      try {
+        await selectCatalogWorksheet(el.value.slice("catalog:".length));
+        if (state.store === store) notice("暗記ワークシートを開きました。");
+      } catch (error) {
+        if (state.store === store) notice(error.message);
+      } finally {
+        state.busy = false;
+        if (state.store === store) {
+          await render();
+          document.getElementById(el.id)?.focus();
+        }
+      }
+      return;
+    }
     if (el.id === "source") {
       state.source = el.value;
       state.memorySheet = "";
