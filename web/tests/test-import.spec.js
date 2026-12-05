@@ -57,3 +57,75 @@ test("import unknown-date test, show all-time chart, and reimport without duplic
     /EC 60パーセント/,
   );
 });
+
+for (const width of [1440, 390]) {
+  test(
+    "compare same-report deviations at " + width + "px",
+    async ({ page }, testInfo) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await page.getByRole("button", { name: "サンプルで試す" }).click();
+      await navigate(page, "設定とデータ");
+      const example = {
+        exam_title: "中間考査",
+        exam_kind: "midterm",
+        taken_on: null,
+        subject: "数学",
+        score: 80,
+        max_points: null,
+        average: null,
+        rank: null,
+        participants: null,
+        source_id: "",
+        analysis_id: "",
+        memo: "",
+        supersedes: null,
+        series: "合成の成績票",
+        deviation_source: "成績票 p.1",
+        grading_source_id: "SYNTHETIC-REPORT",
+      };
+      const rows = [
+        { course: "数学B", deviation: 48.4 },
+        { course: "数学Ⅱ", deviation: 67.4 },
+        {
+          course: "数学Ⅲ",
+          deviation: 85,
+          grading_source_id: "UNRELATED-REPORT",
+        },
+      ].map((row, index) => ({
+        ...example,
+        ...row,
+        id: "12345678-1234-4234-8234-12345678901" + index,
+      }));
+      await page.locator("#test-record-file").setInputFiles({
+        name: "reports.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(
+          JSON.stringify({ schema_version: 1, test_results: rows }),
+        ),
+      });
+      await page.locator("#test-import-consent").check();
+      await page
+        .getByRole("button", { name: "テスト記録を取り込む", exact: true })
+        .click();
+      await navigate(page, "学習の見取り図");
+      await page.locator("#analysis-source").selectOption("tests");
+      const panel = page
+        .locator("section")
+        .filter({
+          has: page.getByRole("heading", { name: "偏差値で科目を比較" }),
+        })
+        .last();
+      await expect(panel.getByRole("table")).toHaveCount(0);
+      await page.locator("#days").selectOption("0");
+      await expect(panel.getByRole("rowheader")).toHaveText(["数学Ⅱ", "数学B"]);
+      await expect(panel.getByRole("cell")).toHaveText(["67.4", "48.4"]);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+      ).toBe(false);
+      await panel.screenshot({ path: testInfo.outputPath("deviation.png") });
+    },
+  );
+}
