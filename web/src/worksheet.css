@@ -218,6 +218,13 @@
 .recall-footer {
   justify-content: space-between;
 }
+.recall-tools {
+  align-items: stretch;
+}
+.recall-tools button {
+  font-size: 0.875rem;
+  padding-inline: 8px;
+}
 .recall-toolbar {
   margin-block: 16px;
   padding-block: 11px;

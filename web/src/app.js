@@ -1233,7 +1233,7 @@ document.addEventListener("change", async (event) => {
       notice("公開ワークシートを読み込んでいます…");
       try {
         await selectCatalogWorksheet(el.value.slice("catalog:".length));
-        if (state.store === store) notice("暗記ワークシートを開きました。");
+        if (state.store === store) notice("");
       } catch (error) {
         if (state.store === store) notice(error.message);
       } finally {
