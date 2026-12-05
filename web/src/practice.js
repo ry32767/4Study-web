@@ -1,4 +1,4 @@
-import { activeAttempts, keyOf } from "./core.js";
+import { activeAttempts, keyOf, safeStudyImage } from "./core.js";
 import { schoolGroup } from "./school.js";
 import { latestRecords, reviewCandidates } from "./planner.js";
 import { libraryItem, matchesLibrary } from "./library.js";
@@ -12,6 +12,22 @@ export const originalLabels = {
 };
 
 export function practiceChoices(q) {
+  // Image-based questions can refer to the original numbered options while
+  // retaining the short-answer storage format supported by the database.
+  const count = q.shared_context?.option_count;
+  if (
+    q.answer_format === "short" &&
+    !q.choices?.length &&
+    safeStudyImage(q.shared_context?.figure) &&
+    Number.isInteger(count) &&
+    count >= 2 &&
+    count <= 9 &&
+    [..."①②③④⑤⑥⑦⑧⑨".slice(0, count)].includes(q.answer)
+  )
+    return [..."①②③④⑤⑥⑦⑧⑨".slice(0, count)].map((number) => ({
+      id: number,
+      text: number,
+    }));
   if (!Array.isArray(q.choices) || q.choices.length !== 4) return [];
   const choices = q.choices.map((choice) =>
     typeof choice === "string" ? { id: choice, text: choice } : choice,
@@ -102,13 +118,7 @@ export function figureFootprint({ x, y, width, height }) {
 }
 
 export function validWorksheetFigure(src) {
-  return (
-    typeof src === "string" &&
-    (/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(src) ||
-      /^study\/worksheets\/[a-z0-9_-]{1,100}\/[0-9a-f]{20}\.(?:png|jpeg|webp)$/.test(
-        src,
-      ))
-  );
+  return safeStudyImage(src);
 }
 
 export function hasFigureSize({ width, height }) {

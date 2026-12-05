@@ -1,4 +1,10 @@
 export const SCHEMA_VERSION = 1;
+export const safeStudyImage = (src) =>
+  typeof src === "string" &&
+  (/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(src) ||
+    /^study\/worksheets\/[a-z0-9_-]{1,100}\/[0-9a-f]{20}\.(?:png|jpeg|webp)$/.test(
+      src,
+    ));
 export const keyOf = (q) => `${q.id}@${q.version}`;
 export const jstDay = (date = new Date()) =>
   new Date(+date + 9 * 3600000).toISOString().slice(0, 10);
@@ -211,7 +217,7 @@ export function validateQuestions(input) {
       typeof shared_context !== "object" ||
       Array.isArray(shared_context) ||
       Object.keys(shared_context).some(
-        (k) => !["text", "figure", "alt"].includes(k),
+        (k) => !["text", "figure", "alt", "option_count"].includes(k),
       ) ||
       (shared_context.text !== undefined &&
         (typeof shared_context.text !== "string" ||
@@ -222,8 +228,16 @@ export function validateQuestions(input) {
       (shared_context.figure !== undefined &&
         (typeof shared_context.figure !== "string" ||
           shared_context.figure.length > 750000 ||
-          !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(
-            shared_context.figure,
+          !safeStudyImage(shared_context.figure))) ||
+      (shared_context.option_count !== undefined &&
+        (!Number.isInteger(shared_context.option_count) ||
+          shared_context.option_count < 2 ||
+          shared_context.option_count > 9 ||
+          answer_format !== "short" ||
+          choices.length !== 0 ||
+          !safeStudyImage(shared_context.figure) ||
+          ![..."①②③④⑤⑥⑦⑧⑨".slice(0, shared_context.option_count)].includes(
+            q.answer,
           ))) ||
       (Object.keys(shared_context).length > 0 &&
         !shared_context.text?.trim() &&

@@ -3292,5 +3292,91 @@
         ]
       }
     ]
+  },
+  "GEO-WINNING-COMPASS-MEMORY-20261206": {
+    "version": 1,
+    "scopeNote": "原本 p.40–43 の空欄と p.44–51 の演習。56・57は順不同。演習の解答は解答冊子 p.12–13 に基づく。",
+    "units": [
+      {
+        "name": "原本 p.40–41",
+        "sections": [0],
+        "drills": [
+          "GEO-WINNING-20261206-E01@1",
+          "GEO-WINNING-20261206-E02@1",
+          "GEO-WINNING-20261206-E03@1",
+          "GEO-WINNING-20261206-E04@1",
+          "GEO-WINNING-20261206-E05@1",
+          "GEO-WINNING-20261206-E06@1",
+          "GEO-WINNING-20261206-E07@1",
+          "GEO-WINNING-20261206-E08@1",
+          "GEO-WINNING-20261206-E09@1",
+          "GEO-WINNING-20261206-E10@1",
+          "GEO-WINNING-20261206-E11@1",
+          "GEO-WINNING-20261206-E12@1",
+          "GEO-WINNING-20261206-E13@1",
+          "GEO-WINNING-20261206-E14@1",
+          "GEO-WINNING-20261206-E15@1",
+          "GEO-WINNING-20261206-E16@1",
+          "GEO-WINNING-20261206-E17@1",
+          "GEO-WINNING-20261206-E18@1",
+          "GEO-WINNING-20261206-E19@1",
+          "GEO-WINNING-20261206-E20@1",
+          "GEO-WINNING-20261206-E21@1"
+        ],
+        "extraPins": [
+          {
+            "number": 10,
+            "x": 32.907,
+            "y": 54.979
+          },
+          {
+            "number": 13,
+            "x": 35.13,
+            "y": 60.854
+          },
+          {
+            "number": 14,
+            "x": 32.065,
+            "y": 63.974
+          },
+          {
+            "number": 17,
+            "x": 35.433,
+            "y": 73.061
+          },
+          {
+            "number": 19,
+            "x": 70.226,
+            "y": 28.912
+          }
+        ]
+      },
+      {
+        "name": "原本 p.42–43",
+        "sections": [1],
+        "drills": [
+          "GEO-WINNING-20261206-E22@1",
+          "GEO-WINNING-20261206-E23@1",
+          "GEO-WINNING-20261206-E24@1",
+          "GEO-WINNING-20261206-E25@1",
+          "GEO-WINNING-20261206-E26@1",
+          "GEO-WINNING-20261206-E27@1",
+          "GEO-WINNING-20261206-E28@1",
+          "GEO-WINNING-20261206-E29@1"
+        ],
+        "extraPins": [
+          {
+            "number": 35,
+            "x": 30.723,
+            "y": 21.223
+          },
+          {
+            "number": 37,
+            "x": 31.124,
+            "y": 29.667
+          }
+        ]
+      }
+    ]
   }
 }

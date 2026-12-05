@@ -34,6 +34,7 @@ import "./style.css";
 import "./library.css";
 import "./worksheet.css";
 import { Store, client, localEnabled } from "./store.js";
+import { safeStudyImage } from "./core.js";
 import { samples } from "./sample.js";
 import { SCHOOL, schoolGroup, schoolSummary, validateTest } from "./school.js";
 import { analysisView, testsView, testDialog, testTrend } from "./school-ui.js";
@@ -928,14 +929,10 @@ function attemptForm(q, old = null) {
       )
     : q;
   const context = source?.shared_context;
-  const figure =
-    context?.figure &&
-    /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(
-      context.figure,
-    );
+  const figure = safeStudyImage(context?.figure);
   const shared =
     context?.text || figure
-      ? ` <details class="shared-context" open><summary>共通本文・図表</summary><p class="prose">${esc(context.text)}</p>${figure ? `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p></details>`
+      ? ` <details class="shared-context" open><summary>共通本文・図表</summary><p class="prose">${esc(context.text)}</p>${figure ? `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">${context.figure.startsWith("study/worksheets/") ? `<p><a href="${esc(context.figure)}" target="_blank" rel="noopener noreferrer">原本画像を拡大して開く</a></p>` : ""}` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p></details>`
       : "";
   const response = choices.length
     ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${choices.map((choice, i) => `<label class="choice"><input type="radio" name="response" value="${esc(choice.id)}" required><span>${i + 1}. ${esc(choice.text)}</span></label>`).join("")}</fieldset>`

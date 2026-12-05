@@ -47,7 +47,7 @@ GitHub Actions Variablesの `VITE_SUPABASE_URL` と `VITE_SUPABASE_PUBLISHABLE_K
 
 [情報Ⅰ](https://ry32767.github.io/4Study-web/?worksheet=INFO1-LESSON-MEMORY-20261205)（151空欄・4択31問・1か所穴埋め151問）と[Active Writing](https://ry32767.github.io/4Study-web/?worksheet=LE2-ACTIVE-WRITING-MEMORY-20261205)（73空欄・文中穴埋め16問・並べ替え16問・1か所穴埋め73問）を公開ワークシートから追加できます。各単元から演習を開けます。追加した穴埋めは暗記シート内の全空欄を1問ずつ練習するための問題で、原本の全問題収録を意味しません。
 
-[地理ワーク Winning COM.-PASS](https://ry32767.github.io/4Study-web/study/winning-compass/) は暗記画面からリンクする専用ページです。原本 p.40〜51 の60空欄と演習問1〜29を原本画像で表示し、解答冊子 p.12〜15 に照合した公式解答を掲載します。記入欄はブラウザ内保存で、4Studyの演習履歴には連動しません。
+[地理ワーク Winning COM.-PASS](https://ry32767.github.io/4Study-web/?worksheet=GEO-WINNING-COMPASS-MEMORY-20261206) は共通の暗記・演習画面から開けます。原本 p.40〜51 の60空欄（付箋67箇所）と演習問1〜29を原本画像で表示し、解答冊子 p.12〜15 に照合した公式解答を使います。4択16問・6択12問・9択1問は原本の番号を選択して自動採点し、本人の学習記録に保存します。
 
 ## 公開
 
