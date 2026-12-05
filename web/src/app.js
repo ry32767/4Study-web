@@ -1,7 +1,12 @@
 import { authoringBrief } from "./authoring.js";
 import { prepareTests } from "./test-import.js";
 import { openCatalogWorksheet, worksheetCatalog } from "./worksheet-catalog.js";
-import { memoryScope, memoryView, memoryUnits } from "./worksheet-view.js";
+import {
+  memoryScope,
+  memoryView,
+  memoryUnits,
+  unitPracticeKeys,
+} from "./worksheet-view.js";
 import "./style.css";
 import "./worksheet.css";
 import { Store, client, localEnabled } from "./store.js";
@@ -552,7 +557,7 @@ function revealAttempt(form, q) {
     form.append(input);
   } else if (q.answer_format === "short" && !state.modal?.old) {
     const value = form.elements.response.value.trim();
-    if (!value) throw new Error("穴埋めの答えを入力してください。");
+    if (!value) throw new Error("答えを入力してください。");
     const correct =
       value.normalize("NFKC") === q.answer.trim().normalize("NFKC");
     form.elements.score.value = correct ? q.max_points : 0;
@@ -579,7 +584,7 @@ function modal(html) {
 function gradeFields(q, old = null) {
   return `<div class="two"><label>獲得点 / ${q.max_points}点<input name="score" type="number" min="0" max="${q.max_points}" step="any" value="${old?.score ?? ""}" placeholder="空欄なら未採点"></label><label>採点方法<select name="grading"><option value="self" ${old?.grading === "self" ? "selected" : ""}>自己採点</option><option value="school" ${old?.grading === "school" ? "selected" : ""}>学校採点</option></select></label></div><label>解くときの自信<select name="confidence"><option value="unknown">未回答</option><option value="sure" ${old?.confidence === "sure" ? "selected" : ""}>自信あり</option><option value="unsure" ${old?.confidence === "unsure" ? "selected" : ""}>不安がある</option></select></label><label class="check"><input type="checkbox" name="hint" ${old?.hint ? "checked" : ""}>解答前にヒントを使った</label>`;
 }
-async function solve(key, old = null) {
+async function solve(key, old = null, unitQueue = null) {
   const q = state.store.data.questions.find(
     (q) => keyOf(q) === key && q.status === "verified",
   );
@@ -603,24 +608,25 @@ async function solve(key, old = null) {
               (q) => keyOf(q) === key && q.status === "verified",
             ),
           )
-        : from === "today" && state.store.demo && !state.usePlanner
-          ? state.store.data.daily_sets
-              .find((p) => p.day === jstDay())
-              .items.map((i) => `${i.question_id}@${i.question_version}`)
-          : from === "today"
-            ? (planContext(state).saved?.payload.items ?? [])
-                .map((i) => i.question)
-                .filter(Boolean)
-            : state.practiceMode === "recommended" && !state.store.demo
-              ? [
-                  ...recommended(state.store.data, state, jstDay()).map(
-                    ({ q }) => keyOf(q),
-                  ),
-                  ...questionList(state.store.data, state)
-                    .filter((q) => q.kind === "variant")
-                    .map(keyOf),
-                ]
-              : questionList(state.store.data, state).map(keyOf);
+        : (unitQueue ??
+          (from === "today" && state.store.demo && !state.usePlanner
+            ? state.store.data.daily_sets
+                .find((p) => p.day === jstDay())
+                .items.map((i) => `${i.question_id}@${i.question_version}`)
+            : from === "today"
+              ? (planContext(state).saved?.payload.items ?? [])
+                  .map((i) => i.question)
+                  .filter(Boolean)
+              : state.practiceMode === "recommended" && !state.store.demo
+                ? [
+                    ...recommended(state.store.data, state, jstDay()).map(
+                      ({ q }) => keyOf(q),
+                    ),
+                    ...questionList(state.store.data, state)
+                      .filter((q) => q.kind === "variant")
+                      .map(keyOf),
+                  ]
+                : questionList(state.store.data, state).map(keyOf)));
     if (!queue.includes(key)) queue.push(key);
     state.resumePractice = false;
     state.practice = {
@@ -697,7 +703,7 @@ function attemptForm(q, old = null) {
     context?.text || figure
       ? ` <details class="shared-context" open><summary>共通本文・図表</summary><p class="prose">${esc(context.text)}</p>${figure ? `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p></details>`
       : "";
-  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small>${shared}<p class="problem prose">${esc(q.prompt)}</p><form id="attempt-form" class="stack">${choices ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${q.choices.map((c, i) => `<label class="choice"><input type="radio" name="response" value="${esc(c)}" required><span>${i + 1}. ${esc(c)}</span></label>`).join("")}</fieldset>` : q.answer_format === "short" && !old ? `<label>穴埋めの答え<input name="response" maxlength="200" required></label>` : `<label>自分の回答・途中式<textarea name="response" maxlength="20000" placeholder="紙で解いた場合はメモだけでも構いません。">${esc(old?.response || "")}</textarea></label>`}<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden><div class="answer-block"><h3>解答</h3><p class="answer prose">${esc(q.answer)}</p><p id="choice-feedback" role="status"></p><h3>解答解説・考え方</h3><p class="prose">${esc(q.explanation || "解説は未登録です。出典を確認してください。")}</p></div><div class="stack">${gradeFields(q, old)}<p class="source">出典 ${esc(q.source_label)} / ${esc(q.source_page)}ページ / 問${esc(q.source_question || "未登録")}<br>原本ID ${esc(q.source_id)} ・ 分析ID ${esc(q.analysis_id)} ・ 弱点ID ${esc(q.weakness_id)}</p><button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div><p class="error" role="alert" id="attempt-error"></p></form>`;
+  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small>${shared}<p class="problem prose">${esc(q.prompt)}</p><form id="attempt-form" class="stack">${choices ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${q.choices.map((c, i) => `<label class="choice"><input type="radio" name="response" value="${esc(c)}" required><span>${i + 1}. ${esc(c)}</span></label>`).join("")}</fieldset>` : q.answer_format === "short" && !old ? `<label>答え<input name="response" maxlength="200" required></label>` : `<label>自分の回答・途中式<textarea name="response" maxlength="20000" placeholder="紙で解いた場合はメモだけでも構いません。">${esc(old?.response || "")}</textarea></label>`}<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden><div class="answer-block"><h3>解答</h3><p class="answer prose">${esc(q.answer)}</p><p id="choice-feedback" role="status"></p><h3>解答解説・考え方</h3><p class="prose">${esc(q.explanation || "解説は未登録です。出典を確認してください。")}</p></div><div class="stack">${gradeFields(q, old)}<p class="source">出典 ${esc(q.source_label)} / ${esc(q.source_page)}ページ / 問${esc(q.source_question || "未登録")}<br>原本ID ${esc(q.source_id)} ・ 分析ID ${esc(q.analysis_id)} ・ 弱点ID ${esc(q.weakness_id)}</p><button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div><p class="error" role="alert" id="attempt-error"></p></form>`;
 }
 function practiceScreen() {
   const p = state.practice;
@@ -1012,6 +1018,13 @@ document.addEventListener("click", async (event) => {
       state.exactOnly = false;
       state.practiceDrafts.clear();
       login();
+    } else if (action === "memory-practice") {
+      const sheet = sheetData(state.store.data, state);
+      const unit = memoryScope(memoryUnits(sheet), state.memoryUnit);
+      const queue = unitPracticeKeys(unit, state.store.data.questions);
+      if (!queue.length)
+        throw new Error("この単元の演習問題が見つかりません。");
+      await solve(queue[0], null, queue);
     } else if (action === "solve") await solve(button.dataset.key);
     else if (action === "practice-back") {
       rememberDraft();
