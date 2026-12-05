@@ -340,11 +340,12 @@ function exercises() {
   <section class="panel"><div class="section-title"><h2>${esc(state.subject || modes.find(([mode]) => mode === state.practiceMode)[1])}</h2></div>${rows.map(({ q, reason }) => row(q, reason)).join("") || '<p class="empty">ここで解ける問題はありません。教科・単元から探すか、教材を登録してください。</p>'}</section>`;
 }
 function memory() {
-  return memoryView(state.store.data, state, {
+  const sheet = memoryView(state.store.data, state, {
     esc,
     filters: exerciseFilters(),
     catalog: worksheetCatalog,
   });
+  return `${head("覚える", "")}<div class="recall-content">${sheet}</div>`;
 }
 function trend() {
   const all = activeAttempts(state.store.data.attempts);
@@ -470,10 +471,7 @@ async function render(focus = false) {
     .join("");
   const status = `<div class="status"><span class="badge ${state.store.pending.length ? "warn" : ""}">${state.store.demo ? "サンプル" : state.store.local ? "端末に保存" : state.store.pending.length ? `未同期 ${state.store.pending.length}件` : "同期済み"}</span>
     ${!state.store.onDevice ? '<button data-action="sync">同期</button>' : ""}<button data-action="logout">${state.store.onDevice ? "入口へ戻る" : "ログアウト"}</button></div>`;
-  app.innerHTML =
-    state.tab === "memory"
-      ? `<div class="recall-shell"><header class="recall-header"><div class="recall-head-inner"><button class="recall-brand" type="button" data-action="tab" data-tab="today" aria-label="4Studyの今日の学習へ"><b aria-hidden="true">4</b>4Study</button><span>覚える</span><details class="recall-menu"><summary>学習メニュー</summary><div class="recall-menu-sheet"><nav aria-label="主なメニュー">${nav}</nav>${status}</div></details></div></header><main id="main">${content}</main></div>`
-      : `<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">4</span>4Study</div><nav aria-label="主なメニュー">${nav}</nav></aside>
+  app.innerHTML = `<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">4</span>4Study</div><nav aria-label="主なメニュー">${nav}</nav></aside>
     <div class="main-wrap"><header class="top"><div class="breadcrumb"><span>4Study</span><span aria-hidden="true">/</span><strong>${titles[state.tab] || "解く"}</strong></div>
     ${status}</header><main id="main">${content}
     ${state.tab === "settings" && state.store.conflicts.length ? '<div class="panel"><p>別端末と競合した変更が保留されています。</p><button data-action="conflicts">保留した入力を書き出す</button></div>' : ""}
@@ -1051,7 +1049,7 @@ document.addEventListener("click", async (event) => {
       await selectMemoryUnit(
         index,
         button.closest(".recall-next")
-          ? ".recall-unit-head h2"
+          ? ".recall-unit-head h3"
           : `.recall-index [data-unit="${index}"]`,
       );
     } else if (action === "memory-mode") {

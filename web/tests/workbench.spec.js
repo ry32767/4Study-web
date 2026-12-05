@@ -190,10 +190,29 @@ test("a published worksheet can be added from Remember and keeps its recall hist
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/");
   await page.getByRole("button", { name: "端末内で使う" }).click();
-  await page
-    .getByRole("button", { name: "覚える", exact: true })
-    .first()
-    .click();
+  const mainNav = page.getByRole("navigation", { name: "主なメニュー" });
+  const memoryTab = mainNav.getByRole("button", {
+    name: "覚える",
+    exact: true,
+  });
+  const todayTab = mainNav.getByRole("button", {
+    name: "今日の学習",
+    exact: true,
+  });
+  await expect(todayTab).toHaveAttribute("aria-current", "page");
+  const navColor = await page
+    .locator(".sidebar")
+    .evaluate((node) => getComputedStyle(node).backgroundColor);
+  await memoryTab.click();
+  await expect(memoryTab).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".sidebar")).toHaveCSS(
+    "background-color",
+    navColor,
+  );
+  await expect(page.locator("header.top .breadcrumb")).toContainText("覚える");
+  await expect(
+    page.getByRole("heading", { name: "覚える", exact: true }),
+  ).toBeVisible();
   const id = "GEO-AGRI-MEMORY-20261205";
   const picker = page.getByLabel("暗記ワークシート");
   await picker.selectOption("catalog:" + id);
@@ -211,7 +230,7 @@ test("a published worksheet can be added from Remember and keeps its recall hist
   let illustrations = 0;
   for (let i = 0; i < choices.length; i++) {
     await choose.selectOption(String(i));
-    await expect(page.locator(".recall-unit-head h2")).toHaveText(choices[i]);
+    await expect(page.locator(".recall-unit-head h3")).toHaveText(choices[i]);
     await expect(
       page.getByRole("heading", { name: "1文で説明", exact: true }),
     ).toBeVisible();
@@ -269,4 +288,16 @@ test("a published worksheet can be added from Remember and keeps its recall hist
   await page.screenshot({
     path: testInfo.outputPath("agriculture-desktop.png"),
   });
+  await expect(memoryTab).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".sidebar")).toHaveCSS(
+    "background-color",
+    navColor,
+  );
+  await todayTab.click();
+  await expect(todayTab).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("header.top .breadcrumb")).toContainText(
+    "今日の学習",
+  );
+  await memoryTab.click();
+  await expect(picker).toHaveValue(id);
 });
