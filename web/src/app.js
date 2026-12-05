@@ -1,6 +1,28 @@
+import {
+  titles,
+  navigation,
+  exerciseNavigation,
+  routeUrl,
+  readRoute,
+} from "./navigation.js";
 import { authoringBrief } from "./authoring.js";
 import { prepareTests } from "./test-import.js";
-import { openCatalogWorksheet, worksheetCatalog } from "./worksheet-catalog.js";
+import {
+  loadCatalogWorksheet,
+  openCatalogWorksheet,
+  worksheetCatalog,
+} from "./worksheet-catalog.js";
+import worksheetLayouts from "./worksheet-layouts.json";
+import {
+  chooseExamScope,
+  libraryFilters,
+  libraryItem,
+  librarySelection,
+  matchesLibrary,
+  publicLibrary,
+  questionLibrary,
+  updateLibrarySelection,
+} from "./library.js";
 import {
   memoryScope,
   memoryView,
@@ -8,6 +30,7 @@ import {
   unitPracticeKeys,
 } from "./worksheet-view.js";
 import "./style.css";
+import "./library.css";
 import "./worksheet.css";
 import { Store, client, localEnabled } from "./store.js";
 import { samples } from "./sample.js";
@@ -15,6 +38,8 @@ import { SCHOOL, schoolGroup, schoolSummary, validateTest } from "./school.js";
 import { analysisView, testsView, testDialog, testTrend } from "./school-ui.js";
 import {
   questionList,
+  objectiveAnswer,
+  practiceChoices,
   mistakeCount,
   practiceMistakes,
   originalLabels,
@@ -33,11 +58,13 @@ import {
   applyWorkbench,
   authorView,
   classroomAction,
+  dashboardView,
+  fillAvailabilityForm,
   goalsView,
   inboxView,
-  paperView,
   planContext,
   planView,
+  updatePlanSelection,
   validateSheet,
 } from "./workbench.js";
 import {
@@ -68,13 +95,12 @@ const dateLabel = (v) =>
   });
 const state = {
   store: null,
-  tab: "today",
+  tab: "dashboard",
   schoolGroup: "数II",
   schoolCourse: "",
   analysisSource: "practice",
   testOld: null,
   subject: "",
-  unit: "",
   kind: "",
   days: 30,
   budget: 20,
@@ -85,7 +111,6 @@ const state = {
   originalResult: "",
   onlyMarked: false,
   memorySheet: "",
-  source: "",
   exactOnly: false,
   practiceDrafts: new Map(),
   generation: 0,
@@ -97,28 +122,189 @@ const state = {
   memoryUnit: 0,
   memoryActive: "",
   recallSession: "",
-  reviewOnly: true,
   includeVariants: false,
-  practiceMode: "recommended",
+  practiceMode: "all",
+  exerciseFilters: librarySelection(),
+  memoryFilters: librarySelection(),
+  libraryOpen: {
+    exercise: new Set(["subjects"]),
+    memory: new Set(["subjects"]),
+  },
 };
-const titles = {
-  today: "今日の学習",
-  inbox: "受信箱",
-  goals: "目標",
-  subjects: "教科別の演習",
-  memory: "覚える",
-  paper: "正誤記録シート",
-  analysis: "学習の見取り図",
-  test_records: "テストの記録",
-  history: "学習の記録",
-  author: "教材を作る",
-  settings: "設定とデータ",
-};
-const navGroups = [
-  ["学習計画", ["today", "inbox", "goals"]],
-  ["取り組む", ["subjects", "memory", "paper", "author"]],
-  ["振り返る", ["analysis", "test_records", "history", "settings"]],
-];
+const publicExercises = publicLibrary(
+  worksheetCatalog,
+  worksheetLayouts,
+  "exercise",
+);
+const publicSheets = publicLibrary(
+  worksheetCatalog,
+  worksheetLayouts,
+  "memory",
+);
+const examScopes = worksheetCatalog.filter(({ examScope }) => examScope);
+// Keep private filters, worksheet positions and practice sessions in memory. Only
+// the public page name, planning period and public worksheet ID enter the URL.
+const routeSnapshots = new Map();
+let currentEntry = null;
+let currentScreen = "";
+let pendingTraversal = false;
+window.history.scrollRestoration = "manual";
+window.addEventListener(
+  "scroll",
+  () => {
+    const entry = routeSnapshots.get(currentEntry);
+    if (entry) entry.scrollY = window.scrollY;
+  },
+  { passive: true },
+);
+
+function clearNavigation() {
+  routeSnapshots.clear();
+  currentEntry = null;
+  currentScreen = "";
+  pendingTraversal = false;
+}
+
+function recordRoute() {
+  const publicSheet =
+    state.tab === "memory" &&
+    worksheetCatalog.some(({ id }) => id === state.memorySheet)
+      ? state.memorySheet
+      : "";
+  const url = routeUrl(
+    state.tab,
+    state.planView,
+    publicSheet,
+    state.memoryUnit,
+  );
+  const screen = JSON.stringify([
+    state.tab,
+    state.tab === "today" ? state.planView : "",
+    state.tab === "memory" ? [state.memorySheet, state.memoryUnit] : "",
+  ]);
+  if (pendingTraversal && currentScreen !== screen) return;
+  if (!currentEntry || currentScreen !== screen) {
+    const first = !currentEntry;
+    currentEntry = crypto.randomUUID();
+    currentScreen = screen;
+    window.history[first ? "replaceState" : "pushState"](
+      { studyEntry: currentEntry },
+      "",
+      url,
+    );
+  }
+  const fields = [
+    "tab",
+    "planView",
+    "usePlanner",
+    "historyId",
+    "subject",
+    "source",
+    "unit",
+    "kind",
+    "memorySheet",
+    "memoryUnit",
+    "onlyMarked",
+    "exactOnly",
+    "practiceMode",
+    "includeVariants",
+    "schoolGroup",
+    "schoolCourse",
+    "analysisSource",
+    "days",
+    "originalResult",
+  ];
+  const snapshot = Object.fromEntries(fields.map((key) => [key, state[key]]));
+  if (state.tab === "subjects" || state.tab === "memory") {
+    snapshot.exerciseFilters = structuredClone(state.exerciseFilters);
+    snapshot.memoryFilters = structuredClone(state.memoryFilters);
+    snapshot.libraryOpen = structuredClone(state.libraryOpen);
+    snapshot.memoryOpen = new Set(state.memoryOpen);
+    snapshot.memoryActive = state.memoryActive;
+  }
+  if (state.tab === "practice") {
+    snapshot.practice = state.practice;
+    snapshot.practiceDrafts = state.practiceDrafts;
+  }
+  routeSnapshots.set(currentEntry, {
+    screen,
+    snapshot,
+    scrollY: routeSnapshots.get(currentEntry)?.scrollY ?? 0,
+  });
+  if (routeSnapshots.size > 80)
+    routeSnapshots.delete(routeSnapshots.keys().next().value);
+}
+
+async function restoreRoute() {
+  const store = state.store;
+  if (!store) return;
+  rememberDraft();
+  document.querySelector("dialog[open]")?.close();
+  state.planDraft = null;
+  state.modal = null;
+  const entry = window.history.state?.studyEntry;
+  const saved = routeSnapshots.get(entry);
+  if (saved) {
+    currentEntry = entry;
+    currentScreen = saved.screen;
+    Object.assign(state, saved.snapshot);
+    await render(true);
+    if (state.tab === "practice") restorePracticeDraft();
+    window.scrollTo(0, saved.scrollY);
+  } else {
+    currentEntry = null;
+    const rendered = await openLocation();
+    if (!rendered && state.store === store) await render(true);
+  }
+}
+
+async function openLocation() {
+  const { tab, planView, worksheet, unit } = readRoute();
+  state.tab = tab === "practice" ? "subjects" : tab;
+  state.planView = planView;
+  if (tab === "practice") {
+    const previous = state.store.privateValue("practice", null);
+    if (
+      previous &&
+      state.store.data.questions.some(
+        (q) => keyOf(q) === previous.key && q.status === "verified",
+      )
+    ) {
+      state.resumePractice = true;
+      await solve(previous.key);
+      return true;
+    }
+  }
+  if (state.tab === "inbox") await refreshClassroom();
+  if (
+    state.tab === "memory" &&
+    worksheetCatalog.some(({ id }) => id === worksheet)
+  ) {
+    try {
+      await selectCatalogWorksheet(worksheet);
+      if (state.store && Number.isSafeInteger(unit) && unit > 0) {
+        const units = memoryUnits(sheetData(state.store.data, state));
+        if (units.some((item) => item.index === unit)) state.memoryUnit = unit;
+      }
+    } catch (error) {
+      notice(error.message);
+    }
+  }
+}
+
+window.addEventListener("popstate", () => {
+  if (!state.store) return;
+  if (state.busy) pendingTraversal = true;
+  else restoreRoute().catch((error) => notice(error.message));
+});
+
+function finishAction() {
+  state.busy = false;
+  if (pendingTraversal) {
+    pendingTraversal = false;
+    restoreRoute().catch((error) => notice(error.message));
+  }
+}
 let noticeTimer;
 function notice(message) {
   clearTimeout(noticeTimer);
@@ -144,26 +330,31 @@ function options(values, current, first) {
 function subjectFilter() {
   return `<label>教科<select id="subject">${options(subjects(), state.subject, "すべての教科")}</select></label>`;
 }
-function kindFilter() {
-  return `<label>問題の種類<select id="kind">${options(["review", "variant"], state.kind, "復習と類題").replace(">review<", ">テストの復習<").replace(">variant<", ">類題<")}</select></label>`;
-}
 function head(text, sub) {
-  return `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${text}</h1>${sub ? `<p class="muted">${sub}</p>` : ""}</div></div>`;
+  return `<div class="page-head"><div><h1 id="page-title" tabindex="-1">${text}</h1>${sub ? `<p class="muted">${sub}</p>` : ""}</div></div>${["subjects", "memory"].includes(state.tab) ? exerciseNavigation(state.tab) : ""}`;
 }
 function login(message = "") {
   state.store = null;
   state.practice = null;
-  state.tab = "today";
+  clearNavigation();
+  state.tab = "dashboard";
   state.planDraft = null;
   state.classroom = [];
   state.memoryOpen.clear();
   state.memorySeen.clear();
   state.memoryUnit = 0;
   state.memoryActive = "";
+  state.memorySheet = "";
+  state.memoryFilters = librarySelection();
+  state.exerciseFilters = librarySelection();
+  state.libraryOpen = {
+    exercise: new Set(["subjects"]),
+    memory: new Set(["subjects"]),
+  };
   state.practiceDrafts.clear();
-  state.paperEdit = state.goalEdit = state.goalParent = "";
-  state.paperItem = null;
-  state.paperSeed = null;
+  state.goalEdit = state.goalParent = state.prepGoal = "";
+  state.availabilityDay = "";
+  state.availabilityOpen = false;
   importRows = testImportInput = sheetImport = null;
   app.innerHTML = `<main class="login" id="main"><section class="login-intro"><div class="brand"><span class="brand-mark">4</span>4Study</div><h1>学習の記録と計画</h1><p>提出課題、毎日の計画、解き直しをひとつの場所で。</p></section><section class="panel login-form"><h2>${localEnabled ? "このPCで使う" : "ログイン"}</h2>${client ? `<form id="login-form" class="stack"><label>メールアドレス<input type="email" name="email" autocomplete="username" required></label><label>パスワード<input type="password" name="password" autocomplete="current-password" required></label><p class="error" id="login-error" role="alert">${esc(message)}</p><button class="primary" type="submit">ログイン</button></form>` : localEnabled ? `<p>入力と記録はこのブラウザに保存します。設定からJSONを書き出せます。</p><div class="actions"><button class="primary" data-action="local">端末内で使う</button><button data-action="demo">サンプルで試す</button></div><p class="meta">サンプルは合成問題を使った体験用です。</p>` : '<p class="error">Supabaseの接続先が未設定のため、現在ログインできません。</p>'}</section></main>`;
 }
@@ -191,21 +382,8 @@ async function enter(user = null, local = false) {
   }
   if (store.demo) await store.plan(jstDay(), state.budget);
   if (generation !== state.generation) return;
-  const requested = new URLSearchParams(location.search).get("worksheet");
-  if (worksheetCatalog.some(({ id }) => id === requested)) {
-    try {
-      await selectCatalogWorksheet(requested);
-    } catch (error) {
-      if (state.store === store) {
-        state.tab = "memory";
-        await render();
-        notice(error.message);
-      }
-      return;
-    }
-  }
-  if (generation !== state.generation) return;
-  await render();
+  const rendered = await openLocation();
+  if (generation === state.generation && !rendered) await render();
 }
 function doneToday(q) {
   return activeAttempts(state.store.data.attempts).some(
@@ -217,7 +395,7 @@ function doneToday(q) {
 }
 function row(q, reason = "") {
   const done = doneToday(q);
-  return `<article class="question-row"><div><span class="badge">${esc(schoolGroup(q.subject, q.course) || q.subject)}</span> <small>${esc(q.course)} / ${esc(q.unit)}</small><h3>${esc(q.prompt.length > 60 ? q.prompt.slice(0, 60) + "…" : q.prompt)}</h3><p class="meta">${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分${reason ? ` ・ ${esc(reason)}` : ""}<br>${q.source_fidelity === "exact" ? "原文照合済み" : q.source_fidelity === "adapted" ? "復習用に編集" : "原文一致は未確認"} ・ ${esc(originalLabels[q.original_result ?? "unknown"])} ・ 演習の誤答 ${practiceMistakes(state.store.data.attempts, q)}回 ・ 暗記の印 ${mistakeCount(state.store.data.recall_events, q)}回</p></div><div class="actions"><button ${done ? "" : 'class="primary"'} data-action="solve" data-key="${esc(keyOf(q))}">${done ? "もう一度" : "解く"}</button><button data-action="memorize" data-key="${esc(keyOf(q))}">覚える</button></div></article>`;
+  return `<article class="question-row"><div><span class="badge">${esc(schoolGroup(q.subject, q.course) || q.subject)}</span> <small>${esc(q.course)} / ${esc(q.unit)}</small><h3>${esc(q.prompt.length > 60 ? q.prompt.slice(0, 60) + "…" : q.prompt)}</h3><p class="meta">${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分${reason ? ` ・ ${esc(reason)}` : ""}<br>${q.source_fidelity === "exact" ? "原文照合済み" : q.source_fidelity === "adapted" ? "復習用に編集" : "原文一致は未確認"} ・ ${esc(originalLabels[q.original_result ?? "unknown"])} ・ 演習の誤答 ${practiceMistakes(state.store.data.attempts, q)}回 ・ 暗記の印 ${mistakeCount(state.store.data.recall_events, q)}回</p></div><div class="actions"><button ${done ? "" : 'class="primary"'} data-action="solve" data-key="${esc(keyOf(q))}">${done ? "もう一度" : "解く"}</button><button data-action="memorize" data-key="${esc(keyOf(q))}">暗記シートで復習</button></div></article>`;
 }
 function chart(groups) {
   if (groups.length < 3)
@@ -279,29 +457,7 @@ function today() {
   return `${head("今日の学習", "思い出す、確かめる、もう一度解く。今日の復習をここから。")}<section class="hero"><div><p class="eyebrow">今日の復習プラン</p><h2>${qs.length ? (complete === qs.length ? "今日の予定を完了しました。" : `残り${minutes}分。自分のペースで進もう。`) : "次の学びを用意しよう。"}</h2><p class="muted">${qs.length ? (state.store.demo ? "復習のタイミングと前回の結果から選びました。サンプルの記録は、このブラウザに保存します。" : "復習のタイミングと前回の結果から選びました。今日の問題は、端末を変えても同じです。") : "復習期限が来た問題はありません。教科別の演習から自由に解くか、確認済み問題を追加できます。"}</p>${next ? `<button class="primary" data-action="solve" data-key="${esc(keyOf(next.q))}">続きからはじめる →</button>` : '<button class="primary" data-action="tab" data-tab="subjects">教科別の演習を見る →</button>'}</div><div class="hero-stat"><strong>${complete}<span style="font-size:22px"> / ${qs.length}</span></strong><div class="progress" role="progressbar" aria-label="今日の完了問題" aria-valuenow="${complete}" aria-valuemin="0" aria-valuemax="${Math.max(qs.length, 1)}"><span style="width:${qs.length ? (complete / qs.length) * 100 : 0}%"></span></div><small>今日の完了数</small></div></section><div class="grid"><section class="panel"><div class="section-title"><h2>今日取り組む問題</h2><small>目標 ${plan.budget}分</small></div>${qs.map((r) => row(r.q, doneToday(r.q) ? "今日の記録あり" : r.reason)).join("") || '<p class="empty">今日の復習候補はありません。</p>'}</section><section class="panel"><div class="section-title"><h2>教科のバランス</h2><button class="link" data-action="tab" data-tab="analysis">詳しく</button></div>${chart(groups)}<p class="chart-legend">直近30日・各問題の最新得点。未評価の軸は点を表示しません。</p><ul class="metric-list"><li><span>これまでの解答</span><strong>${activeAttempts(state.store.data.attempts).length}回</strong></li><li><span>解答以外の学習</span><strong>${state.store.data.activities.reduce((n, a) => n + a.minutes, 0)}分</strong></li></ul></section></div>`;
 }
 function exerciseFilters() {
-  const units = [
-    ...new Set(
-      state.store.data.questions
-        .filter(
-          (q) =>
-            !state.subject ||
-            schoolGroup(q.subject, q.course) === state.subject,
-        )
-        .map((q) => q.unit),
-    ),
-  ];
-  const sources = [
-    ...new Map(
-      state.store.data.questions
-        .filter(
-          (q) =>
-            !state.subject ||
-            schoolGroup(q.subject, q.course) === state.subject,
-        )
-        .map((q) => [q.source_id, q.source_label]),
-    ).entries(),
-  ];
-  return `<div class="filters"><label>教材・元テスト<select id="source"><option value="">すべての教材</option>${sources.map(([id, label]) => `<option value="${esc(id)}" ${state.source === id ? "selected" : ""}>${esc(label)}</option>`).join("")}</select></label>${subjectFilter()}<label>単元<select id="unit">${options(units, state.unit, "すべての単元")}</select></label>${kindFilter()}<label>元テストの結果<select id="original-result"><option value="">正解・誤答をすべて表示</option>${Object.entries(
+  return `<details class="library-extra" data-library-group="extra" ${state.libraryOpen.exercise.has("extra") ? "open" : ""}><summary>問題の条件</summary><div class="filters"><label>元テストの結果<select id="original-result"><option value="">すべて</option>${Object.entries(
     originalLabels,
   )
     .map(
@@ -310,15 +466,31 @@ function exerciseFilters() {
     )
     .join(
       "",
-    )}</select></label><label class="check"><input type="checkbox" id="exact-only" ${state.exactOnly ? "checked" : ""}>原文照合済みの元テスト問題のみ</label></div>`;
+    )}</select></label><label class="check"><input type="checkbox" id="exact-only" ${state.exactOnly ? "checked" : ""}>原文照合済みの元テスト問題のみ</label><label class="check"><input id="include-variants" type="checkbox" ${state.includeVariants ? "checked" : ""}>類題も含める</label><label class="check"><input id="recommended-only" type="checkbox" ${state.practiceMode === "recommended" ? "checked" : ""}>復習時期が来た問題を表示</label></div></details>`;
 }
-function exercises() {
-  const all = questionList(state.store.data, state);
-  const suggestions = recommended(state.store.data, state, jstDay());
-  const rows =
-    state.practiceMode === "recommended" && !state.store.demo
+function exerciseItems() {
+  const questions = state.store.data.questions.filter(
+    (q) => q.answer_format !== "memory",
+  );
+  return [...questionLibrary(questions, publicExercises), ...publicExercises];
+}
+function exerciseContext(entries = exerciseItems()) {
+  const selected = state.exerciseFilters;
+  const criteria = {
+    reviewOnly: true,
+    includeVariants: state.includeVariants,
+    exactOnly: state.exactOnly,
+    originalResult: state.originalResult,
+  };
+  const all = questionList(state.store.data, criteria);
+  const matched = entries.filter((item) => matchesLibrary(item, selected));
+  const byKey = new Map(
+    matched.filter((item) => item.q).map((item) => [item.key, item]),
+  );
+  const rows = (
+    state.practiceMode === "recommended"
       ? [
-          ...suggestions,
+          ...recommended(state.store.data, criteria, jstDay()),
           ...all
             .filter((q) => q.kind === "variant")
             .map((q) => ({ q, reason: "選択した類題" })),
@@ -326,31 +498,81 @@ function exercises() {
       : all.map((q) => ({
           q,
           reason: dueFor(q, state.store.data.attempts).reason,
-        }));
-  const previous = state.store.privateValue("practice", null);
-  const modes = [
-    ["recommended", "おすすめ"],
-    ["tests", "テストを選ぶ"],
-    ["units", "教科・単元を選ぶ"],
-  ];
-  const pending = state.store.data.questions.filter(
-    (q) =>
-      q.status !== "verified" &&
-      (!state.source || q.source_id === state.source) &&
-      (!state.subject || schoolGroup(q.subject, q.course) === state.subject),
+        }))
+  ).filter(({ q }) => byKey.has(keyOf(q)));
+  const availableIds = new Set(
+    state.store.data.questions
+      .filter((q) => q.status === "verified")
+      .map((q) => q.id),
   );
-  return `${head("教科別の演習", "過去のテストや確認済みの問題を解き直す")}<div class="segmented">${modes.map(([mode, label]) => `<button data-action="practice-mode" data-mode="${mode}" aria-pressed="${mode === state.practiceMode}">${label}</button>`).join("")}</div>
-  ${exerciseFilters()}<label class="check"><input id="include-variants" type="checkbox" ${state.includeVariants ? "checked" : ""}>類題も含める</label>
-  <p class="muted">${rows.length}問 · 要確認 ${pending.length}件</p><div class="actions">${rows.length ? `<button class="primary" data-action="solve" data-key="${esc(keyOf(rows[0].q))}">このセットを解く</button>` : ""}${previous?.drafts.length ? '<button data-action="resume-practice">途中の演習を再開</button>' : ""}</div>
-  <section class="panel"><div class="section-title"><h2>${esc(state.subject || modes.find(([mode]) => mode === state.practiceMode)[1])}</h2></div>${rows.map(({ q, reason }) => row(q, reason)).join("") || '<p class="empty">ここで解ける問題はありません。教科・単元から探すか、教材を登録してください。</p>'}</section>`;
+  const previews = new Map();
+  if (
+    !state.exactOnly &&
+    (!state.originalResult || state.originalResult === "unknown")
+  ) {
+    for (const item of matched.filter(({ q, public: entry }) => !q && entry)) {
+      const keys = item.keys.filter(
+        (key) => !availableIds.has(key.split("@")[0]),
+      );
+      if (!keys.length) continue;
+      if (!previews.has(item.materials))
+        previews.set(item.materials, { title: item.materialLabel, keys: [] });
+      previews.get(item.materials).keys.push(...keys);
+    }
+  }
+  return {
+    rows,
+    previews,
+    byKey,
+    pending: matched.filter((item) => item.q && item.q.status !== "verified")
+      .length,
+  };
+}
+function exercises() {
+  const entries = exerciseItems();
+  const { rows, previews, byKey, pending } = exerciseContext(entries);
+  const count =
+    rows.length +
+    [...previews.values()].reduce((n, item) => n + item.keys.length, 0);
+  const loaded = new Map();
+  for (const { q } of rows) {
+    const { materials } = byKey.get(keyOf(q));
+    loaded.set(materials, (loaded.get(materials) ?? 0) + 1);
+  }
+  const previous = state.store.privateValue("practice", null);
+  return `${head("教科別の演習", "")}
+    ${libraryFilters(entries, state.exerciseFilters, { esc, open: state.libraryOpen.exercise, scopes: examScopes })}
+    ${exerciseFilters()}
+    <section class="panel"><div class="section-title"><h2>演習問題</h2><p class="muted">${count}問${pending ? ` · 要確認 ${pending}件` : ""}</p></div>
+      <div class="actions">${count ? '<button class="primary" data-action="library-solve">このセットを解く</button>' : ""}${previous?.key ? '<button data-action="resume-practice">途中の演習を再開</button>' : ""}</div>
+      ${[...previews].map(([id, preview]) => `<article class="question-row"><div><h3>${esc(preview.title)}</h3><p class="meta">公開教材 · ${preview.keys.length + (loaded.get(id) ?? 0)}問</p></div><button type="button" data-action="library-solve" data-material="${esc(id)}">この教材を解く</button></article>`).join("")}
+      ${rows.map(({ q, reason }) => row(q, reason)).join("")}
+      ${count ? "" : '<p class="empty">条件に合う演習問題はありません。</p>'}
+    </section>`;
+}
+function memoryItems(view = sheetData(state.store.data, state)) {
+  const installed = [...view.available].flatMap(([id, sheet]) =>
+    sheet.sections.flatMap((section) =>
+      section.items.map(({ q }) => libraryItem(q, id, sheet.label)),
+    ),
+  );
+  return [...installed, ...publicSheets];
 }
 function memory() {
-  const sheet = memoryView(state.store.data, state, {
+  const view = sheetData(state.store.data, state);
+  const entries = memoryItems(view);
+  const filtered = new Set(
+    entries
+      .filter((item) => matchesLibrary(item, state.memoryFilters))
+      .map((item) => item.materials),
+  );
+  const sheet = memoryView(state.store.data, state, view, {
     esc,
-    filters: exerciseFilters(),
-    catalog: worksheetCatalog,
+    catalog: worksheetCatalog.filter(({ id }) => filtered.has(id)),
   });
-  return `${head("覚える", "")}<div class="recall-content">${sheet}</div>`;
+  return `${head("暗記シート", "")}
+    ${libraryFilters(entries, state.memoryFilters, { esc, open: state.libraryOpen.memory, scopes: examScopes })}
+    <div class="recall-content">${sheet}</div>`;
 }
 function trend() {
   const all = activeAttempts(state.store.data.attempts);
@@ -388,7 +610,7 @@ function analysis() {
     (state.analysisSource === "practice"
       ? `<section class="panel"><h2>4週間の変化</h2>${trend()}</section>
         <section class="panel"><h2>紙の演習</h2><p>採点済み大問 ${paper.reduce((n, g) => n + g.count, 0)}件</p>
-        ${paper.map((g) => `<p>${esc(g.material)} · p.${g.page} 大問${esc(g.number)} · ${g.score == null ? (g.count ? "配点なし" : "未回答・未集計") : `${g.score}/${g.max}点`}</p>`).join("")}<button data-action="tab" data-tab="paper">正誤記録シート</button></section>`
+        ${paper.map((g) => `<p>${esc(g.material)} · p.${g.page} 大問${esc(g.number)} · ${g.score == null ? (g.count ? "配点なし" : "未回答・未集計") : `${g.score}/${g.max}点`}</p>`).join("")}</section>`
       : testTrend(state.store.data, state, esc))
   );
 }
@@ -418,7 +640,7 @@ function history() {
     attempts
       .map((a) => {
         const q = qs.get(`${a.question_id}@${a.question_version}`);
-        return `<article class="history-item"><small>${esc(dateLabel(a.attempted_at))} ・ ${esc(q?.subject)} / ${esc(q?.unit)} ・ 第${a.question_version}版</small><p><strong>${esc(q?.prompt || a.question_id)}</strong></p><span class="score">${a.score === null ? "未採点" : `${a.score} / ${a.max_points}`}</span> <span class="badge">${a.grading === "school" ? "学校採点" : a.grading === "self" ? "自己採点" : "未採点"}</span> ${!effective.has(a.id) ? '<span class="badge warn">訂正前</span>' : ""}<p class="prose">${esc(a.response || "回答メモなし")}</p><small>自信: ${{ sure: "あり", unsure: "不安", unknown: "未回答" }[a.confidence]} ・ ヒント${a.hint ? "あり" : "なし"} ・ ${a.seconds}秒${a.supersedes ? " ・ 採点訂正" : ""}</small><div class="source">出典 ${esc(q?.source_label)} / ページ ${esc(q?.source_page)}<br>原本ID ${esc(q?.source_id)} ・ 分析ID ${esc(q?.analysis_id)} ・ 弱点ID ${esc(q?.weakness_id)}${q?.parent_id ? `<br>親問題ID ${esc(q.parent_id)}` : ""}</div><div class="actions"><button data-action="solve" data-key="${esc(keyOf(q || { id: a.question_id, version: a.question_version }))}">解き直す</button>${effective.has(a.id) ? `<button class="quiet" data-action="correct" data-id="${a.id}">採点を訂正</button>` : ""}</div></article>`;
+        return `<article class="history-item"><small>${esc(dateLabel(a.attempted_at))} ・ ${esc(q?.subject)} / ${esc(q?.unit)} ・ 第${a.question_version}版</small><p><strong>${esc(q?.prompt || a.question_id)}</strong></p><span class="score">${a.score === null ? "未採点" : `${a.score} / ${a.max_points}`}</span> <span class="badge">${{ school: "学校採点", self: "自己採点", auto: "自動採点" }[a.grading] ?? "未採点"}</span> ${!effective.has(a.id) ? '<span class="badge warn">訂正前</span>' : ""}<p class="prose">${esc(a.response || "回答メモなし")}</p><small>自信: ${{ sure: "あり", unsure: "不安", unknown: "未回答" }[a.confidence]} ・ ヒント${a.hint ? "あり" : "なし"} ・ ${a.seconds}秒${a.supersedes ? " ・ 採点訂正" : ""}</small><div class="source">出典 ${esc(q?.source_label)} / ページ ${esc(q?.source_page)}<br>原本ID ${esc(q?.source_id)} ・ 分析ID ${esc(q?.analysis_id)} ・ 弱点ID ${esc(q?.weakness_id)}${q?.parent_id ? `<br>親問題ID ${esc(q.parent_id)}` : ""}</div><div class="actions"><button data-action="solve" data-key="${esc(keyOf(q || { id: a.question_id, version: a.question_version }))}">解き直す</button>${effective.has(a.id) ? `<button class="quiet" data-action="correct" data-id="${a.id}">採点を訂正</button>` : ""}</div></article>`;
       })
       .join("") ||
     '<p class="empty">まだ記録がありません。最初の一問から始めましょう。</p>'
@@ -450,10 +672,10 @@ async function render(focus = false) {
     { scroll: el.scrollLeft, zoom: el.classList.contains("is-zoomed") },
   ]);
   const content = {
+    dashboard: () => dashboardView(state, { esc, head }),
     today,
     inbox: () => inboxView(state, { esc, head }),
     goals: () => goalsView(state, { esc, head }),
-    paper: () => paperView(state, { esc, head }),
     author: () => authorView({ esc, head }, authoringBrief),
     subjects: exercises,
     memory,
@@ -463,20 +685,10 @@ async function render(focus = false) {
     test_records,
     settings,
   }[state.tab]();
-  const nav = navGroups
-    .map(
-      ([section, keys]) =>
-        `<div class="nav-group"><p>${section}</p>${keys
-          .map(
-            (key) =>
-              `<button data-action="tab" data-tab="${key}" ${state.tab === key ? 'aria-current="page"' : ""}>${titles[key]}</button>`,
-          )
-          .join("")}</div>`,
-    )
-    .join("");
+  recordRoute();
   const status = `<div class="status"><span class="badge ${state.store.pending.length ? "warn" : ""}">${state.store.demo ? "サンプル" : state.store.local ? "端末に保存" : state.store.pending.length ? `未同期 ${state.store.pending.length}件` : "同期済み"}</span>
     ${!state.store.onDevice ? '<button data-action="sync">同期</button>' : ""}<button data-action="logout">${state.store.onDevice ? "入口へ戻る" : "ログアウト"}</button></div>`;
-  app.innerHTML = `<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">4</span>4Study</div><nav aria-label="主なメニュー">${nav}</nav></aside>
+  app.innerHTML = `<div class="shell">${navigation(state.tab)}
     <div class="main-wrap"><header class="top"><div class="breadcrumb"><span>4Study</span><span aria-hidden="true">/</span><strong>${titles[state.tab] || "解く"}</strong></div>
     ${status}</header><main id="main">${content}
     ${state.tab === "settings" && state.store.conflicts.length ? '<div class="panel"><p>別端末と競合した変更が保留されています。</p><button data-action="conflicts">保留した入力を書き出す</button></div>' : ""}
@@ -499,13 +711,7 @@ async function render(focus = false) {
   }
   if (focus) {
     document.querySelector("#page-title")?.focus();
-    const nav = document.querySelector(".sidebar nav");
-    const selected = nav?.querySelector('[aria-current="page"]');
-    if (selected && nav.scrollWidth > nav.clientWidth)
-      nav.scrollLeft +=
-        selected.getBoundingClientRect().left -
-        nav.getBoundingClientRect().left -
-        8;
+    window.scrollTo(0, 0);
   }
 }
 function consultation(title, text) {
@@ -514,9 +720,30 @@ function consultation(title, text) {
   );
 }
 
+function persistPractice(p) {
+  const key = p.results.has(keyOf(p.q))
+    ? p.queue.find((key) => !p.results.has(key))
+    : keyOf(p.q);
+  state.store.write(
+    "practice",
+    key
+      ? {
+          key,
+          from: p.from,
+          queue: p.queue,
+          drafts: [...p.drafts],
+          results: [...p.results],
+          last: p.last,
+        }
+      : null,
+  );
+}
+
 function rememberDraft() {
+  if (state.tab !== "practice") return;
+  const p = state.practice;
   const form = document.querySelector("main #attempt-form");
-  if (!form || !state.practice || state.practice.saved) return;
+  if (!form || !p || p.results.has(keyOf(p.q))) return;
   const values = [...form.elements]
     .filter((el) => el.name)
     .map((el) => ({
@@ -525,49 +752,44 @@ function rememberDraft() {
       checked: el.checked,
       type: el.type,
     }));
-  state.practiceDrafts.set(keyOf(state.practice.q), {
+  p.drafts.set(keyOf(p.q), {
     values,
-    revealed: !form.querySelector("#grading").hidden,
-    started: state.practice.started,
+    revealed: form.querySelector("#grading")?.hidden === false,
+    started: p.started,
+    attemptId: p.attemptId,
   });
-  state.store.write("practice", {
-    key: keyOf(state.practice.q),
-    from: state.practice.from,
-    queue: state.practice.queue,
-    drafts: [...state.practiceDrafts],
-  });
+  persistPractice(p);
 }
 
-function revealAttempt(form, q) {
-  if (q.choices?.length === 4 && !state.modal?.old) {
-    const selected = form.querySelector("[name=response]:checked");
-    if (!selected) throw new Error("答えを1つ選んでください。");
-    const correct = selected.value === q.answer;
-    form.elements.score.value = correct ? q.max_points : 0;
-    form.querySelector("#choice-feedback").textContent = correct
-      ? "正解です。点数を確認して記録してください。"
-      : "今回は不正解です。解説と点数を確認してください。";
-    form.querySelectorAll("[name=response]").forEach((element) => {
-      element.disabled = true;
-    });
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = "response";
-    input.value = selected.value;
-    form.append(input);
-  } else if (q.answer_format === "short" && !state.modal?.old) {
-    const value = form.elements.response.value.trim();
-    if (!value) throw new Error("答えを入力してください。");
-    const correct =
-      value.normalize("NFKC") === q.answer.trim().normalize("NFKC");
-    form.elements.score.value = correct ? q.max_points : 0;
-    form.querySelector("#choice-feedback").textContent = correct
-      ? "正解です。"
-      : "登録した答えとは異なります。解説と点数を確認してください。";
-  }
+function revealAttempt(form) {
   form.querySelector("#grading").hidden = false;
   form.querySelector("[data-action=reveal]").hidden = true;
   form.classList.add("is-grading");
+}
+
+function restorePracticeDraft() {
+  const p = state.practice;
+  const nav = document.querySelector(".question-navigator");
+  const current = nav?.querySelector('[aria-current="step"]');
+  if (current && nav.scrollWidth > nav.clientWidth)
+    nav.scrollLeft +=
+      current.getBoundingClientRect().left -
+      nav.getBoundingClientRect().left -
+      (nav.clientWidth - current.offsetWidth) / 2;
+  const form = document.querySelector("main #attempt-form");
+  const draft = p?.drafts.get(keyOf(p.q));
+  if (!form || !draft) return;
+  for (const entry of draft.values) {
+    const fields = [...form.elements].filter(
+      (el) => el.name === entry.name && el.type === entry.type,
+    );
+    for (const field of fields) {
+      if (field.type === "radio" || field.type === "checkbox") {
+        if (field.value === entry.value) field.checked = entry.checked;
+      } else field.value = entry.value;
+    }
+  }
+  if (draft.revealed && form.querySelector("#grading")) revealAttempt(form);
 }
 function modal(html) {
   const dialog = document.createElement("dialog");
@@ -581,8 +803,12 @@ function modal(html) {
   dialog.showModal();
   return dialog;
 }
+function attemptContextFields(old = null) {
+  return `<label>解くときの自信<select name="confidence"><option value="unknown">未回答</option><option value="sure" ${old?.confidence === "sure" ? "selected" : ""}>自信あり</option><option value="unsure" ${old?.confidence === "unsure" ? "selected" : ""}>不安がある</option></select></label><label class="check"><input type="checkbox" name="hint" ${old?.hint ? "checked" : ""}>解答前にヒントを使った</label>`;
+}
+
 function gradeFields(q, old = null) {
-  return `<div class="two"><label>獲得点 / ${q.max_points}点<input name="score" type="number" min="0" max="${q.max_points}" step="any" value="${old?.score ?? ""}" placeholder="空欄なら未採点"></label><label>採点方法<select name="grading"><option value="self" ${old?.grading === "self" ? "selected" : ""}>自己採点</option><option value="school" ${old?.grading === "school" ? "selected" : ""}>学校採点</option></select></label></div><label>解くときの自信<select name="confidence"><option value="unknown">未回答</option><option value="sure" ${old?.confidence === "sure" ? "selected" : ""}>自信あり</option><option value="unsure" ${old?.confidence === "unsure" ? "selected" : ""}>不安がある</option></select></label><label class="check"><input type="checkbox" name="hint" ${old?.hint ? "checked" : ""}>解答前にヒントを使った</label>`;
+  return `<div class="two"><label>獲得点 / ${q.max_points}点<input name="score" type="number" min="0" max="${q.max_points}" step="any" value="${old?.score ?? ""}" placeholder="空欄なら未採点"></label><label>採点方法<select name="grading"><option value="self" ${old?.grading === "self" ? "selected" : ""}>自己採点</option><option value="school" ${old?.grading === "school" ? "selected" : ""}>学校採点</option></select></label></div>${attemptContextFields(old)}`;
 }
 async function solve(key, old = null, unitQueue = null) {
   const q = state.store.data.questions.find(
@@ -592,17 +818,17 @@ async function solve(key, old = null, unitQueue = null) {
   if (!old) {
     const continuing = state.tab === "practice";
     if (continuing) rememberDraft();
-    const previous = state.store.privateValue("practice", null);
-    const resuming = state.resumePractice && previous;
-    if (!continuing) state.practiceDrafts = new Map(previous?.drafts ?? []);
+    const previous = state.resumePractice
+      ? state.store.privateValue("practice", null)
+      : null;
     const from = continuing
       ? state.practice.from
-      : resuming
+      : previous
         ? previous.from
         : state.tab;
     const queue = continuing
       ? state.practice.queue
-      : resuming
+      : previous
         ? previous.queue.filter((key) =>
             state.store.data.questions.some(
               (q) => keyOf(q) === key && q.status === "verified",
@@ -617,65 +843,64 @@ async function solve(key, old = null, unitQueue = null) {
               ? (planContext(state).saved?.payload.items ?? [])
                   .map((i) => i.question)
                   .filter(Boolean)
-              : state.practiceMode === "recommended" && !state.store.demo
-                ? [
-                    ...recommended(state.store.data, state, jstDay()).map(
-                      ({ q }) => keyOf(q),
-                    ),
-                    ...questionList(state.store.data, state)
-                      .filter((q) => q.kind === "variant")
-                      .map(keyOf),
-                  ]
-                : questionList(state.store.data, state).map(keyOf)));
-    if (!queue.includes(key)) queue.push(key);
+              : exerciseContext().rows.map(({ q }) => keyOf(q))));
+    const completed =
+      !continuing && !previous && from === "today"
+        ? new Set(
+            activeAttempts(state.store.data.attempts)
+              .filter((a) => jstDay(new Date(a.attempted_at)) === jstDay())
+              .map((a) => `${a.question_id}@${a.question_version}`),
+          )
+        : new Set();
+    const available = new Set([
+      ...queue.filter((key) => !completed.has(key)),
+      key,
+    ]);
+    const drafts = continuing
+      ? state.practice.drafts
+      : new Map((previous?.drafts ?? []).filter(([key]) => available.has(key)));
+    const results = continuing
+      ? state.practice.results
+      : new Map(
+          (previous?.results ?? []).filter(([key]) => available.has(key)),
+        );
+    let last = continuing ? state.practice.last : previous?.last;
+    if (previous) {
+      const attempts = new Set(state.store.data.attempts.map(({ id }) => id));
+      for (const [resultKey, attemptId] of results)
+        if (!attempts.has(attemptId)) results.delete(resultKey);
+      for (const [draftKey, draft] of drafts) {
+        if (!attempts.has(draft.attemptId)) continue;
+        results.set(draftKey, draft.attemptId);
+        drafts.delete(draftKey);
+        last = draftKey;
+      }
+    }
+    const next =
+      previous && results.has(key)
+        ? queue.find((queued) => !results.has(queued))
+        : null;
+    const current = next ?? key;
+    const draft = drafts.get(current);
+    state.practiceDrafts = drafts;
     state.resumePractice = false;
     state.practice = {
-      q,
-      old: null,
-      started: Date.now(),
+      q: next ? state.store.data.questions.find((q) => keyOf(q) === next) : q,
+      started: draft?.started ?? Date.now(),
+      attemptId: draft?.attemptId ?? crypto.randomUUID(),
       from,
-      queue,
-      saved: false,
+      queue: [...available],
+      drafts,
+      results,
+      last,
+      summary: !!previous && [...available].every((key) => results.has(key)),
     };
     state.tab = "practice";
     await render(true);
-    const draft = state.practiceDrafts.get(key);
-    if (draft) {
-      const form = document.querySelector("#attempt-form");
-      const selected = draft.values.find(
-        (entry) =>
-          entry.name === "response" && entry.type === "radio" && entry.checked,
-      );
-      const shortValue = draft.values.find(
-        (entry) => entry.name === "response" && entry.type === "text",
-      );
-      if (shortValue && form.elements.response instanceof HTMLInputElement)
-        form.elements.response.value = shortValue.value;
-      if (draft.revealed) {
-        if (selected) {
-          const choice = [...form.querySelectorAll("[name=response]")].find(
-            (c) => c.value === selected.value,
-          );
-          if (choice) choice.checked = true;
-        }
-        revealAttempt(form, q);
-      }
-      for (const entry of draft.values) {
-        const matches = [...form.elements].filter(
-          (e) => e.name === entry.name && e.type === entry.type,
-        );
-        for (const el of matches) {
-          if (el.type === "radio" || el.type === "checkbox") {
-            if (el.value === entry.value) el.checked = entry.checked;
-          } else el.value = entry.value;
-        }
-      }
-      state.practice.started = draft.started;
-    }
+    restorePracticeDraft();
     rememberDraft();
-    document
-      .querySelector(".practice-toolbar")
-      ?.scrollIntoView({ block: "start" });
+    if (state.practice.summary || state.practice.results.has(current))
+      persistPractice(state.practice);
     return;
   }
   state.modal = { q, old, started: Date.now() };
@@ -686,7 +911,8 @@ async function solve(key, old = null, unitQueue = null) {
   }
 }
 function attemptForm(q, old = null) {
-  const choices = q.choices?.length === 4 && !old;
+  const choices = old ? [] : practiceChoices(q);
+  const automatic = !old && objectiveAnswer(q);
   const source = q.context_ref
     ? state.store.data.questions.find(
         (candidate) =>
@@ -703,13 +929,77 @@ function attemptForm(q, old = null) {
     context?.text || figure
       ? ` <details class="shared-context" open><summary>共通本文・図表</summary><p class="prose">${esc(context.text)}</p>${figure ? `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p></details>`
       : "";
-  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small>${shared}<p class="problem prose">${esc(q.prompt)}</p><form id="attempt-form" class="stack">${choices ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${q.choices.map((c, i) => `<label class="choice"><input type="radio" name="response" value="${esc(c)}" required><span>${i + 1}. ${esc(c)}</span></label>`).join("")}</fieldset>` : q.answer_format === "short" && !old ? `<label>答え<input name="response" maxlength="200" required></label>` : `<label>自分の回答・途中式<textarea name="response" maxlength="20000" placeholder="紙で解いた場合はメモだけでも構いません。">${esc(old?.response || "")}</textarea></label>`}<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden><div class="answer-block"><h3>解答</h3><p class="answer prose">${esc(q.answer)}</p><p id="choice-feedback" role="status"></p><h3>解答解説・考え方</h3><p class="prose">${esc(q.explanation || "解説は未登録です。出典を確認してください。")}</p></div><div class="stack">${gradeFields(q, old)}<p class="source">出典 ${esc(q.source_label)} / ${esc(q.source_page)}ページ / 問${esc(q.source_question || "未登録")}<br>原本ID ${esc(q.source_id)} ・ 分析ID ${esc(q.analysis_id)} ・ 弱点ID ${esc(q.weakness_id)}</p><button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div><p class="error" role="alert" id="attempt-error"></p></form>`;
+  const response = choices.length
+    ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${choices.map((choice, i) => `<label class="choice"><input type="radio" name="response" value="${esc(choice.id)}" required><span>${i + 1}. ${esc(choice.text)}</span></label>`).join("")}</fieldset>`
+    : q.answer_format === "short" && !old
+      ? `<label>答え<input name="response" maxlength="200" required></label>`
+      : `<label>自分の回答・途中式<textarea name="response" maxlength="20000" placeholder="紙で解いた場合はメモだけでも構いません。">${esc(old?.response || "")}</textarea></label>`;
+  const controls = automatic
+    ? `<details class="practice-options"><summary>自信・ヒントを記録</summary><div class="stack">${attemptContextFields()}</div></details><button class="primary" type="submit">回答する</button>`
+    : `<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden>${practiceExplanation(q)}<div class="stack">${gradeFields(q, old)}<button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div>`;
+  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small>${shared}<p class="problem prose">${esc(q.prompt)}</p><form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
 }
+
+function practiceExplanation(q, attempt = null) {
+  const answer = objectiveAnswer(q)?.label ?? q.answer;
+  return `<div class="answer-block">${attempt ? `<h3>自分の回答</h3><p class="prose">${esc(attempt.response || "回答メモなし")}</p>` : ""}<h3>解答</h3><p class="answer prose">${esc(answer)}</p><h3>解答解説・考え方</h3><p class="prose">${esc(q.explanation || "解説は未登録です。")}</p><p class="source">出典 ${esc(q.source_label)} / ${esc(q.source_page)}ページ / 問${esc(q.source_question || "未登録")}<br>原本ID ${esc(q.source_id)} ・ 分析ID ${esc(q.analysis_id)} ・ 弱点ID ${esc(q.weakness_id)}</p></div>`;
+}
+
+function practiceResultLabel(a) {
+  if (a.score === null) return "未採点";
+  const outcome =
+    a.score === a.max_points ? "正解" : a.score === 0 ? "不正解" : "部分点";
+  return `${outcome} · ${a.score}/${a.max_points}点`;
+}
+
+function practiceResultDetails(q, attempt, label) {
+  return `<details class="practice-feedback"><summary>${label} · ${practiceResultLabel(attempt)}<span>解説</span></summary><p class="problem prose">${esc(q.prompt)}</p>${practiceExplanation(q, attempt)}</details>`;
+}
+
 function practiceScreen() {
   const p = state.practice;
-  const pos = p.queue.indexOf(keyOf(p.q));
-  const next = p.queue[pos + 1];
-  return `${head("問題を解く", `${p.from === "today" ? "今日の問題" : "教科別の演習"} ・ ${Math.max(1, pos + 1)} / ${Math.max(1, p.queue.length)}問`)}<div class="practice-toolbar"><button data-action="practice-back">一覧に戻る</button><small>番号で移動できます。途中の回答はこのブラウザに保存します。</small></div><nav class="question-navigator" aria-label="問題番号">${p.queue.map((key, i) => `<button data-action="solve" data-key="${esc(key)}" ${key === keyOf(p.q) ? 'aria-current="step"' : ""}>${i + 1}${state.store.data.attempts.some((a) => `${a.question_id}@${a.question_version}` === key) ? " ✓" : ""}</button>`).join("")}</nav><section class="panel practice-sheet">${p.saved ? `<h2>結果を記録しました</h2><p class="prose">${esc(p.q.prompt)}</p><div class="answer-block"><h3>解答</h3><p class="prose">${esc(p.q.answer)}</p><h3>解答解説・考え方</h3><p class="prose">${esc(p.q.explanation || "解説は未登録です。")}</p></div><div class="actions">${next ? `<button class="primary" data-action="solve" data-key="${esc(next)}">次の問題へ</button>` : ""}<button data-action="solve" data-key="${esc(keyOf(p.q))}">この問題をもう一度</button><button data-action="memorize" data-key="${esc(keyOf(p.q))}">この問題を覚える</button><button data-action="practice-back">一覧へ戻る</button></div>` : attemptForm(p.q)}</section>`;
+  const current = keyOf(p.q);
+  const pos = p.queue.indexOf(current);
+  const questions = new Map(
+    state.store.data.questions.map((q) => [keyOf(q), q]),
+  );
+  const attempts = new Map(state.store.data.attempts.map((a) => [a.id, a]));
+  const resultFor = (key) => attempts.get(p.results.get(key));
+  const nav = `<nav class="question-navigator" aria-label="問題番号">${p.queue.map((key, i) => `<button data-action="solve" data-key="${esc(key)}" ${key === current && !p.summary ? 'aria-current="step"' : ""} ${p.results.has(key) ? 'class="is-recorded"' : ""}>${i + 1}${p.results.has(key) ? '<span class="sr-text"> 記録済み</span>' : ""}</button>`).join("")}</nav>`;
+  const result = resultFor(current);
+  const previous =
+    p.last !== current && questions.has(p.last) && resultFor(p.last);
+  const previousDetails = previous
+    ? practiceResultDetails(
+        questions.get(p.last),
+        previous,
+        `前の問題（問${p.queue.indexOf(p.last) + 1}）`,
+      )
+    : "";
+  const title = p.summary ? "演習結果" : "問題を解く";
+  const progress = p.summary
+    ? `${p.results.size} / ${p.queue.length}問を記録`
+    : `${p.from === "today" ? "今日の問題" : "教科別の演習"} ・ ${pos + 1} / ${p.queue.length}問`;
+  let content;
+  if (p.summary) {
+    const results = p.queue.flatMap((key, index) => {
+      const attempt = resultFor(key);
+      const q = questions.get(key);
+      return attempt && q ? [{ attempt, q, number: index + 1 }] : [];
+    });
+    const correct = results.filter(
+      ({ attempt }) => attempt.score === attempt.max_points,
+    ).length;
+    const ungraded = results.filter(
+      ({ attempt }) => attempt.score === null,
+    ).length;
+    content = `<h2>今回の結果</h2><p>正解 ${correct} / ${results.length - ungraded}問${ungraded ? ` ・ 未採点 ${ungraded}問` : ""}</p>${results.map(({ attempt, q, number }) => practiceResultDetails(q, attempt, `問${number}`)).join("")}`;
+  } else if (result) {
+    content = `<h2>${practiceResultLabel(result)}</h2><p class="problem prose">${esc(p.q.prompt)}</p>${practiceExplanation(p.q, result)}<div class="actions"><button data-action="practice-retry">この問題をもう一度</button><button data-action="memorize" data-key="${esc(current)}">この問題を覚える</button>${p.queue.every((key) => p.results.has(key)) ? '<button data-action="practice-summary">演習結果へ</button>' : ""}</div>`;
+  } else {
+    content = previousDetails + attemptForm(p.q);
+  }
+  return `${head(title, progress)}<div class="practice-workspace"><div class="practice-toolbar"><button data-action="practice-back">一覧に戻る</button>${nav}</div><section class="panel practice-sheet">${content}</section></div>`;
 }
 function download(value, filename) {
   const url = URL.createObjectURL(
@@ -752,16 +1042,69 @@ async function selectCatalogWorksheet(id) {
   await openCatalogWorksheet(store, id);
   if (state.store !== store) return;
   resetMemory();
-  state.source =
-    state.subject =
-    state.unit =
-    state.kind =
-    state.originalResult =
-      "";
-  state.exactOnly = state.onlyMarked = false;
+  state.onlyMarked = false;
   state.memorySheet = id;
+  state.libraryOpen.memory.clear();
   state.memoryUnit = 0;
   state.tab = "memory";
+}
+async function startLibraryExercise(material) {
+  const store = state.store;
+  const { rows, previews, byKey } = exerciseContext();
+  const keys = rows
+    .map(({ q }) => keyOf(q))
+    .filter((key) => !material || byKey.get(key).materials === material);
+  const offered = [...previews].filter(([id]) => !material || material === id);
+  if (offered.length) {
+    const packs = await Promise.all(
+      offered.map(([id]) => loadCatalogWorksheet(id)),
+    );
+    if (state.store !== store) return;
+    const all = new Map(
+      packs.flatMap(({ questions }) => questions.map((q) => [keyOf(q), q])),
+    );
+    const missing = offered.flatMap(([, preview]) => preview.keys);
+    const imported = new Map();
+    for (const key of missing) {
+      const q = all.get(key);
+      if (!q || q.status !== "verified" || q.answer_format === "memory")
+        throw new Error("選択した公開演習を読み込めませんでした。");
+      if (q.context_ref && all.has(q.context_ref))
+        imported.set(q.context_ref, all.get(q.context_ref));
+      imported.set(key, q);
+    }
+    await store.importQuestions([...imported.values()]);
+    if (state.store !== store) return;
+    keys.push(...missing);
+  }
+  if (keys.length) await solve(keys[0], null, keys);
+}
+function changeLibrarySelection(change) {
+  const isMemory = state.tab === "memory";
+  const field = isMemory ? "memoryFilters" : "exerciseFilters";
+  const entries = isMemory ? memoryItems() : exerciseItems();
+  state[field] = change(entries, state[field]);
+  if (isMemory) {
+    state.memoryUnit = 0;
+    state.onlyMarked = false;
+    resetMemory();
+  }
+}
+async function renderLibraryFocus(selector) {
+  const scroll = [...app.querySelectorAll("[data-library-group]")].map(
+    (group) => [
+      group.dataset.libraryGroup,
+      group.querySelector(".library-options")?.scrollTop,
+    ],
+  );
+  await render();
+  for (const [group, top] of scroll) {
+    const options = app.querySelector(
+      `[data-library-group="${group}"] .library-options`,
+    );
+    if (options && top) options.scrollTop = top;
+  }
+  app.querySelector(selector)?.focus({ preventScroll: true });
 }
 function recallRow(item, previous = null) {
   return {
@@ -806,10 +1149,17 @@ async function refreshClassroom(manual = null) {
     if (manual !== null) notice(e.message);
   }
 }
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  const menu = app.querySelector('.menu-toggle[aria-expanded="true"]');
+  if (!menu) return;
+  menu.setAttribute("aria-expanded", "false");
+  menu.focus();
+});
 document.addEventListener("click", async (event) => {
-  const jump = event.target.closest('.recall-sheet a[href^="#recall-q-"]');
+  const jump = event.target.closest('a[href^="#"]');
   if (jump) {
-    const target = document.getElementById(jump.hash.slice(1));
+    const target = document.getElementById(jump.getAttribute("href").slice(1));
     if (target) {
       event.preventDefault();
       for (
@@ -818,18 +1168,41 @@ document.addEventListener("click", async (event) => {
         detail = detail.parentElement.closest("details")
       )
         detail.open = true;
-      target.scrollIntoView({ block: "center" });
+      if (
+        !target.hasAttribute("tabindex") &&
+        !target.matches("button, input, select, summary, a[href]")
+      )
+        target.tabIndex = -1;
+      target.scrollIntoView({
+        block: jump.classList.contains("skip") ? "start" : "center",
+      });
       target.focus({ preventScroll: true });
     }
     return;
   }
-  const button = event.target.closest("button[data-action]");
+  const button = event.target.closest("button[data-action], a[data-action]");
+  if (button?.tagName === "A") {
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    )
+      return;
+    event.preventDefault();
+  }
   if (!button || state.busy) return;
   const action = button.dataset.action;
   try {
     state.busy = true;
     button.disabled = true;
-    if (action === "authoring-brief") {
+    if (action === "menu") {
+      button.setAttribute(
+        "aria-expanded",
+        String(button.getAttribute("aria-expanded") !== "true"),
+      );
+    } else if (action === "authoring-brief") {
       const url = URL.createObjectURL(
         new Blob([authoringBrief], { type: "text/plain;charset=utf-8" }),
       );
@@ -854,6 +1227,8 @@ document.addEventListener("click", async (event) => {
       state.usePlanner = true;
       state.planView = button.dataset.view;
       state.planDraft = null;
+      state.availabilityDay = button.dataset.day || "";
+      state.availabilityOpen = Boolean(button.dataset.day);
       if (
         state.planView !== "today" &&
         state.store.data.study_records.some(
@@ -863,6 +1238,8 @@ document.addEventListener("click", async (event) => {
       )
         await refreshClassroom(false);
       await render(true);
+      if (state.availabilityOpen)
+        document.getElementById("availability-day")?.focus();
     } else if (action === "plan-edit" || action === "plan-cancel") {
       const context = planContext(state);
       state.planDraft =
@@ -889,41 +1266,10 @@ document.addEventListener("click", async (event) => {
       state.goalParent = action === "goal-child" ? button.dataset.id : "";
       await render();
       document.querySelector("#goal-form [name=title]")?.focus();
-    } else if (["paper-edit", "paper-plan", "paper-sub"].includes(action)) {
-      state.paperEdit = action === "paper-edit" ? button.dataset.id : "";
-      state.paperSeed = null;
-      state.paperItem =
-        action === "paper-plan"
-          ? planContext(state).saved?.payload.items.find(
-              (i) => i.id === button.dataset.id,
-            )
-          : null;
-      if (action === "paper-sub") {
-        const row = latestRecords(state.store.data.study_records, "paper").find(
-          (r) => r.record_key === button.dataset.id,
-        );
-        if (row)
-          state.paperSeed = {
-            ...row.payload,
-            sub: "",
-            result: "unanswered",
-            score: null,
-            max: null,
-            memo: "",
-          };
-      } else if (action === "paper-plan") {
-        const range = state.paperItem?.range?.match(
-          /p\.?\s*(\d+)(?:\s*[-–〜]\s*(\d+))?/i,
-        );
-        if (range)
-          state.paperSeed = {
-            first: Number(range[1]),
-            last: Number(range[2] || range[1]),
-            page: Number(range[1]),
-          };
-      }
-      state.tab = "paper";
-      await render(true);
+    } else if (action === "goal-prep") {
+      state.prepGoal = button.dataset.id;
+      await render();
+      document.querySelector("#prep-form [name=title]")?.focus();
     } else if (action === "consult") {
       if (button.dataset.topic === "week") {
         const c = planContext(state);
@@ -965,10 +1311,23 @@ document.addEventListener("click", async (event) => {
       sheetImport = null;
       await render();
       notice("暗記シートを登録しました。");
-    } else if (action === "practice-mode") {
-      state.practiceMode = button.dataset.mode;
-      state.source = state.subject = state.unit = state.kind = "";
-      await render();
+    } else if (action === "library-solve") {
+      await startLibraryExercise(button.dataset.material);
+    } else if (action === "library-clear" || action === "library-scope") {
+      const scope = examScopes.find(({ id }) => id === button.dataset.scope);
+      changeLibrarySelection((entries) =>
+        scope ? chooseExamScope(entries, scope) : librarySelection(),
+      );
+      if (scope && state.tab === "subjects") {
+        state.exactOnly = false;
+        state.originalResult = "";
+        state.practiceMode = "all";
+      }
+      await renderLibraryFocus(
+        scope
+          ? `[data-scope="${CSS.escape(scope.id)}"]`
+          : '[data-library-group="subjects"] summary',
+      );
     } else if (action === "resume-practice") {
       const previous = state.store.privateValue("practice", null);
       if (previous) {
@@ -1013,8 +1372,6 @@ document.addEventListener("click", async (event) => {
       }
       state.generation++;
       state.subject = "";
-      state.unit = "";
-      state.source = "";
       state.exactOnly = false;
       state.practiceDrafts.clear();
       login();
@@ -1026,36 +1383,44 @@ document.addEventListener("click", async (event) => {
         throw new Error("この単元の演習問題が見つかりません。");
       await solve(queue[0], null, queue);
     } else if (action === "solve") await solve(button.dataset.key);
-    else if (action === "practice-back") {
+    else if (action === "practice-retry") {
+      const key = keyOf(state.practice.q);
+      state.practice.results.delete(key);
+      await solve(key);
+    } else if (action === "practice-summary") {
+      state.practice.summary = true;
+      await render(true);
+    } else if (action === "practice-back") {
       rememberDraft();
       state.tab = state.practice.from;
       state.practice = null;
       await render(true);
     } else if (action === "memorize") {
-      const q = state.store.data.questions.find(
-        (q) => keyOf(q) === button.dataset.key,
-      );
-      state.subject = schoolGroup(q.subject, q.course) || "";
-      state.unit = q.unit;
-      state.kind = "";
-      state.originalResult = "";
+      const key = button.dataset.key;
+      state.memoryFilters = librarySelection();
       state.onlyMarked = false;
-      state.source = q.source_id;
-      state.exactOnly = false;
-      state.memorySheet = `source:${q.source_id}`;
-      const targetUnit = memoryUnits(sheetData(state.store.data, state)).find(
-        (unit) =>
-          unit.panes.some((pane) =>
-            pane.items.some((item) => keyOf(item.q) === keyOf(q)),
-          ),
+      const { sheets } = sheetData(state.store.data, state);
+      const hasQuestion = ({ items }) =>
+        items.some((item) => keyOf(item.q) === key);
+      const target = sheets.find(([, sheet]) =>
+        sheet.sections.some(hasQuestion),
       );
+      if (!target) throw new Error("確認済みの暗記項目が見つかりません。");
+      const [sheetId, sheet] = target;
+      state.memorySheet = sheetId;
+      state.libraryOpen.memory.clear();
+      const targetUnit = memoryUnits({
+        key: sheetId,
+        sheet,
+        visible: sheet.sections,
+      }).find((unit) => unit.panes.some(hasQuestion));
       state.memoryUnit = targetUnit?.index ?? 0;
       resetMemory();
       state.tab = "memory";
       state.practice = null;
       await render(true);
       document
-        .querySelector(`[data-memory-key="${CSS.escape(keyOf(q))}"]`)
+        .querySelector(`[data-memory-key="${CSS.escape(key)}"]`)
         ?.scrollIntoView({ block: "start" });
     } else if (action === "memory-unit") {
       const index = Number(button.dataset.unit);
@@ -1159,9 +1524,9 @@ document.addEventListener("click", async (event) => {
       )?.focus({ preventScroll: true });
     } else if (action === "close") button.closest("dialog").close();
     else if (action === "reveal") {
-      const p = state.tab === "practice" ? state.practice : state.modal;
       const form = button.closest("form");
-      revealAttempt(form, p.q);
+      if (!form.reportValidity()) return;
+      revealAttempt(form);
       rememberDraft();
       form.elements.score.focus();
     } else if (action === "sync") {
@@ -1171,11 +1536,13 @@ document.addEventListener("click", async (event) => {
       } catch (error) {
         rememberDraft();
         await render();
+        if (state.tab === "practice") restorePracticeDraft();
         throw error;
       }
       if (state.store.demo) await state.store.plan(jstDay(), state.budget);
       rememberDraft();
       await render();
+      if (state.tab === "practice") restorePracticeDraft();
       notice("記録を同期しました。");
     } else if (action === "clear-history") {
       state.historyId = "";
@@ -1228,14 +1595,42 @@ document.addEventListener("click", async (event) => {
   } catch (error) {
     notice(error.message);
   } finally {
-    state.busy = false;
+    finishAction();
     if (button.isConnected)
       button.disabled = button.dataset.keepDisabled === "true";
   }
 });
+document.addEventListener(
+  "toggle",
+  (event) => {
+    const group = event.target.dataset?.libraryGroup;
+    if (!group || !event.target.isConnected) return;
+    const open =
+      state.libraryOpen[state.tab === "memory" ? "memory" : "exercise"];
+    if (event.target.open) open.add(group);
+    else open.delete(group);
+  },
+  true,
+);
 document.addEventListener("change", async (event) => {
   const el = event.target;
-  if (["source", "memory-sheet", "exact-only"].includes(el.id)) {
+  if (el.id === "availability-day") {
+    state.availabilityDay = el.value;
+    fillAvailabilityForm(el.form, el.value, state);
+    return;
+  }
+  if (el.matches("input[data-library]")) {
+    const { library: group } = el.dataset;
+    changeLibrarySelection((entries, selection) => {
+      updateLibrarySelection(entries, selection, group, el.value, el.checked);
+      return selection;
+    });
+    await renderLibraryFocus(
+      `input[data-library="${group}"][value="${CSS.escape(el.value)}"]`,
+    );
+    return;
+  }
+  if (["memory-sheet", "exact-only"].includes(el.id)) {
     if (el.id === "memory-sheet" && el.value.startsWith("catalog:")) {
       if (state.busy) return;
       const store = state.store;
@@ -1248,7 +1643,7 @@ document.addEventListener("change", async (event) => {
       } catch (error) {
         if (state.store === store) notice(error.message);
       } finally {
-        state.busy = false;
+        finishAction();
         if (state.store === store) {
           await render();
           document.getElementById(el.id)?.focus();
@@ -1256,16 +1651,12 @@ document.addEventListener("change", async (event) => {
       }
       return;
     }
-    if (el.id === "source") {
-      state.source = el.value;
-      state.memorySheet = "";
-      state.memoryUnit = 0;
-    }
     if (el.id === "memory-sheet") {
       state.memorySheet = el.value;
       state.memoryUnit = 0;
+      state.onlyMarked = false;
+      resetMemory();
     }
-    if (state.tab === "memory") resetMemory();
     if (el.id === "exact-only") state.exactOnly = el.checked;
     await render();
     document.getElementById(el.id)?.focus();
@@ -1281,7 +1672,11 @@ document.addEventListener("change", async (event) => {
     await selectMemoryUnit(Number(el.value), "#memory-jump");
   if (el.id === "include-variants") {
     state.includeVariants = el.checked;
-    if (!el.checked && state.kind === "variant") state.kind = "";
+    await render();
+    document.getElementById(el.id)?.focus();
+  }
+  if (el.id === "recommended-only") {
+    state.practiceMode = el.checked ? "recommended" : "all";
     await render();
     document.getElementById(el.id)?.focus();
   }
@@ -1350,13 +1745,8 @@ document.addEventListener("change", async (event) => {
     await render();
     document.getElementById(el.id)?.focus();
   }
-  if (["subject", "unit", "kind", "days"].includes(el.id)) {
+  if (["subject", "kind", "days"].includes(el.id)) {
     state[el.id] = el.id === "days" ? Number(el.value) : el.value;
-    if (el.id === "subject") {
-      state.unit = "";
-      state.source = "";
-      state.memorySheet = "";
-    }
     await render();
     document.getElementById(el.id)?.focus();
   }
@@ -1393,6 +1783,8 @@ document.addEventListener("change", async (event) => {
   }
 });
 document.addEventListener("input", (event) => {
+  const plan = event.target.closest("#plan-confirm");
+  if (plan) updatePlanSelection(plan);
   if (event.target.id === "task-text") {
     const candidate = dateCandidate(event.target.value);
     document.querySelector("#deadline-candidate").textContent = candidate
@@ -1470,72 +1862,98 @@ document.addEventListener("submit", async (event) => {
       }
     }
     if (form.id === "attempt-form") {
-      const { q, old, started } =
-        state.tab === "practice" ? state.practice : state.modal;
-      if (form.querySelector("#grading").hidden)
+      if (!form.isConnected) return;
+      const practice = form.closest("main") ? state.practice : null;
+      const { q, old, started } = practice ?? state.modal;
+      const key = keyOf(q);
+      if (practice?.results.has(key)) return;
+      const store = state.store;
+      const automatic = practice && objectiveAnswer(q);
+      if (!automatic && form.querySelector("#grading").hidden)
         throw new Error("解答を確認してから記録してください。");
-      const raw = data.get("score").trim(),
-        score = raw === "" ? null : Number(raw);
+      const input = data.get("response") ?? "";
+      if (automatic && !input.trim())
+        throw new Error("答えを入力してください。");
+      const raw = data.get("score")?.trim() ?? "";
+      const score = automatic
+        ? automatic.matches(input)
+          ? q.max_points
+          : 0
+        : raw === ""
+          ? null
+          : Number(raw);
       if (
         score !== null &&
         (!Number.isFinite(score) || score < 0 || score > q.max_points)
       )
         throw new Error("配点の範囲内で得点を入力してください。");
       const row = {
-        id: crypto.randomUUID(),
+        id: practice?.attemptId ?? crypto.randomUUID(),
         question_id: q.id,
         question_version: q.version,
         attempted_at: old?.attempted_at || new Date().toISOString(),
-        response: data.get("response"),
+        response: old
+          ? input
+          : (practiceChoices(q).find((choice) => choice.id === input)?.text ??
+            input),
         score,
         max_points: q.max_points,
-        grading: score === null ? "ungraded" : data.get("grading"),
+        grading: automatic
+          ? "auto"
+          : score === null
+            ? "ungraded"
+            : data.get("grading"),
         confidence: data.get("confidence"),
         hint: data.has("hint"),
         seconds:
           old?.seconds ??
-          Math.min(86400, Math.floor((Date.now() - started) / 1000)),
+          Math.min(
+            86400,
+            Math.max(0, Math.floor((Date.now() - started) / 1000)),
+          ),
         supersedes: old?.id || null,
       };
       let syncError;
       try {
-        await state.store.record("attempts", row);
+        await store.record("attempts", row);
       } catch (e) {
-        if (!state.store.data.attempts.some((a) => a.id === row.id)) throw e;
+        if (!store.data.attempts.some((a) => a.id === row.id)) throw e;
         syncError = e.message;
       }
-      if (old) form.closest("dialog").close();
-      else {
-        state.practice.saved = true;
-        state.practiceDrafts.delete(keyOf(q));
-        state.store.write(
-          "practice",
-          state.practiceDrafts.size
-            ? {
-                key: state.practiceDrafts.keys().next().value,
-                from: state.practice.from,
-                queue: state.practice.queue,
-                drafts: [...state.practiceDrafts],
-              }
-            : null,
-        );
-        if (
-          state.practice.from === "today" &&
-          (!state.store.demo || state.usePlanner)
-        ) {
+      if (state.store !== store) return;
+      if (old) {
+        form.closest("dialog").close();
+        await render(true);
+        notice(syncError || "学習結果を記録しました。");
+      } else {
+        practice.results.set(key, row.id);
+        practice.drafts.delete(key);
+        practice.last = key;
+        const pos = practice.queue.indexOf(key);
+        const next = [
+          ...practice.queue.slice(pos + 1),
+          ...practice.queue.slice(0, pos),
+        ].find((entry) => !practice.results.has(entry));
+        persistPractice(practice);
+        if (practice.from === "today" && (!store.demo || state.usePlanner)) {
           try {
-            await state.store.saveStudy("progress", "review:" + keyOf(q), {
+            await store.saveStudy("progress", "review:" + key, {
               status: "done",
-              day: jstDay(),
+              day: jstDay(new Date(row.attempted_at)),
               finished: q.source_question,
             });
           } catch (error) {
             syncError ||= error.message;
           }
         }
+        if (state.store !== store) return;
+        if (next) await solve(next);
+        else {
+          practice.summary = true;
+          await render(true);
+        }
+        if (syncError) notice(syncError);
       }
-      await render(true);
-      notice(syncError || "学習結果を記録しました。");
     }
     if (form.id === "activity-form") {
       const row = {
@@ -1608,7 +2026,7 @@ document.addEventListener("submit", async (event) => {
     if (target) target.textContent = e.message;
     else notice(e.message);
   } finally {
-    state.busy = false;
+    finishAction();
     if (button?.isConnected) button.disabled = false;
   }
 });

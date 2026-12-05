@@ -80,6 +80,15 @@ test("migration, RLS, immutable versions, corrections, idempotency and daily RPC
         "utf8",
       ),
     );
+    await db.exec(
+      await readFile(
+        new URL(
+          "../../supabase/migrations/20261205141346_automatic_grading.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
     await db.exec("set role anon");
     await assert.rejects(
       db.query("select * from public.study_records"),
@@ -265,8 +274,8 @@ test("migration, RLS, immutable versions, corrections, idempotency and daily RPC
     const insert = `insert into public.attempts(user_id,id,question_id,question_version,attempted_at,response,score,max_points,grading,confidence,hint,seconds,supersedes)
       values($1,$2,$3,1,'2026-10-22T01:00:00Z','', $4,10,$5,'unknown',false,10,$6) on conflict(user_id,id) do nothing`;
     const event = "33333333-3333-4333-8333-333333333333";
-    await db.query(insert, [first, event, samples[0].id, 5, "self", null]);
-    await db.query(insert, [first, event, samples[0].id, 5, "self", null]);
+    await db.query(insert, [first, event, samples[0].id, 5, "auto", null]);
+    await db.query(insert, [first, event, samples[0].id, 5, "auto", null]);
     assert.equal(
       (await db.query("select * from public.attempts")).rows.length,
       1,

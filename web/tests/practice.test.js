@@ -7,6 +7,7 @@ import {
   recallBlanks,
   mistakeCount,
   practiceMistakes,
+  objectiveAnswer,
 } from "../src/practice.js";
 
 test("all original outcomes remain available to repeat and daily selection", () => {
@@ -65,6 +66,37 @@ test("old question JSON defaults and malformed choices/blanks are validated", ()
   ])
     assert.throws(() => validateQuestions([{ ...q, ...extra }]));
   assert.equal(validateQuestions(samples)[4].choices.length, 4);
+});
+
+test("objective grading uses a verified choice ID or the legacy exact choice", () => {
+  const q = samples[4];
+  const legacy = objectiveAnswer(q);
+  assert.equal(legacy.matches(q.choices[0]), true);
+  assert.equal(legacy.matches(q.choices[1]), false);
+  const keyed = {
+    ...q,
+    choices: q.choices.map((text, index) => ({ id: `choice-${index}`, text })),
+    correct_choice_id: "choice-2",
+  };
+  assert.equal(objectiveAnswer(keyed).label, q.choices[2]);
+  assert.equal(objectiveAnswer(keyed).matches("choice-2"), true);
+  assert.equal(objectiveAnswer(keyed).matches("choice-0"), false);
+  assert.equal(
+    objectiveAnswer({ ...keyed, correct_choice_id: "missing" }),
+    null,
+  );
+  assert.equal(objectiveAnswer({ ...q, status: "needs_review" }), null);
+  assert.equal(objectiveAnswer(samples[0]), null);
+});
+
+test("short answers accept canonical and full-width equivalents without changing math notation", () => {
+  const grading = objectiveAnswer({
+    ...samples[0],
+    answer: "x² = 4",
+    answer_format: "short",
+  });
+  assert.equal(grading.matches("　ｘ² ＝ ４　"), true);
+  assert.equal(grading.matches("x2 = 4"), false);
 });
 
 test("exact copies require provenance and stay separate from adapted questions", () => {

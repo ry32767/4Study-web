@@ -43,6 +43,25 @@ export function latestRecords(rows, kind) {
   return [...latest.values()];
 }
 
+export function goalLevel(payload) {
+  return payload.level ?? (payload.parent ? "mid" : "long");
+}
+
+export function selectablePlanItems(plan, context) {
+  const eligible = (item, day) =>
+    day >= context.today &&
+    (!item.fixedDay || day === item.fixedDay) &&
+    (!item.earliest || day >= item.earliest) &&
+    (!item.due || day <= item.due);
+  const scheduled = plan.items.map((item) => ({ ...item, preselected: true }));
+  const alternatives = plan.waiting.flatMap((item) => {
+    if (item.issue !== "時間枠に未割当") return [];
+    const day = context.days.find((day) => eligible(item, day));
+    return day ? [{ ...item, day, preselected: false }] : [];
+  });
+  return [...scheduled, ...alternatives];
+}
+
 export function reviewCandidates(data, date) {
   const versions = new Map();
   for (const q of data.questions) {
@@ -78,8 +97,9 @@ export function reviewCandidates(data, date) {
 }
 
 export function goalWork(goal, parent) {
-  if (!parent || !goal.payload.due) return null;
+  if (!goal.payload.due) return null;
   const g = goal.payload;
+  const level = goalLevel(g);
   const range = (g.range || "").match(
     /^(?:p\.?\s*)?(\d+)\s*[-–〜～]\s*(\d+)$/i,
   );
@@ -87,18 +107,21 @@ export function goalWork(goal, parent) {
     id: `goal:${goal.record_key}`,
     goal: goal.record_key,
     goalRevision: goal.revision,
-    parent: parent.record_key,
-    parentRevision: parent.revision,
+    parent: parent?.record_key,
+    parentRevision: parent?.revision,
     title: g.title,
     range: g.range,
     first: range ? Number(range[1]) : null,
     last: range ? Number(range[2]) : null,
     due: g.due,
-    invalidDue: g.due > parent.payload.due,
+    invalidDue: Boolean(parent && g.due > parent.payload.due),
     remaining: g.remaining,
     minutes: g.minutes,
-    priority: Number(parent.payload.priority || 0),
-    reason: `中期目標 · ${parent.payload.title}`,
+    priority: Number(parent?.payload.priority || g.priority || 0),
+    flexible: level === "short" && !range,
+    reason: [level === "short" ? "短期目標" : "中期目標", parent?.payload.title]
+      .filter(Boolean)
+      .join(" · "),
   };
 }
 
@@ -120,13 +143,11 @@ export function remainingPages(start, end, restart) {
   return end - restart + 1;
 }
 
-export function availableMinutes(windowStart, windowEnd, busy, override, day) {
-  if (override !== null && override !== undefined && override !== "")
-    return Number(override);
+export function freeStudyWindows(windowStart, windowEnd, busy, day) {
   const start = +new Date(`${day}T${windowStart}:00+09:00`);
   const end = +new Date(`${day}T${windowEnd}:00+09:00`);
   if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start)
-    return 0;
+    return [];
   const overlaps = busy
     .map((b) => [
       Math.max(start, +new Date(b.start)),
@@ -134,13 +155,38 @@ export function availableMinutes(windowStart, windowEnd, busy, override, day) {
     ])
     .filter(([a, b]) => b > a)
     .sort(([a], [b]) => a - b);
-  let used = 0;
+  const open = [];
   let boundary = start;
   for (const [a, b] of overlaps) {
-    used += Math.max(0, b - Math.max(a, boundary));
+    if (a > boundary) open.push([boundary, a]);
     boundary = Math.max(boundary, b);
   }
-  return Math.floor((end - start - used) / 60000);
+  if (boundary < end) open.push([boundary, end]);
+  return open;
+}
+
+export function availableMinutes(windowStart, windowEnd, busy, override, day) {
+  if (Number.isSafeInteger(override) && override >= 0 && override <= 1440)
+    return override;
+  const windows = freeStudyWindows(windowStart, windowEnd, busy, day);
+  return Math.floor(
+    windows.reduce((total, [start, end]) => total + end - start, 0) / 60000,
+  );
+}
+
+export function studySlots(items, windows) {
+  let cursor = 0;
+  return items.map((item) => {
+    const duration = Number(item.minutes) * 60000;
+    if (!(duration > 0 && duration <= 86400000)) return null;
+    const window = windows.find(
+      ([start, end]) => Math.max(start, cursor) + duration <= end,
+    );
+    if (!window) return null;
+    const start = Math.max(window[0], cursor);
+    cursor = start + duration;
+    return [start, cursor];
+  });
 }
 
 export function proposePlan(
@@ -182,12 +228,21 @@ export function proposePlan(
       title: t.title,
       range: t.range,
       due: t.due,
+      target: t.goal,
+      preparation: t.preparation,
       minutes: t.remainingMinutes ?? t.minutes,
-      reason: t.due ? "提出期限" : "受信箱の課題",
+      reason:
+        t.preparation === "memorize"
+          ? "テスト対策の暗記"
+          : t.preparation === "assignment"
+            ? "テスト対策の課題"
+            : t.due
+              ? "提出期限"
+              : "受信箱の課題",
     }))
     .sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
   const milestones = goals
-    .filter((g) => g.payload.parent)
+    .filter((g) => goalLevel(g.payload) !== "long")
     .map((g) =>
       goalWork(
         g,
@@ -212,26 +267,41 @@ export function proposePlan(
     (day) => day >= today && day >= start && day <= end,
   );
   const left = Object.fromEntries(days.map((day) => [day, budgets[day]]));
+  const spent = Object.fromEntries(days.map((day) => [day, 0]));
   let items = [];
   const waiting = [];
-  const carried = [];
+  const current = plans.find((row) => row.record_key === `${period}:${start}`);
+  const carried = (current?.payload.items ?? [])
+    .filter((item) => item.day < today)
+    .map((item) => ({ ...item, locked: true }));
   for (const day of days) {
     const previous = plans.find((r) => r.record_key === `day:${day}`);
     // Completed and partial work still occupies time in the current period.
     for (const item of previous?.payload.items ?? []) {
       const p = progress.get(item.id);
       if (p?.day !== day || !["done", "partial"].includes(p.status)) continue;
-      const used = p.status === "done" ? item.minutes : p.spent || 0;
+      const used = Number(p.status === "done" ? item.minutes : p.spent) || 0;
       left[day] = Math.max(0, left[day] - used);
       if (p.status === "done")
         carried.push({ ...item, minutes: used, locked: true });
+      else spent[day] += used;
     }
   }
+  const carriedIds = new Set(carried.map((item) => item.id));
   const planned = week?.payload.items ?? [];
+  const imported = (current?.payload.items ?? []).filter(
+    (item) => item.id.startsWith("import:") && item.day >= today,
+  );
   function* candidates() {
+    yield* imported.map((item) => ({
+      ...item,
+      earliest: item.day,
+      fixedDay: item.day,
+    }));
     yield* tasks;
     for (const entry of milestones) {
       if (
+        entry.flexible ||
         entry.invalidDue ||
         !entry.remaining ||
         !entry.minutes ||
@@ -297,6 +367,7 @@ export function proposePlan(
   for (const entry of candidates()) {
     const p = progress.get(entry.id);
     if (
+      carriedIds.has(entry.id) ||
       (p?.status === "done" && !entry.question) ||
       doneToday.has(entry.question) ||
       booked.has(entry.id)
@@ -326,6 +397,7 @@ export function proposePlan(
     const day = days.find(
       (d) =>
         !entry.unassigned &&
+        (!entry.fixedDay || d === entry.fixedDay) &&
         (!entry.earliest || d >= entry.earliest) &&
         (!entry.due || d <= entry.due) &&
         left[d] >= proposal.minutes,
@@ -334,7 +406,9 @@ export function proposePlan(
       waiting.push({ ...proposal, issue: "親目標の期限を超過" });
     } else if (
       !proposal.minutes ||
-      (entry.goal && (!entry.range || entry.remaining == null))
+      (entry.goal &&
+        !entry.flexible &&
+        (!entry.range || entry.remaining == null))
     ) {
       waiting.push({ ...proposal, issue: "見積もり待ち" });
     } else if (!day) {
@@ -356,6 +430,7 @@ export function proposePlan(
     start,
     end,
     budgets,
+    spent,
     items,
     waiting,
     generated: new Date().toISOString(),

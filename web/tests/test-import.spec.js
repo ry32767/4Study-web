@@ -1,10 +1,11 @@
+import { navigate } from "./navigation.js";
 import { test, expect } from "@playwright/test";
 test("import unknown-date test, show all-time chart, and reimport without duplication", async ({
   page,
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "サンプルで試す" }).click();
-  await page.getByRole("button", { name: "設定とデータ", exact: true }).click();
+  await navigate(page, "設定とデータ");
   const file = {
     name: "tests.json",
     mimeType: "application/json",
@@ -46,11 +47,9 @@ test("import unknown-date test, show all-time chart, and reimport without duplic
   );
   await page.locator("#test-record-file").setInputFiles(file);
   await expect(page.locator("#test-import-preview")).toContainText("0件追加");
-  await page.getByRole("button", { name: "テストの記録", exact: true }).click();
+  await navigate(page, "テストの記録");
   await expect(page.getByText("受験日不明 ・", { exact: false })).toBeVisible();
-  await page
-    .getByRole("button", { name: "学習の見取り図", exact: true })
-    .click();
+  await navigate(page, "学習の見取り図");
   await page.locator("#analysis-source").selectOption("tests");
   await page.locator("#days").selectOption("0");
   await expect(page.getByRole("img").first()).toHaveAttribute(

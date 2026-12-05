@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { samples } from "../src/sample.js";
+import { navigate } from "./navigation.js";
 
 for (const width of [320, 390, 1440]) {
   test(`capture, confirm tomorrow, resume after reload and preserve plan at ${width}px`, async ({
@@ -9,7 +10,7 @@ for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.getByRole("button", { name: "端末内で使う" }).click();
-    await page.getByRole("button", { name: "受信箱", exact: true }).click();
+    await navigate(page, "受信箱");
     const input = page.getByLabel("課題の内容");
     await input.fill("数学 p.42–45、金曜まで");
     await expect(page.locator("#deadline-candidate")).toContainText(
@@ -38,7 +39,7 @@ for (const width of [320, 390, 1440]) {
     await english.getByLabel("所要時間（分）").fill("15");
     await english.getByRole("button", { name: "課題の詳細を保存" }).click();
     await expect(english).toContainText("15分");
-    await page.getByRole("button", { name: "今日の学習", exact: true }).click();
+    await navigate(page, "今日の学習");
     await page.getByRole("button", { name: "明日", exact: true }).click();
     await page.getByText("予定と学習時間を入力").click();
     await page.getByLabel("上書き（使える分数）").fill("40");
@@ -46,11 +47,22 @@ for (const width of [320, 390, 1440]) {
     await expect(
       page.getByRole("heading", { name: "40 分の学習" }),
     ).toBeVisible();
+    const choice = page
+      .locator(".plan-panel .plan-row")
+      .filter({ hasText: "英語の復習" })
+      .getByRole("checkbox", { name: "計画に入れる" });
+    await choice.uncheck();
+    await expect(page.locator(".plan-selection")).toHaveText(
+      "1件を選択 · 合計25分",
+    );
+    await choice.check();
+    await expect(page.getByRole("heading", { name: "時間配分" })).toBeVisible();
     await page.getByRole("button", { name: "この計画を確定" }).click();
     await expect(page.locator(".date-chip")).toHaveText("確定 · 第1版");
     await page.clock.setSystemTime(new Date("2026-12-05T03:00:00Z"));
-    await page.reload();
+    await page.goto("/");
     await page.getByRole("button", { name: "端末内で使う" }).click();
+    await page.getByRole("button", { name: "今日の計画を開く" }).click();
     await expect(page.locator(".date-chip")).toHaveText("確定 · 第1版");
     await expect(
       page.getByRole("heading", { name: "数学 p.42–45" }),
@@ -71,6 +83,9 @@ for (const width of [320, 390, 1440]) {
     await page.getByRole("button", { name: "時間を保存して案を更新" }).click();
     await expect(page.locator(".date-chip")).toHaveText("見直し案");
     await expect(page.locator(".plan-wait")).toContainText("英語の復習");
+    await expect(
+      page.getByRole("button", { name: "紙の正誤を記録" }),
+    ).toHaveCount(0);
     await page.getByRole("button", { name: "確定版に戻る" }).click();
     await expect(page.locator(".date-chip")).toHaveText("確定 · 第1版");
     await expect(math.locator(".badge")).toHaveText("完了");
@@ -80,15 +95,117 @@ for (const width of [320, 390, 1440]) {
   });
 }
 
+test("dashboard opens time slots and objective timelines and remembers a selected ToDo", async ({
+  page,
+}, testInfo) => {
+  await page.clock.install({ time: new Date("2026-12-04T03:00:00Z") });
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "端末内で使う" }).click();
+  await expect(
+    page.getByRole("heading", { name: "ダッシュボード" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "目標を開く" }).click();
+  const goal = page.locator("#goal-form");
+  await expect(goal).toBeHidden();
+  await page.getByText("目標を手入力", { exact: true }).click();
+  await goal.getByLabel("目標・到達点").fill("期末で物理80点");
+  await goal.getByLabel("期限").fill("2027-02-13");
+  await goal.getByLabel("達成の確認方法").fill("期末の得点で確認");
+  await goal.getByRole("button", { name: "目標を保存" }).click();
+  await page
+    .locator(".goal-board summary")
+    .filter({ hasText: "期末で物理80点" })
+    .click();
+  await page.getByRole("button", { name: "到達点を追加" }).click();
+  await expect(goal.getByLabel("期間")).toHaveValue("mid");
+  await goal.getByLabel("目標・到達点").fill("力学の範囲を復習する");
+  await goal.getByLabel("期限").fill("2027-01-20");
+  await goal.getByLabel("達成の確認方法").fill("問題演習を振り返る");
+  await goal.getByRole("button", { name: "目標を保存" }).click();
+  await page
+    .locator(".goal-board summary")
+    .filter({ hasText: "力学の範囲を復習する" })
+    .click();
+  await page.getByRole("button", { name: "到達点を追加" }).click();
+  await expect(goal.getByLabel("期間")).toHaveValue("short");
+  await goal.getByLabel("目標・到達点").fill("運動の式を確認する");
+  await goal.getByLabel("期限").fill("2026-12-09");
+  await goal.getByLabel("達成の確認方法").fill("式の意味を説明する");
+  await goal.getByRole("button", { name: "目標を保存" }).click();
+  await page
+    .locator(".goal-board summary")
+    .filter({ hasText: "運動の式を確認する" })
+    .click();
+  await page.getByRole("button", { name: "ToDoを追加", exact: true }).click();
+  const todo = page.locator("#prep-form");
+  await todo.getByLabel("内容").fill("加速度の定義を暗記");
+  await todo.getByLabel("種類").selectOption("memorize");
+  await todo.getByLabel("目安（分）").fill("15");
+  await todo.getByRole("button", { name: "ToDoを保存" }).click();
+  await expect(page.locator(".prep-todo")).toContainText(
+    "目標 運動の式を確認する",
+  );
+  await navigate(page, "ダッシュボード");
+  await page
+    .locator(".timeline-month summary")
+    .filter({ hasText: "2027年2月" })
+    .click();
+  await expect(page.locator(".timeline-month[open]")).toContainText(
+    "期末で物理80点",
+  );
+  await page
+    .locator(".timetable-day[open]")
+    .getByRole("button", { name: "時間を編集" })
+    .click();
+  const availability = page.locator("#availability-form");
+  await expect(availability).toBeVisible();
+  await expect(availability.getByLabel("日付")).toHaveValue("2026-12-04");
+  await availability.getByLabel("開始").fill("17:00");
+  await availability.getByLabel("終了").fill("18:00");
+  await availability
+    .getByLabel("予定で使えない時間", { exact: false })
+    .fill("17:00-17:30");
+  await availability
+    .getByRole("button", { name: "時間を保存して案を更新" })
+    .click();
+  await navigate(page, "ダッシュボード");
+  await expect(page.locator(".timetable-day[open]")).toContainText(
+    "17:30–17:45",
+  );
+  await page
+    .locator(".daily-breakdown summary")
+    .filter({ hasText: "暗記" })
+    .click();
+  await expect(page.locator(".daily-breakdown details[open]")).toContainText(
+    "加速度の定義を暗記",
+  );
+  await page.screenshot({
+    path: testInfo.outputPath("dashboard-390.png"),
+    fullPage: true,
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.screenshot({
+    path: testInfo.outputPath("dashboard-1440.png"),
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "ToDoを開く" }).click();
+  const checkbox = page.getByRole("checkbox", { name: "加速度の定義を暗記" });
+  await checkbox.click();
+  await expect(checkbox).toHaveAttribute("aria-checked", "true");
+  await page.reload();
+  await page.getByRole("button", { name: "端末内で使う" }).click();
+  await expect(checkbox).toHaveAttribute("aria-checked", "true");
+  await checkbox.click();
+  await expect(checkbox).toHaveAttribute("aria-checked", "false");
+});
+
 test("the paper recall list validates the entire input before saving", async ({
   page,
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "サンプルで試す" }).click();
-  await page
-    .getByRole("button", { name: "覚える", exact: true })
-    .first()
-    .click();
+  await navigate(page, "暗記シート");
   await page
     .getByLabel("暗記ワークシート")
     .selectOption("source:" + samples[4].source_id);
@@ -151,7 +268,7 @@ test("a diagram label reveals its answer within the masked area", async ({
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto("/");
   await page.getByRole("button", { name: "端末内で使う" }).click();
-  await page.getByRole("button", { name: "教材を作る", exact: true }).click();
+  await navigate(page, "教材を作る");
   await page.getByLabel("暗記シートJSON").setInputFiles({
     name: "diagram.json",
     mimeType: "application/json",
@@ -159,10 +276,7 @@ test("a diagram label reveals its answer within the masked area", async ({
   });
   await page.getByRole("checkbox", { name: /本文・答え・図/ }).check();
   await page.getByRole("button", { name: "暗記シートを登録" }).click();
-  await page
-    .getByRole("button", { name: "覚える", exact: true })
-    .first()
-    .click();
+  await navigate(page, "暗記シート");
   await page.getByLabel("暗記ワークシート").selectOption(sheet.id);
   const pin = page.locator(".diagram-pin-box");
   const viewport = page.locator(".memory-figure-scroll");
@@ -191,38 +305,46 @@ test("a published worksheet can be added from Remember and keeps its recall hist
   await page.goto("/");
   await page.getByRole("button", { name: "端末内で使う" }).click();
   const mainNav = page.getByRole("navigation", { name: "主なメニュー" });
-  const memoryTab = mainNav.getByRole("button", {
-    name: "覚える",
-    exact: true,
-  });
-  const todayTab = mainNav.getByRole("button", {
+  const memoryTab = page
+    .getByRole("navigation", { name: "学習方法" })
+    .getByRole("link", {
+      name: "暗記シート",
+      exact: true,
+    });
+  const todayTab = mainNav.getByRole("link", {
     name: "今日の学習",
     exact: true,
   });
-  await expect(todayTab).toHaveAttribute("aria-current", "page");
+  await page.getByRole("button", { name: "メニュー", exact: true }).click();
+  await expect(
+    mainNav.getByRole("link", { name: "ダッシュボード" }),
+  ).toHaveAttribute("aria-current", "page");
   const navColor = await page
     .locator(".sidebar")
     .evaluate((node) => getComputedStyle(node).backgroundColor);
-  await memoryTab.click();
+  await navigate(page, "暗記シート");
   await expect(memoryTab).toHaveAttribute("aria-current", "page");
   await expect(page.locator(".sidebar")).toHaveCSS(
     "background-color",
     navColor,
   );
-  await expect(page.locator("header.top .breadcrumb")).toContainText("覚える");
+  await expect(page.locator("header.top .breadcrumb")).toContainText(
+    "暗記シート",
+  );
   await expect(
-    page.getByRole("heading", { name: "覚える", exact: true }),
+    page.getByRole("heading", { name: "暗記シート", exact: true }),
   ).toBeVisible();
   const id = "GEO-AGRI-MEMORY-20261205";
   const picker = page.getByLabel("暗記ワークシート");
   await picker.selectOption("catalog:" + id);
   await expect(picker).toHaveValue(id);
+  await expect(picker.locator('option[value^="source:"]')).toHaveCount(0);
   await expect(page.locator("#memory-sheet option").first()).toContainText(
     "農業の暗記シート",
   );
-  const choose = page.getByLabel("範囲", { exact: true });
+  const choose = page.getByRole("combobox", { name: "範囲", exact: true });
+  await expect(choose.locator("option")).toHaveCount(8);
   const choices = await choose.locator("option").allTextContents();
-  expect(choices).toHaveLength(8);
   await page.screenshot({
     path: testInfo.outputPath("agriculture-mobile.png"),
   });
@@ -278,7 +400,9 @@ test("a published worksheet can be added from Remember and keeps its recall hist
   await choose.selectOption("5");
   await expect(legend.locator(".memory-count")).toHaveText("1");
   await page.setViewportSize({ width: 1068, height: 893 });
-  const units = page.getByRole("navigation", { name: "暗記範囲" });
+  const units = page
+    .locator("article.recall-sheet")
+    .getByRole("navigation", { name: "暗記範囲" });
   await expect(units.getByRole("button")).toHaveCount(8);
   await expect(units.getByRole("button").nth(5)).toHaveAttribute(
     "aria-current",
@@ -293,11 +417,11 @@ test("a published worksheet can be added from Remember and keeps its recall hist
     "background-color",
     navColor,
   );
-  await todayTab.click();
+  await navigate(page, "今日の学習");
   await expect(todayTab).toHaveAttribute("aria-current", "page");
   await expect(page.locator("header.top .breadcrumb")).toContainText(
     "今日の学習",
   );
-  await memoryTab.click();
+  await navigate(page, "暗記シート");
   await expect(picker).toHaveValue(id);
 });

@@ -1,0 +1,114 @@
+.library-filters {
+  padding: clamp(12px, 2vw, 20px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.library-filter-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.library-filter-title h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.library-exam-scopes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.library-exam-scopes button {
+  padding-inline: 10px;
+  text-align: start;
+}
+
+.library-filter-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+}
+
+.library-filter-groups details {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.library-filter-groups summary,
+.library-extra summary {
+  min-height: 44px;
+  align-content: center;
+  padding-inline: 10px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.library-filter-groups summary small {
+  margin-inline-start: 6px;
+  color: var(--muted);
+}
+
+.library-options {
+  max-height: 14rem;
+  overflow-y: auto;
+  padding: 3px 6px 6px;
+  border-top: 1px solid var(--border);
+}
+
+.library-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  color: var(--ink);
+  border-radius: 5px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.library-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.library-option:hover,
+.library-option:has(input:checked) {
+  background: var(--tint);
+}
+
+.library-extra {
+  margin-block: 8px;
+}
+
+@media (max-width: 650px) {
+  .library-filter-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .library-options {
+    max-height: 10rem;
+  }
+
+  [data-library-group="subjects"] .library-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  }
+}

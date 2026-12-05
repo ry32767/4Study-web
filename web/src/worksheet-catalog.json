@@ -10,6 +10,7 @@
     "id": "INFO1-LESSON-MEMORY-20261205",
     "version": 1,
     "title": "情報Ⅰの暗記シート",
+    "exerciseTitle": "情報Ⅰの授業プリント",
     "subject": "情報Ⅰ",
     "blanks": 151
   },
@@ -17,7 +18,21 @@
     "id": "LE2-ACTIVE-WRITING-MEMORY-20261205",
     "version": 1,
     "title": "Active Writingの暗記シート",
+    "exerciseTitle": "Active Writing Complete Course",
     "subject": "論理表現Ⅱ",
+    "examScope": {
+      "title": "論理表現Ⅱ・期末（Lesson 1〜7・20）",
+      "units": [
+        "Lesson 1　主語の決定",
+        "Lesson 2　数の表現、主語と動詞の一致",
+        "Lesson 3　時制の感覚",
+        "Lesson 4　受動態の使いどころ",
+        "Lesson 5　関係詞と同格のthat",
+        "Lesson 6　論理展開を示す表現",
+        "Lesson 7　比較・仮定の重要表現",
+        "Lesson 20　表やグラフについて記述する"
+      ]
+    },
     "blanks": 73
   }
 ]

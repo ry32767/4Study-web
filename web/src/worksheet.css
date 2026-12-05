@@ -2,16 +2,6 @@
   --sticky: #fff1b8;
   --recall-heading: #e5edf0;
 }
-.recall-layout {
-  display: grid;
-  grid-template-columns: clamp(180px, 24%, 220px) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(12px, 2vw, 24px);
-}
-.recall-empty {
-  display: block;
-}
-.recall-index,
 .recall-sheet {
   min-width: 0;
   background: var(--surface);
@@ -19,18 +9,17 @@
   border-radius: var(--radius);
 }
 .recall-index {
-  position: sticky;
-  top: 14px;
-  max-height: calc(100vh - 28px);
-  overflow: auto;
-  padding: 15px;
+  margin-block: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
 }
-.recall-index h2 {
-  margin: 0 0 11px;
+.recall-index h3 {
+  margin: 0 0 8px;
   font-size: 0.9rem;
 }
 .recall-index nav {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
 }
 .recall-index button {
@@ -38,6 +27,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  min-width: 0;
   padding-inline: 9px;
   border-color: transparent;
   text-align: left;
@@ -49,7 +39,6 @@
   font-weight: 700;
 }
 .recall-index small,
-.recall-stats,
 .recall-subtitle,
 .recall-unit-head > span,
 .recall-instruction,
@@ -59,21 +48,6 @@
 .recall-index small,
 .recall-unit-head > span {
   white-space: nowrap;
-}
-.recall-stats {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 0.875rem;
-}
-.recall-stats div {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-.recall-stats strong {
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
 .recall-sheet {
   padding: clamp(16px, 3vw, 32px);
@@ -90,14 +64,13 @@
 .recall-picker {
   display: grid;
   gap: 3px;
+  margin-block: 14px;
+  max-width: 32rem;
   color: var(--muted);
   font-size: 0.875rem;
 }
 .recall-picker select {
   color: var(--ink);
-}
-.recall-sheet .memory-filters {
-  margin: 5px 0 0;
 }
 .recall-toolbar,
 .recall-modes,
@@ -404,9 +377,6 @@
   display: none;
 }
 @media (max-width: 960px) {
-  .recall-layout {
-    display: block;
-  }
   .recall-index {
     display: none;
   }

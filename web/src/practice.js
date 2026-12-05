@@ -1,6 +1,7 @@
 import { activeAttempts, keyOf } from "./core.js";
 import { schoolGroup } from "./school.js";
 import { latestRecords, reviewCandidates } from "./planner.js";
+import { libraryItem, matchesLibrary } from "./library.js";
 
 export const originalLabels = {
   correct: "元テスト：正解",
@@ -9,6 +10,55 @@ export const originalLabels = {
   ungraded: "元テスト：未採点",
   unknown: "元テスト：未確認",
 };
+
+export function practiceChoices(q) {
+  if (!Array.isArray(q.choices) || q.choices.length !== 4) return [];
+  const choices = q.choices.map((choice) =>
+    typeof choice === "string" ? { id: choice, text: choice } : choice,
+  );
+  return choices.every(
+    (choice) =>
+      typeof choice?.id === "string" &&
+      choice.id.trim() &&
+      typeof choice.text === "string" &&
+      choice.text.trim(),
+  ) && new Set(choices.map((choice) => choice.id)).size === choices.length
+    ? choices
+    : [];
+}
+
+function normalizeShortAnswer(value) {
+  return value
+    .normalize("NFC")
+    .replace(/[\uFF01-\uFF5E]/gu, (char) =>
+      String.fromCharCode(char.charCodeAt(0) - 0xfee0),
+    )
+    .replaceAll("\u3000", " ")
+    .trim();
+}
+
+export function objectiveAnswer(q) {
+  if (q.status !== "verified") return null;
+  const choices = practiceChoices(q);
+  if (q.choices?.length && !choices.length) return null;
+  if (choices.length) {
+    const correct = choices.filter((choice) =>
+      q.correct_choice_id != null
+        ? choice.id === q.correct_choice_id
+        : choice.text === q.answer,
+    );
+    return correct.length === 1
+      ? { label: correct[0].text, matches: (value) => value === correct[0].id }
+      : null;
+  }
+  if (q.answer_format !== "short" || !q.answer?.trim()) return null;
+  const answer = normalizeShortAnswer(q.answer);
+  return {
+    label: q.answer,
+    matches: (value) => normalizeShortAnswer(value) === answer,
+  };
+}
+
 export function recallBlanks(q) {
   return q.blanks?.length
     ? q.blanks
@@ -123,7 +173,13 @@ export function paperNumbers(input, numbers) {
 
 export function sheetData(data, state) {
   const all = questionList(data, {});
+  const verified = new Map(
+    data.questions
+      .filter((q) => q.status === "verified")
+      .map((q) => [keyOf(q), q]),
+  );
   const available = new Map();
+  const coveredBlanks = new Map();
   const registered = latestRecords(data.study_records ?? [], "sheet");
   for (const row of registered) {
     if (!Array.isArray(row.payload.sections)) continue;
@@ -139,15 +195,17 @@ export function sheetData(data, state) {
         ).map((image) => (validWorksheetFigure(image?.src) ? image : null)),
         items: section.items.flatMap((item) => {
           if (!Number.isSafeInteger(item?.number) || item.number < 1) return [];
-          const q = data.questions.find(
-            (q) => keyOf(q) === item.question && q.status === "verified",
-          );
+          const q = verified.get(item.question);
           const b = q && recallBlanks(q).find((b) => b.id === item.blank);
+          if (!b) return [];
+          if (!coveredBlanks.has(item.question))
+            coveredBlanks.set(item.question, new Set());
+          coveredBlanks.get(item.question).add(b.id);
           const coordinate = (v) =>
             Number.isFinite(v) && v >= 0 && v <= 100 ? v : null;
-          return b
-            ? [{ ...item, x: coordinate(item.x), y: coordinate(item.y), q, b }]
-            : [];
+          return [
+            { ...item, x: coordinate(item.x), y: coordinate(item.y), q, b },
+          ];
         }),
       }));
     if (sections.some((s) => s.items.length))
@@ -158,6 +216,7 @@ export function sheetData(data, state) {
         sections,
       });
   }
+  const sourceCounts = new Map();
   for (const q of all.sort(
     (a, b) =>
       a.source_page - b.source_page ||
@@ -166,12 +225,18 @@ export function sheetData(data, state) {
       }),
   )) {
     const key = `source:${q.source_id}`;
+    const covered = coveredBlanks.get(keyOf(q));
+    let number = sourceCounts.get(key) ?? 0;
+    const items = recallBlanks(q)
+      .map((b) => ({ number: ++number, q, b }))
+      .filter(({ b }) => !covered?.has(b.id));
+    sourceCounts.set(key, number);
+    if (!items.length) continue;
     if (!available.has(key))
       available.set(key, {
         label: q.source_label,
         version: null,
         sections: [],
-        count: 0,
       });
     const sheet = available.get(key);
     let section = sheet.sections.find((s) => s.title === q.unit);
@@ -179,14 +244,21 @@ export function sheetData(data, state) {
       section = { title: q.unit, items: [] };
       sheet.sections.push(section);
     }
-    for (const b of recallBlanks(q))
-      section.items.push({ number: ++sheet.count, q, b });
+    section.items.push(...items);
   }
-  const matched = new Set(
-    questionList(data, { ...state, reviewOnly: false }).map((q) => q.id),
-  );
-  const sheets = [...available].filter(([, sheet]) =>
-    sheet.sections.some((s) => s.items.some(({ q }) => matched.has(q.id))),
+  const matched = state.memoryFilters
+    ? null
+    : new Set(
+        questionList(data, { ...state, reviewOnly: false }).map((q) => q.id),
+      );
+  const matches = (q, key, label) =>
+    matched
+      ? matched.has(q.id)
+      : matchesLibrary(libraryItem(q, key, label), state.memoryFilters);
+  const sheets = [...available].filter(([key, sheet]) =>
+    sheet.sections.some((s) =>
+      s.items.some(({ q }) => matches(q, key, sheet.label)),
+    ),
   );
   const [key, sheet] =
     sheets.find(([k]) => k === state.memorySheet) ?? sheets[0] ?? [];
@@ -196,10 +268,11 @@ export function sheetData(data, state) {
     key,
     sheet,
     sheets,
+    available,
     visible:
       sheet?.sections.filter(
         (s) =>
-          s.items.some(({ q }) => matched.has(q.id)) &&
+          s.items.some(({ q }) => matches(q, key, sheet.label)) &&
           (!state.onlyMarked || s.items.some(marked)),
       ) ?? [],
   };

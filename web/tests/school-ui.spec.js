@@ -1,3 +1,4 @@
+import { navigate } from "./navigation.js";
 import { test, expect } from "@playwright/test";
 for (const width of [1440, 390]) {
   test(`school profile, nested charts and test records at ${width}`, async ({
@@ -6,13 +7,12 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
     await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await navigate(page, "今日の学習");
     await expect(page.getByRole("img").first()).toHaveAttribute(
       "aria-label",
       /論理国語.*古典探究.*数II.*数CIII.*EC.*論理表現.*物理.*化学.*地理.*歴史.*情報/,
     );
-    await page
-      .getByRole("button", { name: "学習の見取り図", exact: true })
-      .click();
+    await navigate(page, "学習の見取り図");
     await expect(
       page.getByRole("heading", { name: "全教科のレーダーチャート" }),
     ).toBeVisible();
@@ -29,9 +29,7 @@ for (const width of [1440, 390]) {
     await expect(
       page.locator("#school-group option[value=保健体育]"),
     ).toHaveCount(0);
-    await page
-      .getByRole("button", { name: "テストの記録", exact: true })
-      .click();
+    await navigate(page, "テストの記録");
     await page.getByRole("button", { name: "テスト結果を記録する" }).click();
     await page.getByLabel("テスト名", { exact: true }).fill("合成・2学期中間");
     await page.locator("dialog select[name=subject]").selectOption("数CIII");
@@ -50,9 +48,7 @@ for (const width of [1440, 390]) {
     await page.getByLabel("得点（空欄は未採点）").fill("70");
     await page.getByRole("button", { name: "訂正したテストを保存" }).click();
     await expect(page.getByText("訂正前", { exact: true })).toBeVisible();
-    await page
-      .getByRole("button", { name: "学習の見取り図", exact: true })
-      .click();
+    await navigate(page, "学習の見取り図");
     await page.locator("#analysis-source").selectOption("tests");
     await page.locator("#days").selectOption("0");
     await page.locator("#school-group").selectOption("数CIII");
@@ -70,17 +66,13 @@ for (const width of [1440, 390]) {
         () => document.documentElement.scrollWidth > innerWidth,
       ),
     ).toBe(false);
-    await page
-      .getByRole("button", { name: "設定とデータ", exact: true })
-      .click();
+    await navigate(page, "設定とデータ");
     const pending = page.waitForEvent("download");
     await page.getByRole("button", { name: "全記録を書き出す" }).click();
     await (await pending).saveAs(testInfo.outputPath("school-export.json"));
     await page.reload();
     await page.getByRole("button", { name: "サンプルで試す" }).click();
-    await page
-      .getByRole("button", { name: "テストの記録", exact: true })
-      .click();
+    await navigate(page, "テストの記録");
     await expect(page.getByText("70 / 100", { exact: true })).toBeVisible();
   });
 }

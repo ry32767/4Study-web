@@ -18,5 +18,7 @@ export default defineConfig(({ mode }) => {
       "Use an HTTPS Supabase URL and sb_publishable_ key. Secret/legacy service keys must not be bundled.",
     );
   }
-  return {};
+  return process.env.FOUR_STUDY_UI_TEST === "1"
+    ? { server: { hmr: false, watch: null } }
+    : {};
 });

@@ -3,8 +3,12 @@ import test from "node:test";
 import {
   availableMinutes,
   dateCandidate,
+  freeStudyWindows,
   paperSummary,
   proposePlan,
+  selectablePlanItems,
+  shiftDay,
+  studySlots,
   weekStart,
 } from "../src/planner.js";
 
@@ -27,6 +31,83 @@ test("JST weeks, tentative deadlines and overlapping busy intervals", () => {
   const busy = [event("17:15", "17:45"), event("17:30", "18:00")];
   assert.equal(availableMinutes("17:00", "18:20", busy, null, day), 35);
   assert.equal(availableMinutes("17:00", "18:20", busy, 20, day), 20);
+  const open = freeStudyWindows("17:00", "18:20", busy, day);
+  assert.deepEqual(
+    studySlots([{ minutes: 12 }, { minutes: 20 }, { minutes: 1 }], open),
+    [
+      [
+        Date.parse(`${day}T17:00:00+09:00`),
+        Date.parse(`${day}T17:12:00+09:00`),
+      ],
+      [
+        Date.parse(`${day}T18:00:00+09:00`),
+        Date.parse(`${day}T18:20:00+09:00`),
+      ],
+      null,
+    ],
+  );
+});
+
+test("confirmed automatic plans remain selectable and time-box alternatives can replace suggestions", () => {
+  const context = {
+    start: day,
+    today: day,
+    period: "day",
+    budgets: { [day]: 30 },
+    days: [day],
+  };
+  const planned = row("plan", `day:${day}`, {
+    start: day,
+    period: "day",
+    items: [
+      {
+        id: "import:study:a",
+        title: "自動追加",
+        day,
+        minutes: 20,
+        range: "p.1",
+        reason: "範囲",
+      },
+    ],
+  });
+  const reviews = row("task", "prep", {
+    title: "暗記",
+    preparation: "memorize",
+    goal: "short",
+    minutes: 20,
+  });
+  const long = row("goal", "long", { title: "長期", due: shiftDay(day, 40) });
+  const mid = row("goal", "mid", {
+    parent: "long",
+    title: "中期",
+    due: shiftDay(day, 20),
+  });
+  const short = row("goal", "short", {
+    level: "short",
+    parent: "mid",
+    title: "短期",
+    due: shiftDay(day, 2),
+    minutes: 20,
+  });
+  const missing = row("task", "unknown", { title: "時間未入力" });
+  const data = {
+    questions: [],
+    attempts: [],
+    study_records: [planned, reviews, long, mid, short, missing],
+  };
+  const proposal = proposePlan(data, context);
+  const candidates = selectablePlanItems(proposal, context);
+  assert.deepEqual(
+    candidates.map(({ id, preselected }) => [id, preselected]),
+    [
+      ["import:study:a", true],
+      ["task:prep", false],
+      ["goal:short", false],
+    ],
+  );
+  assert.equal(candidates[1].target, "short");
+  assert.equal(candidates[2].parent, "mid");
+  assert.ok(candidates.every((item) => item.day === day));
 });
 
 test("mid-term pages are distributed with goal revisions, task deadlines and preserved work", () => {

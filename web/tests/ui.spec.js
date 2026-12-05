@@ -1,3 +1,4 @@
+import { navigate } from "./navigation.js";
 import { test, expect } from "@playwright/test";
 import { samples } from "../src/sample.js";
 
@@ -10,6 +11,7 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
     await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await navigate(page, "今日の学習");
     await expect(
       page.getByRole("heading", { name: "今日の学習", exact: true }),
     ).toBeVisible();
@@ -26,7 +28,7 @@ for (const width of [1440, 390]) {
     await page.getByRole("spinbutton", { name: "獲得点" }).fill("5");
     await page.getByRole("button", { name: "結果を記録する" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await page.getByRole("button", { name: "学習の記録", exact: true }).click();
+    await navigate(page, "学習の記録");
     await expect(page.locator(".score")).toHaveText("5 / 10");
     await page.getByRole("button", { name: "採点を訂正" }).click();
     await page.getByRole("spinbutton", { name: "獲得点" }).fill("8");
@@ -39,9 +41,7 @@ for (const width of [1440, 390]) {
       .getByRole("button", { name: "学習を記録する", exact: true })
       .click();
     await expect(page.getByText(/解説読了 ・ 15分/)).toBeVisible();
-    await page
-      .getByRole("button", { name: "学習の見取り図", exact: true })
-      .click();
+    await navigate(page, "学習の見取り図");
     await expect(page.getByText("80.0% / 1問")).toBeVisible();
     await expect(
       page.getByRole("cell", { name: /未評価/ }).first(),
@@ -55,9 +55,7 @@ for (const width of [1440, 390]) {
       () => document.documentElement.scrollWidth > innerWidth,
     );
     expect(overflow).toBe(false);
-    await page
-      .getByRole("button", { name: "設定とデータ", exact: true })
-      .click();
+    await navigate(page, "設定とデータ");
     const downloadEvent = page.waitForEvent("download");
     await page.getByRole("button", { name: "全記録を書き出す" }).click();
     const download = await downloadEvent;
@@ -80,9 +78,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator("#import-preview img")).toHaveCount(0);
     await page.getByLabel("内容と端末内保存を確認しました").check();
     await page.getByRole("button", { name: "取り込みを実行する" }).click();
-    await page
-      .getByRole("button", { name: "教科別の演習", exact: true })
-      .click();
+    await navigate(page, "教科別の演習");
     await expect(
       page.getByRole("heading", {
         name: "<img src=x onerror=alert(1)> 合成問題",
@@ -90,7 +86,7 @@ for (const width of [1440, 390]) {
     ).toBeVisible();
     await page.reload();
     await page.getByRole("button", { name: "サンプルで試す" }).click();
-    await page.getByRole("button", { name: "学習の記録", exact: true }).click();
+    await navigate(page, "学習の記録");
     await expect(page.locator(".score")).toHaveCount(2);
     expect(errors).toEqual([]);
   });

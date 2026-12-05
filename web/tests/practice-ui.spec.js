@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { samples } from "../src/sample.js";
+import { navigate } from "./navigation.js";
 
 for (const width of [1440, 390]) {
   test(`dedicated practice, four choices and repeatable per-blank recall at ${width}px`, async ({
@@ -10,10 +11,8 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
     await page.getByRole("button", { name: "サンプルで試す" }).click();
-    await page
-      .getByRole("button", { name: "教科別の演習", exact: true })
-      .click();
-    await page.locator("#subject").selectOption("数II");
+    await navigate(page, "教科別の演習");
+    await page.getByRole("checkbox", { name: "数II", exact: true }).check();
     await page
       .getByRole("button", { name: "解く", exact: true })
       .first()
@@ -34,27 +33,32 @@ for (const width of [1440, 390]) {
       fullPage: true,
     });
     await page.getByRole("button", { name: "結果を記録する" }).click();
-    await expect(
-      page.getByRole("heading", { name: "結果を記録しました" }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "次の問題へ" }),
-    ).toBeVisible();
-    await page
-      .getByRole("button", { name: "教科別の演習", exact: true })
-      .click();
-    await page.locator("#subject").selectOption("論理表現");
+    await expect(page.locator(".practice-sheet .problem").last()).toHaveText(
+      samples[1].prompt,
+    );
+    await expect(page.locator(".practice-feedback summary")).toContainText(
+      "正解 · 10/10点",
+    );
+    await navigate(page, "教科別の演習");
+    await page.getByRole("checkbox", { name: "数II", exact: true }).uncheck();
+    await page.getByRole("checkbox", { name: "論理表現", exact: true }).check();
+    await page.getByText("教材", { exact: true }).click();
+    await page.getByRole("checkbox", { name: samples[4].source_label }).check();
     await page.getByRole("button", { name: "解く", exact: true }).click();
     await expect(page.getByRole("radio")).toHaveCount(4);
-    await page.getByRole("button", { name: "解答・解説を確認する" }).click();
-    await expect(page.locator("#notice")).toHaveText(
-      "答えを1つ選んでください。",
-    );
-    await expect(page.locator("#grading")).toBeHidden();
+    await page.getByRole("button", { name: "回答する" }).click();
+    await expect(page.getByRole("radio")).toHaveCount(4);
     await page.getByRole("radio").nth(1).check();
-    await page.getByRole("button", { name: "解答・解説を確認する" }).click();
-    await expect(page.getByLabel("獲得点")).toHaveValue("0");
-    await page.getByRole("button", { name: "結果を記録する" }).click();
+    await page.getByRole("button", { name: "回答する" }).click();
+    await expect(page.getByRole("heading", { name: "演習結果" })).toBeVisible();
+    await expect(page.locator(".practice-feedback summary")).toContainText(
+      "不正解 · 0/10点",
+    );
+    await page.locator(".practice-feedback summary").click();
+    await expect(
+      page.getByText(samples[4].explanation, { exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "1 記録済み", exact: true }).click();
     await page.getByRole("button", { name: "この問題を覚える" }).click();
     const card = page.locator(".memory-card").first();
     const flip = card.locator(".sticky-answer").first();
@@ -95,10 +99,7 @@ for (const width of [1440, 390]) {
     ).toBe(false);
     await page.reload();
     await page.getByRole("button", { name: "サンプルで試す" }).click();
-    await page
-      .getByRole("button", { name: "覚える", exact: true })
-      .first()
-      .click();
+    await navigate(page, "暗記シート");
     await page
       .getByLabel("暗記ワークシート")
       .selectOption("source:" + samples[4].source_id);
@@ -114,6 +115,7 @@ for (const width of [1440, 390]) {
     expect(data.recall_events).toHaveLength(4);
     expect(data.attempts).toHaveLength(2);
     expect(data.attempts[1].response).toBe(samples[4].choices[1]);
+    expect(data.attempts[1].grading).toBe("auto");
     expect(errors).toEqual([]);
   });
 }
@@ -125,9 +127,8 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.getByRole("button", { name: "サンプルで試す" }).click();
-    await page
-      .getByRole("button", { name: "教科別の演習", exact: true })
-      .click();
+    await navigate(page, "教科別の演習");
+    await page.getByRole("checkbox", { name: "数II", exact: true }).check();
     await page
       .getByRole("button", { name: "このセットを解く", exact: true })
       .click();
@@ -145,14 +146,21 @@ for (const width of [1440, 390]) {
     await expect(page.getByLabel("獲得点")).toHaveValue("2");
     await expect(page.locator("#grading")).toBeVisible();
     await page.getByRole("button", { name: "結果を記録する" }).click();
+    await expect(nav.locator('[aria-current="step"]')).toHaveText("2");
+    await page.reload();
+    await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await expect(nav.locator('[aria-current="step"]')).toHaveText("2");
+    await page.getByRole("button", { name: "一覧に戻る" }).click();
+    await page.getByRole("button", { name: "途中の演習を再開" }).click();
+    await expect(nav.locator('[aria-current="step"]')).toHaveText("2");
+    await expect(page.locator(".practice-feedback summary")).toContainText(
+      "部分点 · 2/10点",
+    );
+    await nav.getByRole("button", { name: "1 記録済み", exact: true }).click();
     await page.getByRole("button", { name: "この問題をもう一度" }).click();
     await expect(page.getByLabel("自分の回答・途中式")).toHaveValue("");
-    await page
-      .getByRole("button", { name: "覚える", exact: true })
-      .first()
-      .click();
-    await page.getByText("教科・教材の絞り込み", { exact: true }).click();
-    await page.locator("#subject").selectOption("論理表現");
+    await navigate(page, "暗記シート");
+    await page.getByRole("checkbox", { name: "論理表現", exact: true }).check();
     await expect(page.locator(".recall-line")).toHaveCount(2);
     await page.locator(".sticky-answer").first().click();
     await expect(page.locator(".sticky-answer").first()).toHaveAttribute(
