@@ -74,6 +74,7 @@
 }
 .memory-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 .memory-card,
@@ -1432,6 +1433,28 @@ details .stack {
   padding: 0;
   margin: 0;
 }
+.memory-figure-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.memory-figure-scroll .memory-figure {
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  min-width: min(610px, 200vw);
+}
+.memory-figure-scroll img {
+  width: 100%;
+}
+.diagram-pin-box {
+  width: var(--pin-width);
+  height: var(--pin-height);
+  min-height: 0;
+  min-width: 0;
+  border-width: 1px;
+  line-height: 1.05;
+  font-size: clamp(8px, 1.75cqw, 16px);
+}
 .memory-card figure {
   margin: 0 0 12px;
 }
@@ -1576,7 +1599,7 @@ body:has(.memory-record) #notice {
     grid-column: 1/-1;
   }
   .memory-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 9px;
   }
   .memory-toc {

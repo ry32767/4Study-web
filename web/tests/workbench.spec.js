@@ -101,3 +101,78 @@ test("the paper recall list validates the entire input before saving", async ({
   await page.getByRole("button", { name: "まとめて記録" }).click();
   await expect(page.locator(".memory-count")).toHaveText(["1", "1"]);
 });
+
+test("a diagram label reveals its answer within the masked area", async ({
+  page,
+}) => {
+  const question = {
+    ...samples[0],
+    id: "diagram-label-check",
+    answer_format: "memory",
+    choices: [],
+    blanks: [{ id: "area", before: "斜線の区分", answer: "試験区", after: "" }],
+    answer: "試験区",
+  };
+  const item = {
+    number: 1,
+    question: question.id + "@1",
+    blank: "area",
+    figureIndex: 0,
+    x: 83,
+    y: 50,
+    width: 20,
+    height: 15,
+  };
+  const sheet = {
+    id: "diagram-label-check",
+    title: "図の付箋テスト",
+    source_id: "diagram-check",
+    sections: [
+      {
+        title: "区分の凡例",
+        page: "1",
+        items: [item],
+        figures: [
+          {
+            src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2KMIAAAAASUVORK5CYII=",
+            alt: "区分の図",
+          },
+        ],
+      },
+    ],
+  };
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "端末内で使う" }).click();
+  await page.getByRole("button", { name: "教材を作る", exact: true }).click();
+  await page.getByLabel("暗記シートJSON").setInputFiles({
+    name: "diagram.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ sheet, questions: [question] })),
+  });
+  await page.getByRole("checkbox", { name: /本文・答え・図/ }).check();
+  await page.getByRole("button", { name: "暗記シートを登録" }).click();
+  await page
+    .getByRole("button", { name: "覚える", exact: true })
+    .first()
+    .click();
+  await page.getByLabel("暗記ワークシート").selectOption(sheet.id);
+  const pin = page.locator(".diagram-pin-box");
+  const viewport = page.locator(".memory-figure-scroll");
+  await expect(pin).toHaveText("01");
+  const scrollLeft = await viewport.evaluate((element) => {
+    element.scrollLeft = element.scrollWidth;
+    return element.scrollLeft;
+  });
+  expect(scrollLeft).toBeGreaterThan(0);
+  await pin.click();
+  await expect(pin).toHaveText("試験区");
+  expect(await viewport.evaluate((element) => element.scrollLeft)).toBe(
+    scrollLeft,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  await pin.click();
+  await expect(pin).toHaveText("01");
+});

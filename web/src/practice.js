@@ -34,6 +34,23 @@ export function practiceMistakes(attempts, q) {
       a.score < a.max_points,
   ).length;
 }
+export function figureFootprint({ x, y, width, height }) {
+  const sizes = [width, height];
+  const centers = [x, y];
+  return sizes.every((size, dimension) => {
+    const center = centers[dimension];
+    const edge = Math.min(center, 100 - center);
+    return (
+      Number.isFinite(center) &&
+      Number.isFinite(size) &&
+      size > 0 &&
+      size / 2 <= edge + 0.001
+    );
+  })
+    ? { width, height }
+    : null;
+}
+
 export function questionList(data, state) {
   const latest = new Map();
   for (const q of data.questions.filter((q) => q.status === "verified"))
@@ -188,11 +205,17 @@ export function recommended(data, state, day) {
 
 export function memoryView(data, state, { esc, head, filters }) {
   const { key, sheet, sheets, visible } = sheetData(data, state);
-  const answer = ({ q, b, number, x, y }) => {
+  const answer = (item) => {
+    const { q, b, number, x, y } = item;
     const count = mistakeCount(data.recall_events, q, b.id);
     const isFigure = x != null && y != null;
+    const box = isFigure && figureFootprint(item);
     const open = state.memoryOpen.has(String(number));
-    return `<button class="sticky-answer ${isFigure ? "diagram-pin" : ""}" data-action="flip-blank" data-number="${number}" data-level="${Math.min(count, 5)}" ${isFigure ? `style="--x:${x}%;--y:${y}%"` : ""} aria-expanded="${open}" aria-label="${number}番、${count}回。${open ? "答えを隠す" : "答えを表示"}"><span class="sticky-content">${esc(isFigure || !open ? String(number).padStart(2, "0") : b.answer)}</span>${count ? `<span class="memory-count" aria-hidden="true">${count}</span>` : ""}</button>`;
+    const figureStyle = isFigure
+      ? `style="--x:${x}%;--y:${y}%${box ? `;--pin-width:${box.width}%;--pin-height:${box.height}%` : ""}"`
+      : "";
+    const label = `${number}番、${count}回。${open ? "答えを隠す" : "答えを表示"}${box ? "。" + b.before + b.after : ""}`;
+    return `<button class="sticky-answer ${isFigure ? "diagram-pin" : ""} ${box ? "diagram-pin-box" : ""}" data-action="flip-blank" data-number="${number}" data-level="${Math.min(count, 5)}" ${figureStyle} aria-expanded="${open}" aria-label="${esc(label)}"><span class="sticky-content">${esc(open && (!isFigure || box) ? b.answer : String(number).padStart(2, "0"))}</span>${count ? `<span class="memory-count" aria-hidden="true">${count}</span>` : ""}</button>`;
   };
   const active = visible
     .flatMap((s) => s.items)
@@ -221,11 +244,17 @@ export function memoryView(data, state, { esc, head, filters }) {
             (i) => onFigure(i) && (i.figureIndex ?? 0) === idx,
           );
           if (!figure || !pins.length) return "";
-          return `<figure><div class="memory-figure"><img src="${esc(figure.src)}" alt="${esc(figure.alt || section.title)}">${pins.map(answer).join("")}</div>
+          const drawing = `<div class="memory-figure"><img src="${esc(figure.src)}" alt="${esc(figure.alt || section.title)}">${pins.map(answer).join("")}</div>`;
+          const boxed = pins.some(figureFootprint);
+          return `<figure>${boxed ? `<div class="memory-figure-scroll" data-picture="${index}-${idx}" tabindex="0" aria-label="${esc(figure.alt || section.title)}">${drawing}</div>` : drawing}
           ${
             state.memoryBulk
               ? `<figcaption>${pins
-                  .filter((p) => state.memoryOpen.has(String(p.number)))
+                  .filter(
+                    (p) =>
+                      !figureFootprint(p) &&
+                      state.memoryOpen.has(String(p.number)),
+                  )
                   .map((p) => `<span>${p.number} ${esc(p.b.answer)}</span>`)
                   .join(" ")}</figcaption>`
               : ""
@@ -246,5 +275,5 @@ export function memoryView(data, state, { esc, head, filters }) {
     <details class="panel memory-paper"><summary>紙の結果を記録</summary><form id="memory-paper" class="stack"><label>シート番号（${sheet.version ? `第${sheet.version}版` : "表示中のシート"}）<input name="numbers" maxlength="2000" placeholder="03, 12, 27〜29" required></label><button class="primary" type="submit">まとめて記録</button></form></details>`
         : '<p class="panel empty">対象の確認済み問題はありません。</p>'
     }
-    ${active ? `<section class="memory-record" aria-label="暗記の記録"><div aria-live="polite"><strong>${active.number}番 · 累計 ${mistakeCount(data.recall_events, active.q, active.b.id)}回</strong>${active.x != null ? `<p>${esc(active.b.answer)}</p>` : ""}</div><div class="actions"><button data-action="memory-plus" ${recorded ? "disabled" : ""} aria-label="間違えた ＋1">＋1</button><button data-action="memory-minus" ${recorded ? "" : "disabled"}>−1</button><button data-action="memory-close">閉じる</button></div></section>` : ""}`;
+    ${active ? `<section class="memory-record" aria-label="暗記の記録"><div aria-live="polite"><strong>${active.number}番 · 累計 ${mistakeCount(data.recall_events, active.q, active.b.id)}回</strong>${active.x != null ? `<p>${esc(active.b.answer)}</p>` : ""}${figureFootprint(active) && active.q.explanation ? `<p>${esc(active.q.explanation)}</p>` : ""}</div><div class="actions"><button data-action="memory-plus" ${recorded ? "disabled" : ""} aria-label="間違えた ＋1">＋1</button><button data-action="memory-minus" ${recorded ? "" : "disabled"}>−1</button><button data-action="memory-close">閉じる</button></div></section>` : ""}`;
 }

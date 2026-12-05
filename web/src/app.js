@@ -989,7 +989,15 @@ document.addEventListener("click", async (event) => {
         if (action === "memory-plus" && !previous)
           await saveRecalls([recallRow(item)]);
       }
+      const positions = new Map(
+        Array.from(document.querySelectorAll("[data-picture]"), (diagram) => [
+          diagram.dataset.picture,
+          diagram.scrollLeft,
+        ]),
+      );
       await render();
+      for (const diagram of document.querySelectorAll("[data-picture]"))
+        diagram.scrollLeft = positions.get(diagram.dataset.picture) ?? 0;
       const focus = ["flip-blank", "memory-close"].includes(action)
         ? document.querySelector('[data-number="' + focusNumber + '"]')
         : document.querySelector(

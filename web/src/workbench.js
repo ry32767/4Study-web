@@ -10,7 +10,7 @@ import {
   shiftDay,
   weekStart,
 } from "./planner.js";
-import { recallBlanks } from "./practice.js";
+import { figureFootprint, recallBlanks } from "./practice.js";
 
 const states = {
   todo: "未着手",
@@ -313,7 +313,7 @@ export function authorView({ esc, head }, brief) {
   return `${head("教材を作る", "資料と範囲を指定し、確認済みの教材を登録する")}
   <div class="desk-columns"><section class="panel"><h2>教材の依頼を準備</h2><form id="brief-form" data-work="brief" class="stack"><label>資料名・原本ID<input name="source" maxlength="200" required></label><label>対象ページ・単元<input name="range" maxlength="200" required></label><label>教材の種類<select name="kind"><option>暗記シート</option><option>演習問題</option></select></label><button type="submit">依頼文を確認</button><p role="alert" class="error"></p></form><details><summary>問題データの形式</summary><pre class="prose">${esc(brief)}</pre></details></section>
   <section class="panel"><h2>内容確認と登録</h2><p>原本の本文、数値、解答、途中式、図表、出典ページを照合してください。</p><label>演習問題JSON<input id="question-file" type="file" accept="application/json,.json"></label><div id="import-preview"></div>
-  <label>暗記シートJSON<input id="sheet-file" type="file" accept="application/json,.json"></label><div id="sheet-preview"></div><details><summary>暗記シートの形式</summary><pre class="prose">${esc(JSON.stringify({ id: "sheet-01", title: "教材名", source_id: "original-01", sections: [{ title: "第1節", page: "2", items: [{ number: 1, question: "question-id@1", blank: "blank-id" }] }] }, null, 2))}</pre><p>各項目は登録済みの問題と空欄を参照します。図を使う範囲には figure、alt、各番号の x・y（0〜100）を指定できます。</p></details></section></div>`;
+  <label>暗記シートJSON<input id="sheet-file" type="file" accept="application/json,.json"></label><div id="sheet-preview"></div><details><summary>暗記シートの形式</summary><pre class="prose">${esc(JSON.stringify({ id: "sheet-01", title: "教材名", source_id: "original-01", sections: [{ title: "第1節", page: "2", items: [{ number: 1, question: "question-id@1", blank: "blank-id" }] }] }, null, 2))}</pre><p>各項目は登録済みの問題と空欄を参照します。図では x・y で中心の位置を、width・height で付箋の幅と高さを、図に対する百分率で指定できます。</p></details></section></div>`;
 }
 
 export function validateSheet(input, questions) {
@@ -369,11 +369,22 @@ export function validateSheet(input, questions) {
         page: String(page),
         figures: images.map(({ src, alt }) => ({ src, alt: alt || "" })),
         items: items.map(
-          ({ number, question, blank, x, y, figureIndex, line }) => {
+          ({
+            number,
+            question,
+            blank,
+            x,
+            y,
+            figureIndex,
+            line,
+            width,
+            height,
+          }) => {
             const q = verified.get(question);
             const ref = `${question}:${blank}`;
             const diagram = x != null || y != null;
             const imageIndex = figureIndex ?? 0;
+            const box = figureFootprint({ x, y, width, height });
             if (
               !Number.isInteger(number) ||
               number < 1 ||
@@ -383,6 +394,7 @@ export function validateSheet(input, questions) {
               !recallBlanks(q).some((b) => b.id === blank) ||
               references.has(ref) ||
               (line != null && (!Number.isSafeInteger(line) || line < 0)) ||
+              ((width != null || height != null) && (!diagram || !box)) ||
               (diagram &&
                 (!Number.isInteger(imageIndex) ||
                   !images[imageIndex] ||
@@ -401,6 +413,7 @@ export function validateSheet(input, questions) {
               y: y ?? null,
               figureIndex: diagram ? imageIndex : null,
               line: line ?? null,
+              ...box,
             };
           },
         ),
