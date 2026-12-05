@@ -327,6 +327,8 @@ function memory() {
       esc,
       head,
       filters: exerciseFilters(),
+      agricultureUrl:
+        import.meta.env.BASE_URL + "study/geography-agriculture.html",
     },
   );
 }

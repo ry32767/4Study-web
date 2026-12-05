@@ -203,7 +203,11 @@ export function recommended(data, state, day) {
     }));
 }
 
-export function memoryView(data, state, { esc, head, filters }) {
+export function memoryView(
+  data,
+  state,
+  { esc, head, filters, agricultureUrl },
+) {
   const { key, sheet, sheets, visible } = sheetData(data, state);
   const answer = (item) => {
     const { q, b, number, x, y } = item;
@@ -265,6 +269,7 @@ export function memoryView(data, state, { esc, head, filters }) {
     })
     .join("");
   return `${head("覚える", "暗記シートの付箋から答えを確認する")}
+    <p class="meta"><a href="${esc(agricultureUrl)}" target="_blank" rel="noopener">地理総合・農業の暗記シート（Web版）</a></p>
     <details class="memory-filters"><summary>教科・教材の絞り込み</summary>${filters}</details>
     <div class="worksheet-toolbar"><label>暗記ワークシート<select id="memory-sheet">${sheets.map(([id, entry]) => `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(entry.label)}${entry.version ? ` · 第${entry.version}版` : ""}</option>`).join("")}</select></label>
       <div class="actions"><button data-action="memory-show">付箋をすべてはがす</button><button data-action="hide-answers">付箋をすべて戻す</button><button data-action="memory-new">新しい復習</button></div></div>

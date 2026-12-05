@@ -176,3 +176,27 @@ test("a diagram label reveals its answer within the masked area", async ({
   await pin.click();
   await expect(pin).toHaveText("01");
 });
+
+test("the online agriculture worksheet opens the revised figure labels", async ({
+  page,
+}) => {
+  await page.goto("/study/geography-agriculture.html#q-260");
+  const legend = page.locator("#q-260 button");
+  await expect(legend).not.toContainText("トウモロコシ");
+  await legend.click();
+  await expect(legend).toContainText("トウモロコシ・大豆");
+  await page.goto("/study/geography-agriculture.html#q-310");
+  const coffee = page.locator("#q-310 button");
+  const soy = page.locator("#q-311 button");
+  await expect(coffee).not.toContainText("コーヒー豆");
+  await expect(soy).not.toContainText("大豆");
+  await coffee.click();
+  await expect(coffee).toContainText("コーヒー豆");
+  await soy.click();
+  await expect(soy).toContainText("大豆");
+  await page.getByText("品目名を入れた図を見る", { exact: true }).click();
+  await expect(page.locator(".diagram-key-answer")).toHaveText([
+    "コーヒー豆",
+    "大豆",
+  ]);
+});
