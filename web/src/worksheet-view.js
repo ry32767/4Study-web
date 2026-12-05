@@ -59,7 +59,8 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
     ? `<optgroup label="公開ワークシート">${offered.map((entry) => `<option value="catalog:${esc(entry.id)}">${esc(entry.title)}（${entry.blanks}空欄）${versions.has(entry.id) ? "・更新あり" : ""}</option>`).join("")}</optgroup>`
     : "";
   const picker = `<label class="recall-picker">暗記ワークシート<select id="memory-sheet" ${sheets.length || publicOptions ? "" : "disabled"}>${sheets.length ? "" : `<option value="" selected disabled>${publicOptions ? "暗記ワークシートを選ぶ" : "条件に合うワークシートがありません"}</option>`}${sheets.map(([id, entry]) => `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(entry.label)}${entry.version ? ` · 第${entry.version}版` : ""}</option>`).join("")}${publicOptions}</select></label>`;
-  if (!sheet) return picker;
+  const workbookLink = `<p class="recall-jump"><a href="${import.meta.env.BASE_URL}study/winning-compass/">地理のワーク「Winning COM.-PASS」暗記・演習シート（原本 p.40〜51）</a></p>`;
+  if (!sheet) return picker + workbookLink;
 
   const ordered = (items) => [...items].sort((a, b) => a.number - b.number);
   const itemsFor = (unit) => unit.panes.flatMap((section) => section.items);
@@ -242,7 +243,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   const shown =
     scope.length > 0 &&
     scope.every((item) => state.memoryOpen.has(String(item.number)));
-  return `${picker}<div class="recall-layout" data-worksheet="${esc(key)}">
+  return `${picker}${workbookLink}<div class="recall-layout" data-worksheet="${esc(key)}">
     <article class="recall-sheet">
       <h2 class="recall-sheet-title">${esc(sheet.label)}</h2>
       <p class="recall-subtitle">${full.length}空欄</p>
