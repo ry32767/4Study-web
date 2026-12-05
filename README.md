@@ -41,7 +41,7 @@ GitHub Actions Variablesの `VITE_SUPABASE_URL` と `VITE_SUPABASE_PUBLISHABLE_K
 3. 図をファイルで配信する場合は、同じフォルダの `<小文字の教材ID>/<20桁の小文字16進数>.<png・jpeg・webpのいずれか>` に置きます。登録済みの暗記シートが参照する図のURLは維持します。
 4. 「暗記シート」の公開ワークシートから追加できることを確認し、Pages workflowを実行します。更新時は教材IDを維持して公開版を上げ、問題内容の変更箇所は問題版を上げます。
 
-[情報Ⅰ](https://ry32767.github.io/4Study-web/?worksheet=INFO1-LESSON-MEMORY-20261205)（151空欄・4択31問）と[Active Writing](https://ry32767.github.io/4Study-web/?worksheet=LE2-ACTIVE-WRITING-MEMORY-20261205)（73空欄・文中穴埋め16問・並べ替え16問）を公開ワークシートから追加できます。各単元から演習を開けます。
+[情報Ⅰ](https://ry32767.github.io/4Study-web/?worksheet=INFO1-LESSON-MEMORY-20261205)（151空欄・4択31問・1か所穴埋め151問）と[Active Writing](https://ry32767.github.io/4Study-web/?worksheet=LE2-ACTIVE-WRITING-MEMORY-20261205)（73空欄・文中穴埋め16問・並べ替え16問・1か所穴埋め73問）を公開ワークシートから追加できます。各単元から演習を開けます。追加した穴埋めは暗記シート内の全空欄を1問ずつ練習するための問題で、原本の全問題収録を意味しません。
 
 ## 公開
 

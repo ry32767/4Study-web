@@ -11,18 +11,21 @@ test("public worksheets open their own unit exercises", async ({
     page.getByRole("heading", { name: "情報Ⅰの暗記シート" }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "この単元の演習を解く（7問）" })
+    .getByRole("button", { name: "この単元の演習を解く（51問）" })
     .click();
   const navigation = page.getByRole("navigation", { name: "問題番号" });
-  await expect(navigation.getByRole("button")).toHaveCount(7);
+  await expect(navigation.getByRole("button")).toHaveCount(51);
   await expect(page.getByRole("radio")).toHaveCount(4);
   await page.screenshot({ path: testInfo.outputPath("info-desktop.png") });
   await page.setViewportSize({ width: 390, height: 940 });
   expect(
     await navigation.evaluate((nav) => nav.scrollWidth > nav.clientWidth),
   ).toBe(true);
-  await navigation.getByRole("button", { name: "7", exact: true }).click();
-  await expect(navigation.locator('[aria-current="step"]')).toHaveText("7");
+  await navigation.getByRole("button", { name: "51", exact: true }).click();
+  await expect(navigation.locator('[aria-current="step"]')).toHaveText("51");
+  await expect(page.locator(".practice-sheet > .problem")).toContainText(
+    "【1か所穴埋め】",
+  );
   await navigation.getByRole("button", { name: "1", exact: true }).click();
   await page.getByRole("radio", { name: /残存性/ }).check();
   await page.getByRole("button", { name: "回答する" }).click();
@@ -48,9 +51,9 @@ test("public worksheets open their own unit exercises", async ({
     page.getByRole("heading", { name: "Active Writingの暗記シート" }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "この単元の演習を解く（4問）" })
+    .getByRole("button", { name: "この単元の演習を解く（11問）" })
     .click();
-  await expect(navigation.getByRole("button")).toHaveCount(4);
+  await expect(navigation.getByRole("button")).toHaveCount(11);
   await expect(page.locator(".practice-sheet > .problem")).toContainText(
     "【穴埋め】",
   );
@@ -59,6 +62,10 @@ test("public worksheets open their own unit exercises", async ({
   await expect(navigation.locator('[aria-current="step"]')).toHaveText("2");
   await expect(page.locator(".practice-feedback summary")).toContainText(
     "正解 · 1/1点",
+  );
+  await navigation.getByRole("button", { name: "11", exact: true }).click();
+  await expect(page.locator(".practice-sheet > .problem")).toContainText(
+    "【1か所穴埋め】",
   );
   await navigation.getByRole("button", { name: "3", exact: true }).click();
   await expect(page.locator(".practice-sheet > .problem")).toContainText(
@@ -93,7 +100,7 @@ test("教材を教科、分野、教材の順で複数選択できる", async ({
 
   await filters.getByRole("checkbox", { name: "数II", exact: true }).check();
   await filters.getByRole("checkbox", { name: "情報", exact: true }).check();
-  await expect(results.locator(".section-title")).toContainText("33問");
+  await expect(results.locator(".section-title")).toContainText("184問");
 
   await filters.getByText("分野・単元", { exact: true }).click();
   await expect(
@@ -105,7 +112,7 @@ test("教材を教科、分野、教材の順で複数選択できる", async ({
   await filters
     .getByRole("checkbox", { name: /第1章.*情報社会と問題解決/ })
     .check();
-  await expect(results.locator(".section-title")).toContainText("8問");
+  await expect(results.locator(".section-title")).toContainText("52問");
 
   await filters.getByText("教材", { exact: true }).click();
   await filters
@@ -116,16 +123,17 @@ test("教材を教科、分野、教材の順で複数選択できる", async ({
     results.getByText("情報Ⅰの授業プリント", { exact: true }),
   ).toHaveCount(0);
 
-  await filters.getByRole("button", { name: /論理表現Ⅱ・期末/ }).click();
-  await expect(results.locator(".section-title")).toContainText("32問");
+  await filters.getByRole("button", { name: "絞り込みを解除" }).click();
+  await filters.getByRole("checkbox", { name: "論理表現", exact: true }).check();
+  await expect(results.locator(".section-title")).toContainText("106問");
   await results.getByRole("button", { name: "このセットを解く" }).click();
   await expect(
     page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),
-  ).toHaveCount(32);
+  ).toHaveCount(106);
 
   await navigate(page, "暗記シート");
   await expect(page.getByLabel("元テストの結果")).toHaveCount(0);
-  await page.getByRole("button", { name: /論理表現Ⅱ・期末/ }).click();
+  await page.getByRole("checkbox", { name: "論理表現", exact: true }).check();
   await expect(
     page.getByLabel("暗記ワークシート").locator('option[value^="catalog:"]'),
   ).toHaveCount(1);
