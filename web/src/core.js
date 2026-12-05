@@ -217,7 +217,7 @@ export function validateQuestions(input) {
       typeof shared_context !== "object" ||
       Array.isArray(shared_context) ||
       Object.keys(shared_context).some(
-        (k) => !["text", "figure", "alt", "option_count"].includes(k),
+        (k) => !["text", "figure", "alt", "option_count", "crops"].includes(k),
       ) ||
       (shared_context.text !== undefined &&
         (typeof shared_context.text !== "string" ||
@@ -235,9 +235,32 @@ export function validateQuestions(input) {
           shared_context.option_count > 9 ||
           answer_format !== "short" ||
           choices.length !== 0 ||
-          !safeStudyImage(shared_context.figure) ||
+          (!safeStudyImage(shared_context.figure) &&
+            !shared_context.text?.trim()) ||
           ![..."①②③④⑤⑥⑦⑧⑨".slice(0, shared_context.option_count)].includes(
             q.answer,
+          ))) ||
+      (shared_context.crops !== undefined &&
+        (!safeStudyImage(shared_context.figure) ||
+          !Array.isArray(shared_context.crops) ||
+          shared_context.crops.length > 3 ||
+          shared_context.crops.some(
+            (crop) =>
+              !crop ||
+              Object.keys(crop).some(
+                (key) => !["x", "y", "width", "height", "aspect"].includes(key),
+              ) ||
+              ["x", "y", "width", "height", "aspect"].some(
+                (key) => !Number.isFinite(crop[key]),
+              ) ||
+              crop.x < 0 ||
+              crop.y < 0 ||
+              crop.width <= 0 ||
+              crop.height <= 0 ||
+              crop.x + crop.width > 100 ||
+              crop.y + crop.height > 100 ||
+              crop.aspect <= 0 ||
+              crop.aspect > 20,
           ))) ||
       (Object.keys(shared_context).length > 0 &&
         !shared_context.text?.trim() &&

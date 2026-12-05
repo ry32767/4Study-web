@@ -7,7 +7,7 @@ const id = "GEO-WINNING-COMPASS-MEMORY-20261206";
 const pack = JSON.parse(
   readFileSync(
     new URL(
-      `../public/study/worksheets/${id.toLowerCase()}-1.json`,
+      `../public/study/worksheets/${id.toLowerCase()}-2.json`,
       import.meta.url,
     ),
     "utf8",
@@ -20,12 +20,19 @@ const layouts = JSON.parse(
   ),
 );
 
-test("Winning worksheet contains every verified blank, image location and exercise", () => {
+test("Winning worksheet contains every verified blank and readable exercise", () => {
   const items = pack.sheet.sections.flatMap((section) => section.items);
   expect(items.map((item) => item.number).sort((a, b) => a - b)).toEqual(
     Array.from({ length: 60 }, (_, i) => i + 1),
   );
-  expect(layouts[id].units.flatMap((unit) => unit.extraPins)).toHaveLength(7);
+  expect(layouts[id].version).toBe(2);
+  expect(layouts[id].units).toHaveLength(8);
+  expect(layouts[id].units.flatMap((unit) => unit.lines)).not.toHaveLength(0);
+  expect(
+    layouts[id].units
+      .flatMap((unit) => unit.lines)
+      .some((line) => line.figures.length),
+  ).toBe(true);
   const drills = layouts[id].units.flatMap((unit) => unit.drills);
   expect(new Set(drills).size).toBe(29);
   const exercises = validateQuestions(pack.questions).filter(
@@ -43,6 +50,20 @@ test("Winning worksheet contains every verified blank, image location and exerci
       false,
     );
   }
+  expect(exercises[9].shared_context.figure).toBeUndefined();
+  expect(exercises[9].shared_context.text).toContain("①");
+  expect(exercises[0].shared_context.crops).toHaveLength(1);
+  expect(() =>
+    validateQuestions([
+      {
+        ...exercises[0],
+        shared_context: {
+          ...exercises[0].shared_context,
+          crops: [{ x: 90, y: 0, width: 20, height: 20, aspect: 1 }],
+        },
+      },
+    ]),
+  ).toThrow();
   expect(() =>
     validateQuestions([
       {
@@ -55,12 +76,15 @@ test("Winning worksheet contains every verified blank, image location and exerci
     expect(
       pack.questions.some(
         (q) =>
-          `${q.id}@${q.version}` === key && q.shared_context.figure && q.answer,
+          `${q.id}@${q.version}` === key &&
+          q.prompt &&
+          q.answer &&
+          (q.shared_context.figure || q.shared_context.text),
       ),
     ).toBe(true);
 });
 
-test("Winning worksheet recalls blanks and opens original-image exercises", async ({
+test("Winning worksheet recalls prose blanks and crops exercise charts", async ({
   page,
 }) => {
   await page.goto(`/?worksheet=${id}`);
@@ -72,19 +96,14 @@ test("Winning worksheet recalls blanks and opens original-image exercises", asyn
   await expect(first).toHaveCount(1);
   await first.click();
   await expect(first).toHaveAttribute("aria-expanded", "true");
-  await expect
-    .poll(() =>
-      page
-        .locator(".memory-figure img")
-        .first()
-        .evaluate((el) => el.naturalWidth),
-    )
-    .toBeGreaterThan(0);
+  await expect(page.getByText(/年降水量が/).first()).toBeVisible();
   await page.getByRole("button", { name: /この単元の演習を解く/ }).click();
   await expect(
     page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),
-  ).toHaveCount(21);
-  const image = page.locator(".shared-context img");
+  ).toHaveCount(3);
+  await expect(page.getByText(/作物の起源地と伝播/)).toBeVisible();
+  await expect(page.locator(".shared-context .study-crop")).toHaveCount(1);
+  const image = page.locator(".shared-context .study-crop img");
   await expect(image).toBeVisible();
   await expect
     .poll(() => image.evaluate((el) => el.naturalWidth))

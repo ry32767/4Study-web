@@ -930,9 +930,18 @@ function attemptForm(q, old = null) {
     : q;
   const context = source?.shared_context;
   const figure = safeStudyImage(context?.figure);
+  const cropped =
+    figure && context?.crops?.length
+      ? context.crops
+          .map(
+            (crop) =>
+              `<div class="study-crop" style="--crop-aspect:${crop.aspect};--src-scale:${10000 / crop.width}%;--src-left:${(-100 * crop.x) / crop.width}%;--src-top:${(-100 * crop.y) / crop.height}%"><img src="${esc(context.figure)}" alt="${esc(context.alt || "原本の図表")}"></div>`,
+          )
+          .join("")
+      : "";
   const shared =
     context?.text || figure
-      ? ` <details class="shared-context" open><summary>共通本文・図表</summary><p class="prose">${esc(context.text)}</p>${figure ? `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">${context.figure.startsWith("study/worksheets/") ? `<p><a href="${esc(context.figure)}" target="_blank" rel="noopener noreferrer">原本画像を拡大して開く</a></p>` : ""}` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p></details>`
+      ? ` <details class="shared-context" open><summary>共通本文・図表</summary><p class="prose">${esc(context.text)}</p>${figure ? `${cropped || `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">`}${context.figure.startsWith("study/worksheets/") ? `<p><a href="${esc(context.figure)}" target="_blank" rel="noopener noreferrer">原本画像を拡大して開く</a></p>` : ""}` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p></details>`
       : "";
   const response = choices.length
     ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${choices.map((choice, i) => `<label class="choice"><input type="radio" name="response" value="${esc(choice.id)}" required><span>${i + 1}. ${esc(choice.text)}</span></label>`).join("")}</fieldset>`
@@ -942,7 +951,7 @@ function attemptForm(q, old = null) {
   const controls = automatic
     ? `<details class="practice-options"><summary>自信・ヒントを記録</summary><div class="stack">${attemptContextFields()}</div></details><button class="primary" type="submit">回答する</button>`
     : `<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden>${practiceExplanation(q)}<div class="stack">${gradeFields(q, old)}<button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div>`;
-  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small>${shared}<p class="problem prose">${esc(q.prompt)}</p><form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
+  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small><p class="problem prose">${esc(q.prompt)}</p>${shared}<form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
 }
 
 function practiceExplanation(q, attempt = null) {

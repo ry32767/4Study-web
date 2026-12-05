@@ -18,7 +18,8 @@ export function practiceChoices(q) {
   if (
     q.answer_format === "short" &&
     !q.choices?.length &&
-    safeStudyImage(q.shared_context?.figure) &&
+    (safeStudyImage(q.shared_context?.figure) ||
+      q.shared_context?.text?.trim()) &&
     Number.isInteger(count) &&
     count >= 2 &&
     count <= 9 &&

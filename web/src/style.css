@@ -1402,6 +1402,26 @@ body:has(.memory-record) #notice {
   max-height: 480px;
   object-fit: contain;
 }
+.shared-context .study-crop,
+.recall-schematics .study-crop {
+  position: relative;
+  width: min(100%, 900px);
+  aspect-ratio: var(--crop-aspect);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border);
+  margin-block: 10px;
+}
+.shared-context .study-crop img,
+.recall-schematics .study-crop img {
+  position: absolute;
+  width: var(--src-scale);
+  max-width: none;
+  max-height: none;
+  height: auto;
+  left: var(--src-left);
+  top: var(--src-top);
+}
 .trend-legend {
   display: flex;
   gap: 12px;
