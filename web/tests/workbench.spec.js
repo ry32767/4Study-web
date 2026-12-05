@@ -154,10 +154,8 @@ test("dashboard opens time slots and objective timelines and remembers a selecte
   await expect(page.locator(".timeline-month[open]")).toContainText(
     "期末で物理80点",
   );
-  await page
-    .locator(".timetable-day[open]")
-    .getByRole("button", { name: "時間を編集" })
-    .click();
+  await page.getByRole("button", { name: "週間計画を開く" }).click();
+  await page.getByText("予定と学習時間を入力", { exact: true }).click();
   const availability = page.locator("#availability-form");
   await expect(availability).toBeVisible();
   await expect(availability.getByLabel("日付")).toHaveValue("2026-12-04");
@@ -170,9 +168,11 @@ test("dashboard opens time slots and objective timelines and remembers a selecte
     .getByRole("button", { name: "時間を保存して案を更新" })
     .click();
   await navigate(page, "ダッシュボード");
-  await expect(page.locator(".timetable-day[open]")).toContainText(
+  await page.locator(".calendar-event-list summary").click();
+  await expect(page.locator(".calendar-event-list")).toContainText(
     "17:30–17:45",
   );
+  await expect(page.locator(".daily-pie")).toContainText("24時間");
   await page
     .locator(".daily-breakdown summary")
     .filter({ hasText: "暗記" })
@@ -198,6 +198,117 @@ test("dashboard opens time slots and objective timelines and remembers a selecte
   await expect(checkbox).toHaveAttribute("aria-checked", "true");
   await checkbox.click();
   await expect(checkbox).toHaveAttribute("aria-checked", "false");
+});
+
+test("weekly calendar paints availability and retains it across Sunday-first weeks", async ({
+  page,
+}, testInfo) => {
+  await page.clock.install({ time: new Date("2026-12-06T03:00:00Z") });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "端末内で使う" }).click();
+  const week = page.locator("[data-week-calendar]");
+  await expect(week.locator(".calendar-date").first()).toContainText(
+    "12/6（日）",
+  );
+  await expect(week.locator(".calendar-date").last()).toContainText(
+    "12/12（土）",
+  );
+  await expect(week.locator(".calendar-hours")).toContainText("24:00");
+  await week.getByRole("button", { name: "学習枠を塗る" }).click();
+  const column = week.locator('[data-day="2026-12-06"]');
+  const cell = (minute) => column.locator(`[data-minute="${minute}"]`);
+  await cell(1020).scrollIntoViewIfNeeded();
+  await cell(1080).scrollIntoViewIfNeeded();
+  const from = await cell(1020).boundingBox();
+  const to = await cell(1080).boundingBox();
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {
+    steps: 5,
+  });
+  await page.mouse.up();
+  await expect(cell(1050)).toHaveAttribute("aria-pressed", "true");
+  await week.getByRole("radio", { name: "消す" }).check();
+  await cell(1020).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(cell(1050)).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(cell(1050)).toHaveAttribute("aria-pressed", "false");
+  await week.getByRole("button", { name: "学習枠を保存" }).click();
+  await expect(week.locator(".calendar-date").first()).toContainText("枠 60分");
+  await expect(
+    column.locator(".calendar-block.calendar-available"),
+  ).toHaveCount(2);
+  await week.getByRole("button", { name: "次の週" }).click();
+  await expect(week.locator(".calendar-date").first()).toContainText(
+    "12/13（日）",
+  );
+  await week.getByRole("button", { name: "前の週" }).click();
+  await expect(
+    column.locator(".calendar-block.calendar-available"),
+  ).toHaveCount(2);
+  await page.reload();
+  await page.getByRole("button", { name: "端末内で使う" }).click();
+  await expect(
+    column.locator(".calendar-block.calendar-available"),
+  ).toHaveCount(2);
+  await page.screenshot({
+    path: testInfo.outputPath("week-calendar-1440.png"),
+    fullPage: true,
+  });
+});
+
+test.describe("touch calendar", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 900 } });
+  test("a touch drag paints consecutive half-hours", async ({
+    page,
+    context,
+  }, testInfo) => {
+    await page.clock.install({ time: new Date("2026-12-06T03:00:00Z") });
+    await page.goto("/");
+    await page.getByRole("button", { name: "端末内で使う" }).click();
+    const week = page.locator("[data-week-calendar]");
+    await week.getByRole("button", { name: "学習枠を塗る" }).click();
+    const column = week.locator('[data-day="2026-12-06"]');
+    const cell = (minute) => column.locator(`[data-minute="${minute}"]`);
+    await cell(1020).scrollIntoViewIfNeeded();
+    await cell(1050).scrollIntoViewIfNeeded();
+    const from = await cell(1020).boundingBox();
+    const to = await cell(1050).boundingBox();
+    const touch = await context.newCDPSession(page);
+    try {
+      const point = ({ x, y, width, height }) => [
+        { x: x + width / 2, y: y + height / 2 },
+      ];
+      await touch.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: point(from),
+      });
+      await touch.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: point(to),
+      });
+      await touch.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+    } finally {
+      await touch.detach();
+    }
+    await expect(cell(1020)).toHaveAttribute("aria-pressed", "true");
+    await expect(cell(1050)).toHaveAttribute("aria-pressed", "true");
+    await week.getByRole("button", { name: "学習枠を保存" }).click();
+    await expect(week.locator(".calendar-date").first()).toContainText(
+      "枠 60分",
+    );
+    await expect(
+      column.locator(".calendar-block.calendar-available"),
+    ).toHaveCount(1);
+    await week.screenshot({
+      path: testInfo.outputPath("week-calendar-390.png"),
+    });
+  });
 });
 
 test("the paper recall list validates the entire input before saving", async ({

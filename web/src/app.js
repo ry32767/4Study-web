@@ -6,6 +6,7 @@ import {
   readRoute,
 } from "./navigation.js";
 import { authoringBrief } from "./authoring.js";
+import { applyGoogleCalendar } from "./google-calendar-ui.js";
 import { prepareTests } from "./test-import.js";
 import {
   loadCatalogWorksheet,
@@ -67,6 +68,7 @@ import {
   updatePlanSelection,
   validateSheet,
 } from "./workbench.js";
+import { bindWeekCalendar } from "./week-calendar.js";
 import {
   jstDay,
   keyOf,
@@ -127,8 +129,8 @@ const state = {
   exerciseFilters: librarySelection(),
   memoryFilters: librarySelection(),
   libraryOpen: {
-    exercise: new Set(["subjects"]),
-    memory: new Set(["subjects"]),
+    exercise: new Set(["filters"]),
+    memory: new Set(["filters"]),
   },
 };
 const publicExercises = publicLibrary(
@@ -196,6 +198,8 @@ function recordRoute() {
   const fields = [
     "tab",
     "planView",
+    "planWeekOffset",
+    "dashboardWeekOffset",
     "usePlanner",
     "historyId",
     "subject",
@@ -348,13 +352,16 @@ function login(message = "") {
   state.memoryFilters = librarySelection();
   state.exerciseFilters = librarySelection();
   state.libraryOpen = {
-    exercise: new Set(["subjects"]),
-    memory: new Set(["subjects"]),
+    exercise: new Set(["filters"]),
+    memory: new Set(["filters"]),
   };
   state.practiceDrafts.clear();
   state.goalEdit = state.goalParent = state.prepGoal = "";
   state.availabilityDay = "";
   state.availabilityOpen = false;
+  state.planWeekOffset = state.dashboardWeekOffset = 0;
+  state.calendarScroll = new Map();
+  state.weekPaint = new Map();
   importRows = testImportInput = sheetImport = null;
   app.innerHTML = `<main class="login" id="main"><section class="login-intro"><div class="brand"><span class="brand-mark">4</span>4Study</div><h1>学習の記録と計画</h1><p>提出課題、毎日の計画、解き直しをひとつの場所で。</p></section><section class="panel login-form"><h2>${localEnabled ? "このPCで使う" : "ログイン"}</h2>${client ? `<form id="login-form" class="stack"><label>メールアドレス<input type="email" name="email" autocomplete="username" required></label><label>パスワード<input type="password" name="password" autocomplete="current-password" required></label><p class="error" id="login-error" role="alert">${esc(message)}</p><button class="primary" type="submit">ログイン</button></form>` : localEnabled ? `<p>入力と記録はこのブラウザに保存します。設定からJSONを書き出せます。</p><div class="actions"><button class="primary" data-action="local">端末内で使う</button><button data-action="demo">サンプルで試す</button></div><p class="meta">サンプルは合成問題を使った体験用です。</p>` : '<p class="error">Supabaseの接続先が未設定のため、現在ログインできません。</p>'}</section></main>`;
 }
@@ -694,6 +701,7 @@ async function render(focus = false) {
     ${state.tab === "settings" && state.store.conflicts.length ? '<div class="panel"><p>別端末と競合した変更が保留されています。</p><button data-action="conflicts">保留した入力を書き出す</button></div>' : ""}
     ${state.tab === "settings" && state.store.local ? '<section class="panel"><h2>端末内に記録を復元</h2><form id="restore-device" class="stack"><label>4Studyの書き出しJSON<input type="file" name="backup" accept="application/json,.json" required></label><label class="check"><input type="checkbox" required>空の端末内領域にこのファイルを復元する</label><button class="primary" type="submit">端末内に復元する</button><p role="alert" class="error"></p></form></section>' : ""}</main></div></div>`;
   document.title = `4Study — ${titles[state.tab] || "問題を解く"}`;
+  bindWeekCalendar(app, state);
   const currentSheet = app.querySelector("[data-worksheet]");
   if (
     currentSheet &&
@@ -1091,16 +1099,16 @@ function changeLibrarySelection(change) {
   }
 }
 async function renderLibraryFocus(selector) {
-  const scroll = [...app.querySelectorAll("[data-library-group]")].map(
+  const scroll = [...app.querySelectorAll("[data-library-facet]")].map(
     (group) => [
-      group.dataset.libraryGroup,
+      group.dataset.libraryFacet,
       group.querySelector(".library-options")?.scrollTop,
     ],
   );
   await render();
   for (const [group, top] of scroll) {
     const options = app.querySelector(
-      `[data-library-group="${group}"] .library-options`,
+      `[data-library-facet="${group}"] .library-options`,
     );
     if (options && top) options.scrollTop = top;
   }
@@ -1227,6 +1235,7 @@ document.addEventListener("click", async (event) => {
       state.usePlanner = true;
       state.planView = button.dataset.view;
       state.planDraft = null;
+      state.planWeekOffset = Number(button.dataset.weekOffset || 0);
       state.availabilityDay = button.dataset.day || "";
       state.availabilityOpen = Boolean(button.dataset.day);
       if (
@@ -1240,6 +1249,18 @@ document.addEventListener("click", async (event) => {
       await render(true);
       if (state.availabilityOpen)
         document.getElementById("availability-day")?.focus();
+    } else if (action === "calendar-jump") {
+      const offset = Number(button.dataset.offset);
+      if (!Number.isSafeInteger(offset) || Math.abs(offset) > 5200) return;
+      if (state.tab === "dashboard") state.dashboardWeekOffset = offset;
+      else state.planWeekOffset = offset;
+      state.planDraft = null;
+      await render();
+      app
+        .querySelector(
+          `[data-action="calendar-jump"][data-direction="${button.dataset.direction}"]`,
+        )
+        ?.focus({ preventScroll: true });
     } else if (action === "plan-edit" || action === "plan-cancel") {
       const context = planContext(state);
       state.planDraft =
@@ -1313,6 +1334,15 @@ document.addEventListener("click", async (event) => {
       notice("暗記シートを登録しました。");
     } else if (action === "library-solve") {
       await startLibraryExercise(button.dataset.material);
+    } else if (action === "library-all") {
+      const { group } = button.dataset;
+      changeLibrarySelection((entries, selection) => {
+        updateLibrarySelection(entries, selection, group, null);
+        return selection;
+      });
+      await renderLibraryFocus(
+        `[data-library-facet="${group}"] [data-action="library-all"]`,
+      );
     } else if (action === "library-clear" || action === "library-scope") {
       const scope = examScopes.find(({ id }) => id === button.dataset.scope);
       changeLibrarySelection((entries) =>
@@ -1326,7 +1356,7 @@ document.addEventListener("click", async (event) => {
       await renderLibraryFocus(
         scope
           ? `[data-scope="${CSS.escape(scope.id)}"]`
-          : '[data-library-group="subjects"] summary',
+          : '[data-library-group="filters"] > summary',
       );
     } else if (action === "resume-practice") {
       const previous = state.store.privateValue("practice", null);
@@ -1804,10 +1834,17 @@ document.addEventListener("submit", async (event) => {
   if (state.busy) return;
   const form = event.target,
     data = new FormData(form),
-    button = form.querySelector("button[type=submit]");
+    button = event.submitter || form.querySelector("button[type=submit]");
   state.busy = true;
   if (button) button.disabled = true;
   try {
+    if (form.dataset.calendar) {
+      await applyGoogleCalendar(form, data, event.submitter, state, {
+        render,
+        notice,
+      });
+      return;
+    }
     if (form.dataset.work) {
       await applyWorkbench(form, data, state, { render, notice, consultation });
       return;

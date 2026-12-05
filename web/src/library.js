@@ -3,26 +3,81 @@ import { schoolGroup } from "./school.js";
 
 const filterGroups = [
   ["subjects", "教科"],
-  ["fields", "分野・単元"],
   ["materials", "教材"],
+  ["fields", "分野・単元"],
+];
+
+const agricultureSources = [
+  ["農業の条件", "DOC-4beb9be3b617d658fb14f2b3"],
+  ["遊牧・焼畑・オアシス農業", "DOC-c0f9ed37a92161fffad72962"],
+  ["集約的稲作・畑作農業", "DOC-6895b7ba0b430bed8d0f37ad"],
+  ["ヨーロッパの商業的農業", "DOC-89f1f261e7c499d308901faa"],
+  ["企業的穀物・畑作農業", "DOC-f61c4a3576ad1431d13e4ccd"],
+  ["企業的牧畜とアメリカの農業", "DOC-51cd8ca79c2e71f927e981b8"],
+  ["プランテーション農業", "DOC-e3ec3ad6461e20ed3d4dd84d"],
+  ["日本の農業", "DOC-54c5c5a5ecd739515f9efc41"],
+];
+
+const knownMaterials = [
+  {
+    id: "GEO-AGRI-MEMORY-20261205",
+    title: "農業",
+    subject: "地理",
+    matches(q, source, unit) {
+      const index = agricultureSources.findIndex(([name]) => name === unit);
+      return (
+        index >= 0 &&
+        (source === `農業の${index + 1} ${unit}` ||
+          (source === unit && q.source_id === agricultureSources[index][1]))
+      );
+    },
+  },
+  {
+    id: "LE2-ACTIVE-WRITING-MEMORY-20261205",
+    title: "Active Writing Complete Course",
+    subject: "論理表現",
+    source: /^active writing complete course(?: lesson\s*(\d+)(?=\s|$))?$/i,
+    unit: /^lesson\s*(\d+)(?=\s|$)/i,
+  },
+  {
+    id: "INFO1-LESSON-MEMORY-20261205",
+    title: "情報Ⅰの授業プリント",
+    subject: "情報",
+    source: /^情報i(?:の授業プリント(?:3本)?|\s*第\s*(\d+)\s*章プリント)$/i,
+    unit: /^第\s*(\d+)\s*章/,
+  },
 ];
 
 export function librarySelection() {
   return { subjects: new Set(), fields: new Set(), materials: new Set() };
 }
 
-const fieldId = (subject, unit) =>
-  JSON.stringify([subject, unit.normalize("NFKC")]);
+const normalized = (value) =>
+  value.normalize("NFKC").trim().replace(/\s+/g, " ");
 const subjectName = (subject, course) =>
   schoolGroup(subject, course) || subject;
 
 export function libraryItem(q, material = q.source_id, label = q.source_label) {
+  const subject = subjectName(q.subject, q.course);
+  const unit = normalized(q.unit);
+  const source = normalized(q.source_label ?? label);
+  const known = knownMaterials.find(
+    (entry) =>
+      entry.subject === subject &&
+      (entry.id === material ||
+        entry.source?.test(source) ||
+        entry.matches?.(q, source, unit)),
+  );
+  const chapter =
+    known && (known.unit?.exec(unit)?.[1] ?? known.source?.exec(source)?.[1]);
   return {
-    subjects: subjectName(q.subject, q.course),
-    fields: fieldId(subjectName(q.subject, q.course), q.unit),
+    subjects: subject,
+    fields: JSON.stringify(
+      chapter ? [subject, known.id, Number(chapter)] : [subject, unit],
+    ),
     fieldLabel: q.unit,
-    materials: material,
-    materialLabel: label,
+    materials: known?.id ?? material,
+    materialLabel: known?.title ?? label,
   };
 }
 
@@ -33,19 +88,17 @@ export function publicLibrary(catalog, layouts, mode) {
       layout?.version === entry.version
         ? layout.units
         : [{ name: "単元未分類" }];
-    const subject = subjectName(entry.subject, entry.subject);
     return units.flatMap((unit) => {
       if (mode === "exercise" && !unit.drills?.length) return [];
       return [
         {
-          subjects: subject,
-          fields: fieldId(subject, unit.name),
-          fieldLabel: unit.name,
-          materials: entry.id,
-          materialLabel:
-            mode === "exercise"
-              ? (entry.exerciseTitle ?? entry.title)
-              : entry.title,
+          ...libraryItem({
+            subject: entry.subject,
+            course: entry.subject,
+            unit: unit.name,
+            source_id: entry.id,
+            source_label: entry.title,
+          }),
           public: entry,
           keys: unit.drills ?? [],
         },
@@ -93,11 +146,19 @@ export function updateLibrarySelection(
   value,
   checked,
 ) {
-  if (checked) selection[group].add(value);
-  else selection[group].delete(value);
-  for (const { group: key, values } of groupOptions(entries, selection))
+  for (const { group: key, values } of groupOptions(entries, selection)) {
+    if (key === group) {
+      if (value === null)
+        selection[group] =
+          selection[group].size === values.size
+            ? new Set()
+            : new Set(values.keys());
+      else if (checked) selection[group].add(value);
+      else selection[group].delete(value);
+    }
     for (const selected of selection[key])
       if (!values.has(selected)) selection[key].delete(selected);
+  }
 }
 
 export function chooseExamScope(entries, scope) {
@@ -117,15 +178,17 @@ export function chooseExamScope(entries, scope) {
 export function libraryFilters(entries, selection, { esc, open, scopes }) {
   const anySelected = filterGroups.some(([group]) => selection[group].size);
   return `<section class="library-filters" aria-label="教材の絞り込み">
-    <div class="library-filter-title"><h2>絞り込み</h2>${anySelected ? '<button type="button" class="link" data-action="library-clear">絞り込みを解除</button>' : ""}</div>
+    <details data-library-group="filters" ${open.has("filters") ? "open" : ""}>
+    <summary>絞り込み${anySelected ? " <small>選択あり</small>" : ""}</summary>
+    ${anySelected ? '<button type="button" class="link library-clear" data-action="library-clear">絞り込みを解除</button>' : ""}
     ${scopes.length ? `<div class="library-exam-scopes"><span>確認済みの考査範囲</span>${scopes.map((scope) => `<button type="button" data-action="library-scope" data-scope="${esc(scope.id)}">${esc(scope.examScope.title)}</button>`).join("")}</div>` : ""}
     <div class="library-filter-groups">${[...groupOptions(entries, selection)]
       .map(({ group, title, values }) => {
         const count = selection[group].size;
         const labels = [...values.values()];
-        return `<details data-library-group="${group}" ${open.has(group) ? "open" : ""}>
-        <summary><span>${title}</span><small>${count ? `${count}件選択` : "すべて"}</small></summary>
-        <div class="library-options" role="group" aria-label="${title}">${
+        return `<section class="library-group" data-library-facet="${group}" role="group" aria-label="${title}">
+        <div class="library-filter-title"><h3>${title}</h3>${values.size ? `<button type="button" class="link" data-action="library-all" data-group="${group}">${count === values.size ? "選択を解除" : "すべて選択"}</button>` : ""}</div>
+        <div class="library-options">${
           [...values]
             .map(([id, label]) => {
               const context =
@@ -136,8 +199,8 @@ export function libraryFilters(entries, selection, { esc, open, scopes }) {
             })
             .join("") || '<p class="meta">選べる項目がありません。</p>'
         }</div>
-      </details>`;
+      </section>`;
       })
-      .join("")}</div>
+      .join("")}</div></details>
   </section>`;
 }

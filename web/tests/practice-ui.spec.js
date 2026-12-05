@@ -42,7 +42,6 @@ for (const width of [1440, 390]) {
     await navigate(page, "教科別の演習");
     await page.getByRole("checkbox", { name: "数II", exact: true }).uncheck();
     await page.getByRole("checkbox", { name: "論理表現", exact: true }).check();
-    await page.getByText("教材", { exact: true }).click();
     await page.getByRole("checkbox", { name: samples[4].source_label }).check();
     await page.getByRole("button", { name: "解く", exact: true }).click();
     await expect(page.getByRole("radio")).toHaveCount(4);

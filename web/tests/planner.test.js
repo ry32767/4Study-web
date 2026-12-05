@@ -2,14 +2,19 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   availableMinutes,
+  busyRanges,
+  clockRanges,
   dateCandidate,
   freeStudyWindows,
+  openWindows,
+  paintRange,
   paperSummary,
   proposePlan,
   selectablePlanItems,
   shiftDay,
   studySlots,
   weekStart,
+  weekPlan,
 } from "../src/planner.js";
 
 const row = (kind, record_key, payload, revision = 1) => ({
@@ -21,7 +26,7 @@ const row = (kind, record_key, payload, revision = 1) => ({
 const day = "2026-12-04";
 
 test("JST weeks, tentative deadlines and overlapping busy intervals", () => {
-  assert.equal(weekStart(day), "2026-11-30");
+  assert.equal(weekStart(day), "2026-11-29");
   assert.equal(dateCandidate("数学 p.42–45、金曜まで", day), day);
   assert.equal(dateCandidate("数学 p.42–45", day), "");
   const event = (start, end) => ({
@@ -46,6 +51,47 @@ test("JST weeks, tentative deadlines and overlapping busy intervals", () => {
       null,
     ],
   );
+});
+
+test("calendar painting supports multiple windows and preserves old Monday plans", () => {
+  const times = (start, end) => ({ start, end });
+  const availability = paintRange([times(480, 600)], 510, 540, true);
+  assert.deepEqual(availability, [times(480, 510), times(540, 600)]);
+  assert.deepEqual(paintRange(availability, 510, 540, false), [
+    times(480, 600),
+  ]);
+  const busy = busyRanges(
+    [times(`${day}T09:30:00+09:00`, `${day}T11:00:00+09:00`)],
+    day,
+  );
+  assert.equal(
+    openWindows(clockRanges({ intervals: availability }), busy, day).reduce(
+      (sum, [start, end]) => sum + (end - start) / 60000,
+      0,
+    ),
+    60,
+  );
+  assert.deepEqual(
+    clockRanges({ intervals: [], from: "17:00", to: "21:00" }),
+    [],
+  );
+  const legacy = row("plan", "week:2026-11-30", {
+    period: "week",
+    start: "2026-11-30",
+    end: "2026-12-06",
+    items: [
+      { id: "legacy", day },
+      { id: "sunday", day: "2026-12-06" },
+    ],
+  });
+  assert.equal(weekPlan([legacy], "2026-11-29").payload.items[0].id, "legacy");
+  assert.equal(weekPlan([legacy], "2026-12-06").payload.items[0].id, "sunday");
+  const current = row("plan", "week:2026-11-29", {
+    period: "week",
+    start: "2026-11-29",
+    items: [],
+  });
+  assert.equal(weekPlan([legacy, current], "2026-11-29"), current);
 });
 
 test("confirmed automatic plans remain selectable and time-box alternatives can replace suggestions", () => {
@@ -125,26 +171,27 @@ test("mid-term pages are distributed with goal revisions, task deadlines and pre
     row("task", "unknown", { title: "見積もりなし" }),
   ];
   const data = { questions: [], attempts: [], study_records: records };
+  const thursday = "2026-12-03";
   const week = proposePlan(data, {
     start: weekStart(day),
-    today: day,
+    today: thursday,
     period: "week",
-    budgets: { [day]: 25, "2026-12-05": 15, "2026-12-06": 15 },
+    budgets: { [thursday]: 25, [day]: 15, "2026-12-05": 15 },
   });
   assert.deepEqual(
     week.items.map((i) => [i.day, i.minutes]),
     [
-      [day, 25],
+      [thursday, 25],
+      [day, 15],
       ["2026-12-05", 15],
-      ["2026-12-06", 15],
     ],
   );
   assert.ok(week.waiting.some((i) => i.issue === "見積もり待ち"));
   const fitting = proposePlan(data, {
     start: weekStart(day),
-    today: day,
+    today: thursday,
     period: "week",
-    budgets: { [day]: 15, "2026-12-05": 15, "2026-12-06": 15 },
+    budgets: { [thursday]: 15, [day]: 15, "2026-12-05": 15 },
   });
   const pages = fitting.items.filter((i) => i.goal === "mid");
   assert.deepEqual(

@@ -8,7 +8,7 @@ export function shiftDay(day, offset) {
 
 export function weekStart(day) {
   const weekday = new Date(`${day}T00:00:00Z`).getUTCDay();
-  return shiftDay(day, -((weekday + 6) % 7));
+  return shiftDay(day, -weekday);
 }
 
 export function dateCandidate(text, day = jstDay()) {
@@ -41,6 +41,139 @@ export function latestRecords(rows, kind) {
       latest.set(row.record_key, row);
   }
   return [...latest.values()];
+}
+
+function coveringWeek(plans, day) {
+  return (
+    plans.find((row) => row.record_key === `week:${weekStart(day)}`) ??
+    plans.find(
+      ({ payload }) =>
+        payload.period === "week" &&
+        payload.start <= day &&
+        day <= (payload.end ?? shiftDay(payload.start, 6)),
+    )
+  );
+}
+
+export function weekPlan(plans, start) {
+  const key = `week:${start}`;
+  const direct = plans.find((row) => row.record_key === key);
+  if (direct) return direct;
+  const days = Array.from({ length: 7 }, (_, index) => shiftDay(start, index));
+  const sources = days.map((day) => [day, coveringWeek(plans, day)]);
+  if (!sources.some(([, row]) => row)) return null;
+  return {
+    record_key: key,
+    revision: 0,
+    legacy: true,
+    payload: {
+      period: "week",
+      start,
+      end: days[6],
+      budgets: Object.fromEntries(
+        sources.map(([day, row]) => [day, row?.payload.budgets?.[day] ?? 0]),
+      ),
+      items: sources.flatMap(([day, row]) =>
+        (row?.payload.items ?? []).filter((item) => item.day === day),
+      ),
+      waiting: [
+        ...new Set(sources.map(([, row]) => row).filter(Boolean)),
+      ].flatMap((row) => row.payload.waiting ?? []),
+    },
+  };
+}
+
+export const minutesPerDay = 1440;
+export const calendarStep = 30;
+const minute = 60000;
+
+export function minuteLabel(value) {
+  const mins = Math.trunc(value);
+  return `${String(Math.floor(mins / 60)).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
+}
+
+function localMidnight(day) {
+  return Date.parse(`${day}T00:00:00+09:00`);
+}
+
+function compareRanges(a, b) {
+  return a.start - b.start || a.end - b.end;
+}
+
+export function mergeRanges(ranges) {
+  const sorted = ranges
+    .filter(
+      ({ start, end }) =>
+        Number.isFinite(start) &&
+        Number.isFinite(end) &&
+        start >= 0 &&
+        start < end &&
+        end <= minutesPerDay,
+    )
+    .sort(compareRanges);
+  const merged = [];
+  for (const { start, end } of sorted) {
+    const previous = merged.at(-1);
+    if (previous && start <= previous.end)
+      previous.end = Math.max(previous.end, end);
+    else merged.push({ start, end });
+  }
+  return merged;
+}
+
+function subtractRanges(ranges, exclusions) {
+  return exclusions.reduce(
+    (available, { start, end }) =>
+      available.flatMap((range) => {
+        if (range.end <= start || range.start >= end) return [range];
+        return [
+          ...(start > range.start ? [{ start: range.start, end: start }] : []),
+          ...(end < range.end ? [{ start: end, end: range.end }] : []),
+        ];
+      }),
+    ranges,
+  );
+}
+
+export function paintRange(ranges, start, end, erase) {
+  return erase
+    ? subtractRanges(ranges, [{ start, end }])
+    : mergeRanges([...ranges, { start, end }]);
+}
+
+export function clockRanges(record) {
+  if (Array.isArray(record?.intervals)) return mergeRanges(record.intervals);
+  const parse = (text) => {
+    const match = /^(\d{2}):([0-5]\d)$/.exec(text);
+    return match ? Number(match[1]) * 60 + Number(match[2]) : NaN;
+  };
+  return mergeRanges([{ start: parse(record?.from), end: parse(record?.to) }]);
+}
+
+export function busyRanges(busy, day) {
+  const midnight = localMidnight(day);
+  return mergeRanges(
+    busy.map(({ start, end }) => ({
+      start: Math.max(0, (Date.parse(start) - midnight) / minute),
+      end: Math.min(minutesPerDay, (Date.parse(end) - midnight) / minute),
+    })),
+  );
+}
+
+export function openWindows(avail, busy, day) {
+  const midnight = localMidnight(day);
+  return subtractRanges(avail, busy).map(({ start, end }) => [
+    midnight + start * minute,
+    midnight + end * minute,
+  ]);
+}
+
+export function minuteRanges(windows, day) {
+  const midnight = localMidnight(day);
+  return windows.map(([start, end]) => ({
+    start: (start - midnight) / minute,
+    end: (end - midnight) / minute,
+  }));
 }
 
 export function goalLevel(payload) {
@@ -204,7 +337,8 @@ export function proposePlan(
       .filter((a) => jstDay(new Date(a.attempted_at)) === start)
       .map((a) => `${a.question_id}@${a.question_version}`),
   );
-  const week = plans.find((r) => r.record_key === `week:${weekStart(start)}`);
+  const week =
+    period === "day" ? coveringWeek(plans, start) : weekPlan(plans, start);
   const goals = latestRecords(rows, "goal");
   const earlier =
     period === "day"
@@ -270,7 +404,10 @@ export function proposePlan(
   const spent = Object.fromEntries(days.map((day) => [day, 0]));
   let items = [];
   const waiting = [];
-  const current = plans.find((row) => row.record_key === `${period}:${start}`);
+  const current =
+    period === "week"
+      ? week
+      : plans.find((row) => row.record_key === `day:${start}`);
   const carried = (current?.payload.items ?? [])
     .filter((item) => item.day < today)
     .map((item) => ({ ...item, locked: true }));

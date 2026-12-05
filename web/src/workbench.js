@@ -2,7 +2,11 @@ import { jstDay, keyOf } from "./core.js";
 import {
   availableMinutes,
   dateCandidate,
-  freeStudyWindows,
+  busyRanges,
+  clockRanges,
+  mergeRanges,
+  openWindows,
+  weekPlan,
   goalLevel,
   latestRecords,
   nextMilestone,
@@ -30,6 +34,7 @@ import {
   weeklyTimetable,
 } from "./planning-view.js";
 import "./planning.css";
+import { googleCalendarBusy } from "./google-calendar-ui.js";
 
 const states = {
   todo: "未着手",
@@ -61,31 +66,70 @@ const option = (key, label, selected, esc) =>
 export function planContext(state, view = state.planView) {
   const today = jstDay();
   const period = view === "week" ? "week" : "day";
+  const offset =
+    state.tab === "dashboard"
+      ? (state.dashboardWeekOffset ?? 0)
+      : (state.planWeekOffset ?? 0);
   const start =
     period === "week"
-      ? weekStart(today)
+      ? shiftDay(weekStart(today), offset * 7)
       : shiftDay(today, view === "tomorrow" ? 1 : 0);
   const key = `${period}:${start}`;
-  const saved = find(state.store, "plan", key);
-  const calendar = find(state.store, "calendar", "busy")?.payload.busy ?? [];
+  const saved =
+    period === "week"
+      ? weekPlan(active(state.store, "plan"), start)
+      : find(state.store, "plan", key);
+  const calendar = googleCalendarBusy(state.store);
   const days = Array.from({ length: period === "week" ? 7 : 1 }, (_, i) =>
     shiftDay(start, i),
   );
   const windows = {};
+  const availability = {};
+  const occupied = {};
+  const configured = {};
   const budgets = Object.fromEntries(
     days.map((d) => {
-      const availability = find(state.store, "calendar", d)?.payload;
-      const from = availability?.from ?? "17:00";
-      const to = availability?.to ?? "21:00";
-      const busy = [...calendar, ...(availability?.busy ?? [])];
-      windows[d] = availability ? freeStudyWindows(from, to, busy, d) : [];
-      const minutes = availability
-        ? availableMinutes(from, to, busy, availability.override, d)
-        : Math.min(state.budget, availableMinutes(from, to, busy, null, d));
+      const settings = find(state.store, "calendar", d)?.payload;
+      configured[d] = Boolean(settings);
+      const busy = [...calendar, ...(settings?.busy ?? [])];
+      availability[d] = clockRanges(settings);
+      occupied[d] = busyRanges(busy, d);
+      windows[d] = openWindows(availability[d], occupied[d], d);
+      const override = settings?.override;
+      const minutes =
+        Number.isSafeInteger(override) &&
+        override >= 0 &&
+        override <= 1440 &&
+        !Array.isArray(settings?.intervals)
+          ? override
+          : settings
+            ? Math.floor(
+                windows[d].reduce(
+                  (sum, [from, to]) => sum + (to - from) / 60000,
+                  0,
+                ),
+              )
+            : Math.min(
+                state.budget,
+                availableMinutes("17:00", "21:00", busy, null, d),
+              );
       return [d, d < today ? 0 : minutes];
     }),
   );
-  return { key, start, period, saved, days, budgets, windows, today };
+  return {
+    key,
+    start,
+    period,
+    saved,
+    days,
+    budgets,
+    windows,
+    availability,
+    occupied,
+    configured,
+    today,
+    offset,
+  };
 }
 
 export function dashboardView(state, { esc, head }) {
@@ -141,6 +185,7 @@ function availabilityForm(state, { days, today, budgets }, esc) {
   const day = options.includes(state.availabilityDay)
     ? state.availabilityDay
     : options[0];
+  if (!day) return "";
   const { from, to, busy, override } = availabilitySettings(state.store, day);
   return `<section class="panel"><h2>使える時間</h2><ul class="metric-list">${days
     .filter((date) => date >= today)
@@ -244,7 +289,7 @@ export function planView(state, { esc, head }) {
           : `${item.question ? `<div class="actions">${actionButton("solve", "解く", `data-key="${esc(item.question)}"`)}${actionButton("memorize", "覚える", `data-key="${esc(item.question)}"`)}</div>` : ""}${progressForm(item, p, esc)}`
       }</div></article>`;
   };
-  return `${head(state.planView === "today" ? "今日の学習" : `${glyph[state.planView]}の計画`, period === "week" ? `${dateText(start)} – ${dateText(shiftDay(start, 6))}` : dateText(start))}
+  return `${head(state.planView === "today" ? "今日の学習" : period === "week" && context.offset ? "週間計画" : `${glyph[state.planView]}の計画`, period === "week" ? `${dateText(start)} – ${dateText(shiftDay(start, 6))}` : dateText(start))}
   <div class="segmented" aria-label="計画の期間">${Object.entries(glyph)
     .map(([view, label]) =>
       actionButton(
@@ -254,8 +299,8 @@ export function planView(state, { esc, head }) {
       ),
     )
     .join("")}</div>
-  <section class="day-overview"><div><span class="date-chip">${draft ? (saved ? "見直し案" : "計画案") : `確定 · 第${esc(saved.revision)}版`}</span><h2>${used}<small> 分の学習</small></h2><p>${plan.items.length}件の予定 · ${completed}件完了</p></div><div class="actions">${state.planView === "today" ? actionButton("plan-view", "明日の計画を見る", 'data-view="tomorrow"') : ""}${saved && !draft ? actionButton("plan-edit", "計画を修正") : ""}</div></section>
-  ${period === "week" ? `<section class="panel dashboard-week"><h2>今週の時間割</h2><p class="meta">時刻は使える時間帯と登録した予定から計算した目安です。</p>${weeklyTimetable(plan, context, state.store, { esc, dateText })}</section>` : ""}
+  <section class="day-overview"><div><span class="date-chip">${draft ? (saved ? "見直し案" : "計画案") : saved.legacy ? "保存済み週間計画" : `確定 · 第${esc(saved.revision)}版`}</span><h2>${used}<small> 分の学習</small></h2><p>${plan.items.length}件の予定 · ${completed}件完了</p></div><div class="actions">${state.planView === "today" ? actionButton("plan-view", "明日の計画を見る", 'data-view="tomorrow"') : ""}${saved && !draft ? actionButton("plan-edit", "計画を修正") : ""}</div></section>
+  ${period === "week" ? `<section class="panel dashboard-week"><h2>週間時間割</h2><p class="meta">時刻は使える時間帯と登録した予定から計算した目安です。</p>${weeklyTimetable(plan, context, state, { esc, dateText }, { draft: Boolean(draft) })}</section>` : ""}
   <div class="desk-columns"><section class="panel plan-panel"><div class="section-title"><h2>${draft ? "候補を確認" : "取り組むこと"}</h2>${saved && draft ? actionButton("plan-cancel", "確定版に戻る") : ""}</div>
   ${difference.length ? `<details open class="callout"><summary>確定版からの変更</summary><ul>${difference.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></details>` : ""}
   ${draft ? `<form id="plan-confirm" data-work="plan-confirm" data-key="${key}" data-locked-count="${locked.length}" data-locked-minutes="${lockedMinutes}" class="stack"><output class="plan-selection" aria-live="polite">${plan.items.length}件を選択 · 合計${used}分</output>` : ""}
@@ -264,7 +309,7 @@ export function planView(state, { esc, head }) {
   ${draft ? `<button class="primary" type="submit">この計画を確定</button><p class="error" role="alert"></p></form>` : ""}
   ${waiting.length ? `<div class="plan-wait"><h3>見積もり待ち・未割当</h3>${waiting.map((item) => `<p><strong>${esc(item.title)}</strong> · ${esc(item.issue)}${item.due ? ` · 期限 ${dateText(item.due)}` : ""}${item.suggested ? ` · 次の候補 ${dateText(item.suggested)}` : ""}</p>`).join("")}</div>` : ""}
   </section><aside class="desk-aside">${availabilityForm(state, context, esc)}
-    ${period === "day" ? `<section class="panel"><h2>時間配分</h2>${dailyChart(plan.items, context.budgets[start], esc)}</section>` : ""}
+    ${period === "day" ? `<section class="panel"><h2>時間配分</h2>${dailyChart(plan.items, context.budgets[start], context.occupied[start], esc)}</section>` : ""}
     <section class="panel"><h2>計画の根拠</h2><p class="muted">提出期限、目標の残り、確認済みの復習から候補を選びます。</p><div class="actions">${actionButton("tab", "目標を開く", 'data-tab="goals"')}${period === "week" ? actionButton("consult", "相談用にコピー", 'data-topic="week"') : ""}</div></section></aside></div>`;
 }
 
@@ -783,6 +828,7 @@ export async function applyWorkbench(
           return { start, end };
         });
       await store.saveStudy("calendar", day, {
+        ...find(store, "calendar", day)?.payload,
         from,
         to,
         busy,
@@ -796,6 +842,41 @@ export async function applyWorkbench(
         base: context.saved?.revision ?? 0,
         value: proposePlan(store.data, context),
       };
+      break;
+    }
+    case "week-availability": {
+      const context = planContext(state, "week");
+      if (
+        (str("brush") !== "paint" && str("brush") !== "erase") ||
+        key !== context.start
+      )
+        throw new Error("週を表示し直してから学習枠を保存してください。");
+      const changes = context.days.filter(
+        (day) => day >= context.today && state.weekPaint?.has(day),
+      );
+      for (const day of changes) {
+        const prior = find(store, "calendar", day);
+        const edit = state.weekPaint.get(day);
+        await store.saveStudy(
+          "calendar",
+          day,
+          {
+            ...prior?.payload,
+            intervals: mergeRanges(edit.ranges),
+            override: null,
+          },
+          edit.base,
+        );
+        state.weekPaint.delete(day);
+      }
+      if (state.tab === "today") {
+        const updated = planContext(state);
+        state.planDraft = {
+          key: updated.key,
+          base: updated.saved?.revision ?? 0,
+          value: proposePlan(store.data, updated),
+        };
+      }
       break;
     }
     case "plan-confirm": {

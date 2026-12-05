@@ -1,31 +1,62 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { navigate } from "./navigation.js";
+
+const read = (path) =>
+  JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const catalog = read("../src/worksheet-catalog.json");
+const layouts = read("../src/worksheet-layouts.json");
+
+function publishedExercises(id) {
+  const entry = catalog.find((worksheet) => worksheet.id === id);
+  const layout = layouts[id];
+  if (entry.version !== layout.version)
+    throw new Error(`The layout version does not match the catalog for ${id}`);
+  return {
+    ...entry,
+    firstUnit: layout.units[0].drills.length,
+    total: layout.units.flatMap((unit) => unit.drills).length,
+  };
+}
+
+const information = publishedExercises("INFO1-LESSON-MEMORY-20261205");
+const activeWriting = publishedExercises("LE2-ACTIVE-WRITING-MEMORY-20261205");
 
 test("public worksheets open their own unit exercises", async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 940 });
-  await page.goto("/?worksheet=INFO1-LESSON-MEMORY-20261205");
+  await page.goto(`/?worksheet=${information.id}`);
   await page.getByRole("button", { name: "サンプルで試す" }).click();
   await expect(
     page.getByRole("heading", { name: "情報Ⅰの暗記シート" }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "この単元の演習を解く（51問）" })
+    .getByRole("button", {
+      name: `この単元の演習を解く（${information.firstUnit}問）`,
+    })
     .click();
   const navigation = page.getByRole("navigation", { name: "問題番号" });
-  await expect(navigation.getByRole("button")).toHaveCount(51);
+  await expect(navigation.getByRole("button")).toHaveCount(
+    information.firstUnit,
+  );
   await expect(page.getByRole("radio")).toHaveCount(4);
   await page.screenshot({ path: testInfo.outputPath("info-desktop.png") });
   await page.setViewportSize({ width: 390, height: 940 });
   expect(
     await navigation.evaluate((nav) => nav.scrollWidth > nav.clientWidth),
   ).toBe(true);
-  await navigation.getByRole("button", { name: "51", exact: true }).click();
-  await expect(navigation.locator('[aria-current="step"]')).toHaveText("51");
-  await expect(page.locator(".practice-sheet > .problem")).toContainText(
-    "【1か所穴埋め】",
+  await navigation
+    .getByRole("button", { name: String(information.firstUnit), exact: true })
+    .click();
+  await expect(navigation.locator('[aria-current="step"]')).toHaveText(
+    String(information.firstUnit),
   );
+  if (information.version >= 2) {
+    await expect(page.locator(".practice-sheet > .problem")).toContainText(
+      "【1か所穴埋め】",
+    );
+  }
   await navigation.getByRole("button", { name: "1", exact: true }).click();
   await page.getByRole("radio", { name: /残存性/ }).check();
   await page.getByRole("button", { name: "回答する" }).click();
@@ -39,21 +70,43 @@ test("public worksheets open their own unit exercises", async ({
   ).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 940 });
-  await page.locator('[data-library-group="subjects"] summary').click();
+  const filters = page.getByRole("region", { name: "教材の絞り込み" });
+  const disclosure = filters.locator("summary");
+  await disclosure.click();
   await page.getByRole("checkbox", { name: "論理表現", exact: true }).check();
   await expect(
     page.locator('#memory-sheet option[value="INFO1-LESSON-MEMORY-20261205"]'),
   ).toHaveCount(0);
   await page
     .locator("#memory-sheet")
-    .selectOption("catalog:LE2-ACTIVE-WRITING-MEMORY-20261205");
+    .selectOption(`catalog:${activeWriting.id}`);
   await expect(
     page.getByRole("heading", { name: "Active Writingの暗記シート" }),
   ).toBeVisible();
+  await disclosure.click();
+  const materials = filters.getByRole("group", { name: "教材", exact: true });
+  await expect(
+    materials.getByRole("checkbox", { name: /Active Writing/ }),
+  ).toHaveCount(1);
+  await expect(
+    materials.getByRole("checkbox", {
+      name: "Active Writing Complete Course",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    filters
+      .getByRole("group", { name: "分野・単元" })
+      .getByRole("checkbox", { name: /^Lesson 2\s/ }),
+  ).toBeVisible();
   await page
-    .getByRole("button", { name: "この単元の演習を解く（11問）" })
+    .getByRole("button", {
+      name: `この単元の演習を解く（${activeWriting.firstUnit}問）`,
+    })
     .click();
-  await expect(navigation.getByRole("button")).toHaveCount(11);
+  await expect(navigation.getByRole("button")).toHaveCount(
+    activeWriting.firstUnit,
+  );
   await expect(page.locator(".practice-sheet > .problem")).toContainText(
     "【穴埋め】",
   );
@@ -63,10 +116,17 @@ test("public worksheets open their own unit exercises", async ({
   await expect(page.locator(".practice-feedback summary")).toContainText(
     "正解 · 1/1点",
   );
-  await navigation.getByRole("button", { name: "11", exact: true }).click();
-  await expect(page.locator(".practice-sheet > .problem")).toContainText(
-    "【1か所穴埋め】",
-  );
+  if (activeWriting.version >= 2) {
+    await navigation
+      .getByRole("button", {
+        name: String(activeWriting.firstUnit),
+        exact: true,
+      })
+      .click();
+    await expect(page.locator(".practice-sheet > .problem")).toContainText(
+      "【1か所穴埋め】",
+    );
+  }
   await navigation.getByRole("button", { name: "3", exact: true }).click();
   await expect(page.locator(".practice-sheet > .problem")).toContainText(
     "【並べ替え】",
@@ -88,7 +148,9 @@ test("public worksheets open their own unit exercises", async ({
   ).toBeLessThanOrEqual(391);
 });
 
-test("教材を教科、分野、教材の順で複数選択できる", async ({ page }) => {
+test("教材を教科、教材、分野の順で選び、まとめて開閉できる", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto("/");
   await page.getByRole("button", { name: "サンプルで試す" }).click();
@@ -97,12 +159,35 @@ test("教材を教科、分野、教材の順で複数選択できる", async ({
   const results = page
     .locator("section.panel")
     .filter({ has: page.getByRole("heading", { name: "演習問題" }) });
+  const groups = filters.getByRole("group", {
+    name: /^(教科|教材|分野・単元)$/,
+  });
+  await expect(groups).toHaveCount(3);
+  await expect(groups.nth(0)).toHaveAccessibleName("教科");
+  await expect(groups.nth(1)).toHaveAccessibleName("教材");
+  await expect(groups.nth(2)).toHaveAccessibleName("分野・単元");
+  await filters.locator("summary").click();
+  await expect(groups).toHaveCount(0);
+  await filters.locator("summary").click();
 
   await filters.getByRole("checkbox", { name: "数II", exact: true }).check();
   await filters.getByRole("checkbox", { name: "情報", exact: true }).check();
-  await expect(results.locator(".section-title")).toContainText("184問");
+  await expect(results.locator(".section-title .muted")).toHaveText(
+    `${information.total + 2}問`,
+  );
 
-  await filters.getByText("分野・単元", { exact: true }).click();
+  const materials = filters.getByRole("group", { name: "教材", exact: true });
+  const info = materials.getByRole("checkbox", { name: "情報Ⅰの授業プリント" });
+  await materials.getByRole("button", { name: "すべて選択" }).click();
+  await expect(materials.getByRole("checkbox", { checked: true })).toHaveCount(
+    2,
+  );
+  await info.uncheck();
+  await expect(results.locator(".section-title .muted")).toHaveText("2問");
+  await expect(
+    filters.getByRole("checkbox", { name: /第1章.*情報社会と問題解決/ }),
+  ).toHaveCount(0);
+  await info.check();
   await expect(
     filters.getByRole("checkbox", { name: "運動", exact: true }),
   ).toHaveCount(0);
@@ -112,12 +197,11 @@ test("教材を教科、分野、教材の順で複数選択できる", async ({
   await filters
     .getByRole("checkbox", { name: /第1章.*情報社会と問題解決/ })
     .check();
-  await expect(results.locator(".section-title")).toContainText("52問");
+  await expect(results.locator(".section-title .muted")).toHaveText(
+    `${information.firstUnit + 1}問`,
+  );
 
-  await filters.getByText("教材", { exact: true }).click();
-  await filters
-    .getByRole("checkbox", { name: "4Study 動作確認用の合成教材" })
-    .check();
+  await info.uncheck();
   await expect(results.locator(".section-title .muted")).toHaveText("1問");
   await expect(
     results.getByText("情報Ⅰの授業プリント", { exact: true }),
@@ -127,15 +211,25 @@ test("教材を教科、分野、教材の順で複数選択できる", async ({
   await filters
     .getByRole("checkbox", { name: "論理表現", exact: true })
     .check();
-  await expect(results.locator(".section-title")).toContainText("106問");
+  await materials
+    .getByRole("checkbox", {
+      name: "Active Writing Complete Course",
+      exact: true,
+    })
+    .check();
+  await expect(results.locator(".section-title .muted")).toHaveText(
+    `${activeWriting.total}問`,
+  );
   await results.getByRole("button", { name: "このセットを解く" }).click();
   await expect(
     page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),
-  ).toHaveCount(106);
+  ).toHaveCount(activeWriting.total);
 
   await navigate(page, "暗記シート");
   await expect(page.getByLabel("元テストの結果")).toHaveCount(0);
-  await page.getByRole("checkbox", { name: "論理表現", exact: true }).check();
+  await filters
+    .getByRole("checkbox", { name: "論理表現", exact: true })
+    .check();
   await expect(
     page.getByLabel("暗記ワークシート").locator('option[value^="catalog:"]'),
   ).toHaveCount(1);
