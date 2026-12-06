@@ -7,7 +7,7 @@ const id = "GEO-WINNING-COMPASS-MEMORY-20261206";
 const pack = JSON.parse(
   readFileSync(
     new URL(
-      `../public/study/worksheets/${id.toLowerCase()}-2.json`,
+      `../public/study/worksheets/${id.toLowerCase()}-3.json`,
       import.meta.url,
     ),
     "utf8",
@@ -25,7 +25,7 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
   expect(items.map((item) => item.number).sort((a, b) => a - b)).toEqual(
     Array.from({ length: 60 }, (_, i) => i + 1),
   );
-  expect(layouts[id].version).toBe(2);
+  expect(layouts[id].version).toBe(3);
   expect(layouts[id].units).toHaveLength(8);
   expect(layouts[id].units.flatMap((unit) => unit.lines)).not.toHaveLength(0);
   expect(
@@ -43,6 +43,9 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
     6, 6, 6, 4,
   ]);
   for (const q of exercises) {
+    expect(q.version).toBe(3);
+    expect(q.explanation).toContain("解説の出典");
+    expect(q.explanation.split("\n")[0]).toContain("。");
     expect(q.choices).toHaveLength(0);
     expect(practiceChoices(q)).toHaveLength(q.shared_context.option_count);
     expect(objectiveAnswer(q).matches(q.answer)).toBe(true);
@@ -52,7 +55,7 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
   }
   expect(exercises[9].shared_context.figure).toBeUndefined();
   expect(exercises[9].shared_context.text).toContain("①");
-  expect(exercises[0].shared_context.crops).toHaveLength(1);
+  expect(exercises[2].shared_context.crops).toHaveLength(2);
   expect(() =>
     validateQuestions([
       {
@@ -84,44 +87,69 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
     ).toBe(true);
 });
 
-test("Winning worksheet recalls prose blanks and crops exercise charts", async ({
-  page,
-}) => {
-  await page.goto(`/?worksheet=${id}`);
-  await page.getByRole("button", { name: "サンプルで試す" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Winning COM.-PASS 農林水産業" }),
-  ).toBeVisible();
-  const first = page.locator('[data-action="flip-blank"][data-number="1"]');
-  await expect(first).toHaveCount(1);
-  await first.click();
-  await expect(first).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText(/年降水量が/).first()).toBeVisible();
-  await page.getByRole("button", { name: /この単元の演習を解く/ }).click();
-  await expect(
-    page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),
-  ).toHaveCount(3);
-  await expect(page.getByText(/作物の起源地と伝播/)).toBeVisible();
-  await expect(page.locator(".shared-context .study-crop")).toHaveCount(1);
-  const image = page.locator(".shared-context .study-crop img");
-  await expect(image).toBeVisible();
-  await expect
-    .poll(() => image.evaluate((el) => el.naturalWidth))
-    .toBeGreaterThan(0);
-  await expect(
-    page.getByRole("link", { name: "原本画像を拡大して開く" }),
-  ).toHaveAttribute("href", /study\/worksheets\//);
-  await expect(page.getByRole("radio")).toHaveCount(6);
-  await page.getByRole("radio").nth(5).check();
-  await page.getByRole("button", { name: "回答する" }).click();
-  await expect(page.locator(".practice-feedback summary")).toContainText(
-    "正解",
-  );
-  await expect(page.getByRole("radio")).toHaveCount(4);
-  await page.getByRole("radio").first().check();
-  await page.getByRole("button", { name: "回答する" }).click();
-  await expect(page.locator(".practice-feedback summary")).toContainText(
-    "不正解",
-  );
-  await expect(page.getByRole("radio")).toHaveCount(9);
-});
+for (const width of [390, 1440]) {
+  test(`Winning worksheet shows the reason and source figures at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/?worksheet=${id}`);
+    await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Winning COM.-PASS 農林水産業" }),
+    ).toBeVisible();
+    const first = page.locator('[data-action="flip-blank"][data-number="1"]');
+    await expect(first).toHaveCount(1);
+    await first.click();
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText(/年降水量が/).first()).toBeVisible();
+    await page.getByRole("button", { name: /この単元の演習を解く/ }).click();
+    await expect(
+      page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),
+    ).toHaveCount(3);
+    await expect(page.getByText(/作物の起源地と伝播/)).toBeVisible();
+    await expect(page.getByText(/斜線の範囲が作物の起源地を示す/)).toHaveCount(
+      0,
+    );
+    await expect(page.locator(".shared-context .study-crop")).toHaveCount(2);
+    const image = page.locator(".shared-context .study-crop img").first();
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() => image.evaluate((el) => el.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(
+      page.getByRole("link", { name: "原本画像を拡大して開く" }),
+    ).toHaveAttribute("href", /study\/worksheets\//);
+    await expect(page.getByRole("radio")).toHaveCount(6);
+    await page.getByRole("radio").nth(5).check();
+    await page.getByRole("button", { name: "回答する" }).click();
+    await expect(page.locator(".practice-feedback summary")).toContainText(
+      "正解",
+    );
+    const previous = page.locator(".practice-feedback");
+    await previous.locator(":scope > summary").click();
+    await expect(
+      previous.getByText(/斜線の範囲が作物の起源地を示す/),
+    ).toBeVisible();
+    await expect(previous.locator(".study-crop img")).toHaveCount(2);
+    await expect(previous.locator(".study-crop img").first()).toBeVisible();
+    await expect(previous.getByText("⑥", { exact: true }).last()).toBeVisible();
+    await expect(page.getByRole("radio")).toHaveCount(4);
+    await page.getByRole("radio").first().check();
+    await page.getByRole("button", { name: "回答する" }).click();
+    await expect(page.locator(".practice-feedback summary")).toContainText(
+      "不正解",
+    );
+    await previous.locator(":scope > summary").click();
+    await expect(previous.getByText(/雨季に入る前に収穫する/)).toBeVisible();
+    await expect(page.getByRole("radio")).toHaveCount(9);
+    await page.getByRole("radio").nth(5).check();
+    await page.getByRole("button", { name: "回答する" }).click();
+    await expect(
+      page.getByRole("heading", { name: "今回の結果" }),
+    ).toBeVisible();
+    const third = page.locator(".practice-feedback").nth(2);
+    await third.locator(":scope > summary").click();
+    await expect(third.getByText(/鮮度が重視される野菜/)).toBeVisible();
+    await expect(third.locator(".study-crop img")).toHaveCount(2);
+  });
+}

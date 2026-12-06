@@ -919,9 +919,7 @@ async function solve(key, old = null, unitQueue = null) {
     dialog.querySelector("[data-action=reveal]").hidden = true;
   }
 }
-function attemptForm(q, old = null) {
-  const choices = old ? [] : practiceChoices(q);
-  const automatic = !old && objectiveAnswer(q);
+function practiceContext(q, reviewing = false) {
   const source = q.context_ref
     ? state.store.data.questions.find(
         (candidate) =>
@@ -939,10 +937,16 @@ function attemptForm(q, old = null) {
           )
           .join("")
       : "";
-  const shared =
-    context?.text || figure
-      ? ` <details class="shared-context" open><summary>共通本文・図表</summary><p class="prose">${esc(context.text)}</p>${figure ? `${cropped || `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">`}${context.figure.startsWith("study/worksheets/") ? `<p><a href="${esc(context.figure)}" target="_blank" rel="noopener noreferrer">原本画像を拡大して開く</a></p>` : ""}` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p></details>`
-      : "";
+  if (!context?.text && !figure) return "";
+  const content = `${context.text ? `<p class="prose">${esc(context.text)}</p>` : ""}${figure ? `${cropped || `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">`}${context.figure.startsWith("study/worksheets/") ? `<p><a href="${esc(context.figure)}" target="_blank" rel="noopener noreferrer">原本画像を拡大して開く</a></p>` : ""}` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p>`;
+  return reviewing
+    ? `<section class="shared-context" aria-label="共通本文・図表">${content}</section>`
+    : `<details class="shared-context" open><summary>共通本文・図表</summary>${content}</details>`;
+}
+
+function attemptForm(q, old = null) {
+  const choices = old ? [] : practiceChoices(q);
+  const automatic = !old && objectiveAnswer(q);
   const response = choices.length
     ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${choices.map((choice, i) => `<label class="choice"><input type="radio" name="response" value="${esc(choice.id)}" required><span>${i + 1}. ${esc(choice.text)}</span></label>`).join("")}</fieldset>`
     : q.answer_format === "short" && !old
@@ -951,7 +955,7 @@ function attemptForm(q, old = null) {
   const controls = automatic
     ? `<details class="practice-options"><summary>自信・ヒントを記録</summary><div class="stack">${attemptContextFields()}</div></details><button class="primary" type="submit">回答する</button>`
     : `<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden>${practiceExplanation(q)}<div class="stack">${gradeFields(q, old)}<button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div>`;
-  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small><p class="problem prose">${esc(q.prompt)}</p>${shared}<form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
+  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small><p class="problem prose">${esc(q.prompt)}</p>${practiceContext(q)}<form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
 }
 
 function practiceExplanation(q, attempt = null) {
@@ -967,7 +971,7 @@ function practiceResultLabel(a) {
 }
 
 function practiceResultDetails(q, attempt, label) {
-  return `<details class="practice-feedback"><summary>${label} · ${practiceResultLabel(attempt)}<span>解説</span></summary><p class="problem prose">${esc(q.prompt)}</p>${practiceExplanation(q, attempt)}</details>`;
+  return `<details class="practice-feedback"><summary>${label} · ${practiceResultLabel(attempt)}<span>解説</span></summary><p class="problem prose">${esc(q.prompt)}</p>${practiceContext(q, true)}${practiceExplanation(q, attempt)}</details>`;
 }
 
 function practiceScreen() {
