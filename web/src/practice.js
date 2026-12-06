@@ -235,12 +235,23 @@ export function sheetData(data, state) {
       }),
   )) {
     const { materials, materialLabel } = libraryItem(q);
-    const key = `source:${materials}`;
+    const registered = available.get(materials);
+    const key = registered ? materials : `source:${materials}`;
     const covered = coveredBlanks.get(q.id);
-    let number = sourceCounts.get(key) ?? 0;
+    let number =
+      sourceCounts.get(key) ??
+      registered?.sections.reduce(
+        (max, section) =>
+          section.items.reduce(
+            (largest, item) => Math.max(largest, item.number),
+            max,
+          ),
+        0,
+      ) ??
+      0;
     const items = recallBlanks(q)
-      .map((b) => ({ number: ++number, q, b }))
-      .filter(({ b }) => !covered?.has(b.id));
+      .filter((b) => !covered?.has(b.id))
+      .map((b) => ({ number: ++number, q, b }));
     sourceCounts.set(key, number);
     if (!items.length) continue;
     if (!available.has(key))
@@ -250,9 +261,12 @@ export function sheetData(data, state) {
         sections: [],
       });
     const sheet = available.get(key);
-    let section = sheet.sections.find((s) => s.title === q.unit);
+    let section = sheet.sections.find(
+      (s) =>
+        s.title === q.unit && Boolean(s.supplemental) === Boolean(registered),
+    );
     if (!section) {
-      section = { title: q.unit, items: [] };
+      section = { title: q.unit, items: [], supplemental: !!registered };
       sheet.sections.push(section);
     }
     section.items.push(...items);

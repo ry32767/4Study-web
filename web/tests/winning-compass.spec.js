@@ -97,6 +97,11 @@ for (const width of [390, 1440]) {
     await expect(
       page.getByRole("heading", { name: "Winning COM.-PASS 農林水産業" }),
     ).toBeVisible();
+    await expect(
+      page
+        .locator("#memory-sheet option")
+        .filter({ hasText: /Winning COM\.-PASS/ }),
+    ).toHaveCount(1);
     const first = page.locator('[data-action="flip-blank"][data-number="1"]');
     await expect(first).toHaveCount(1);
     await first.click();
@@ -152,6 +157,13 @@ for (const width of [390, 1440]) {
       third.getByText(/青森のリンゴや山形のサクランボ/),
     ).toBeVisible();
     await expect(third.locator(".study-crop img")).toHaveCount(2);
+    await page.getByRole("button", { name: "1 記録済み", exact: true }).click();
+    await page.getByRole("button", { name: "この問題を覚える" }).click();
+    await expect(page.locator("#memory-sheet")).toHaveValue(id);
+    await expect(
+      page.getByRole("heading", { name: "立地条件と生産性", exact: true }),
+    ).toBeVisible();
+    await expect(page.locator(".memory-list .sticky-answer")).toHaveCount(3);
   });
 }
 

@@ -227,10 +227,13 @@ test("教材を教科、教材、分野の順で選び、まとめて開閉で�
   await filters
     .getByRole("checkbox", { name: "論理表現", exact: true })
     .check();
-  await expect(
-    page.getByLabel("暗記ワークシート").locator('option[value^="catalog:"]'),
-  ).toHaveCount(1);
-  await expect(
-    page.getByLabel("暗記ワークシート").locator('option[value^="catalog:"]'),
-  ).toHaveText(/Active Writing/);
+  const picker = page.getByLabel("暗記ワークシート");
+  const activeOptions = picker
+    .locator("option")
+    .filter({ hasText: /Active Writing/ });
+  await expect(activeOptions).toHaveCount(1);
+  await picker.selectOption(`source:${activeWriting.id}`);
+  await page.getByRole("button", { name: "公開ワークシートを追加" }).click();
+  await expect(picker).toHaveValue(activeWriting.id);
+  await expect(activeOptions).toHaveCount(1);
 });

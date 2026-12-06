@@ -13,18 +13,28 @@ export function memoryUnits(sheetView) {
   if (!sheet) return [];
   const layout = layouts[key];
   if (layout && layout.version === sheet.catalogVersion) {
-    return layout.units
+    const authored = layout.units
       .map((unit, index) => ({
         ...unit,
         index,
         panes: unit.sections.map((i) => sheet.sections[i]),
       }))
       .filter((unit) => unit.panes.some((pane) => visible.includes(pane)));
+    const supplemental = visible
+      .filter((pane) => pane.supplemental)
+      .map((pane) => ({
+        name: pane.title,
+        index: layout.units.length + sheet.sections.indexOf(pane),
+        panes: [pane],
+        supplemental: true,
+      }));
+    return [...authored, ...supplemental];
   }
   return visible.map((pane) => ({
     name: pane.title,
     index: sheet.sections.indexOf(pane),
     panes: [pane],
+    supplemental: pane.supplemental,
   }));
 }
 
@@ -53,20 +63,33 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
     ),
   );
   const offered = catalog.filter(
-    ({ id }) => !sheets.some(([installed]) => installed === id),
+    ({ id }) =>
+      !sheets.some(
+        ([installed]) => installed === id || installed === `source:${id}`,
+      ),
   );
   const update = catalog.find(
     ({ id, version }) => id === key && version > (versions.get(id) ?? 0),
   );
+  const add = catalog.find(({ id }) => key === `source:${id}`);
+  const catalogAction = update
+    ? `<button data-action="worksheet-update" data-key="${esc(update.id)}">第${update.version}版に更新</button>`
+    : add
+      ? `<button data-action="worksheet-update" data-key="${esc(add.id)}">公開ワークシートを追加</button>`
+      : "";
   const publicOptions = offered.length
     ? `<optgroup label="公開ワークシート">${offered.map((entry) => `<option value="catalog:${esc(entry.id)}">${esc(entry.title)}（${entry.blanks}空欄）${versions.has(entry.id) ? "・更新あり" : ""}</option>`).join("")}</optgroup>`
     : "";
-  const picker = `<label class="recall-picker">暗記ワークシート<select id="memory-sheet" ${sheets.length || publicOptions ? "" : "disabled"}>${sheets.length ? "" : `<option value="" selected disabled>${publicOptions ? "暗記ワークシートを選ぶ" : "条件に合うワークシートがありません"}</option>`}${sheets.map(([id, entry]) => `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(entry.label)}</option>`).join("")}${publicOptions}</select></label>${update ? `<button data-action="worksheet-update" data-key="${esc(update.id)}">第${update.version}版に更新</button>` : ""}`;
+  const picker = `<label class="recall-picker">暗記ワークシート<select id="memory-sheet" ${sheets.length || publicOptions ? "" : "disabled"}>${sheets.length ? "" : `<option value="" selected disabled>${publicOptions ? "暗記ワークシートを選ぶ" : "条件に合うワークシートがありません"}</option>`}${sheets.map(([id, entry]) => `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(entry.label)}</option>`).join("")}${publicOptions}</select></label>${catalogAction}`;
   if (!sheet) return picker;
 
   const ordered = (items) => [...items].sort((a, b) => a.number - b.number);
   const itemsFor = (unit) => unit.panes.flatMap((section) => section.items);
   const full = sheet.sections.flatMap((s) => s.items);
+  const worksheetBlanks = sheet.sections.reduce(
+    (sum, section) => sum + (section.supplemental ? 0 : section.items.length),
+    0,
+  );
   const items = new Map(full.map((item) => [item.number, item]));
   const marked = new Map(
     full.map((item) => [
@@ -220,19 +243,20 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       .join("");
   }
 
-  const index = units
-    .map(
-      (unit) =>
-        `<button type="button" data-action="memory-unit" data-unit="${unit.index}" ${unit === selected && !state.onlyMarked ? 'aria-current="true"' : ""}><span>${esc(unit.name)}</span><small>${itemsFor(unit).length}空欄</small></button>`,
-    )
-    .join("");
+  const authorUnits = units.filter((unit) => !unit.supplemental);
+  const extraUnits = units.filter((unit) => unit.supplemental);
+  const unitButton = (unit) =>
+    `<button type="button" data-action="memory-unit" data-unit="${unit.index}" ${unit === selected ? 'aria-current="true"' : ""}><span>${esc(unit.name)}</span><small>${itemsFor(unit).length}${unit.supplemental ? "問" : "空欄"}</small></button>`;
+  const unitOption = (unit) =>
+    `<option value="${unit.index}" ${unit === selected ? "selected" : ""}>${esc(unit.name)}</option>`;
   const coverage =
     selected?.coverage && !state.onlyMarked
       ? `<details class="recall-coverage" data-disclosure="coverage-${selected.index}"><summary>この単元の${esc(selected.coverageLabel || "スライド")}対応表</summary><table><thead><tr><th>${esc(selected.coverageLabel || "スライド")}</th><th>関連する問題</th></tr></thead><tbody>${selected.coverage.map(([page, numbers]) => `<tr><th scope="row">${page}</th><td>${numbers.length ? numbers.map((n) => `<a href="#recall-q-${n}">${numberText(n)}</a>`).join("　") : "目次・進行"}</td></tr>`).join("")}</tbody></table></details>`
       : "";
   const unitHeading = (unit) =>
-    `<div class="recall-unit-head"><h3 tabindex="-1">${esc(unit.name)}</h3><span>${itemsFor(unit).length}空欄</span></div>`;
-  const next = units[units.indexOf(selected) + 1];
+    `<div class="recall-unit-head"><h3 tabindex="-1">${esc(unit.name)}</h3><span>${itemsFor(unit).length}${unit.supplemental ? "問" : "空欄"}</span></div>`;
+  const sequence = selected?.supplemental ? extraUnits : authorUnits;
+  const next = sequence[sequence.indexOf(selected) + 1];
   const practiceKeys = unitPracticeKeys(selected, data.questions);
   const practiceButton = practiceKeys.length
     ? `<p class="recall-jump"><button type="button" data-action="memory-practice">この単元の演習を解く（${practiceKeys.length}問）</button></p>`
@@ -258,9 +282,9 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   return `${picker}<div class="recall-layout" data-worksheet="${esc(key)}">
     <article class="recall-sheet">
       <h2 class="recall-sheet-title">${esc(sheet.label)}</h2>
-      <p class="recall-subtitle">${full.length}空欄</p>
+      <p class="recall-subtitle">${worksheetBlanks}空欄</p>
       ${scopeNote ? `<p class="recall-subtitle">${esc(scopeNote)}</p>` : ""}
-      ${units.length && !state.onlyMarked ? `<div class="recall-index"><h3>目次</h3><nav aria-label="暗記範囲">${index}</nav></div><label class="recall-unit-picker">範囲<select id="memory-jump">${units.map((unit) => `<option value="${unit.index}" ${unit === selected ? "selected" : ""}>${esc(unit.name)}</option>`).join("")}</select></label>` : ""}
+      ${units.length && !state.onlyMarked ? `<div class="recall-index"><h3>目次</h3><nav aria-label="暗記範囲">${authorUnits.map(unitButton).join("")}</nav>${extraUnits.length ? `<details class="recall-disclosure" data-disclosure="exercise-answers" ${selected?.supplemental ? "open" : ""}><summary>演習の答え</summary><nav aria-label="演習の答え">${extraUnits.map(unitButton).join("")}</nav></details>` : ""}</div><label class="recall-unit-picker">範囲<select id="memory-jump">${authorUnits.map(unitOption).join("")}${extraUnits.length ? `<optgroup label="演習の答え">${extraUnits.map(unitOption).join("")}</optgroup>` : ""}</select></label>` : ""}
       <div class="recall-toolbar">
         <div class="recall-modes" role="group" aria-label="復習モード">
           <button type="button" data-action="memory-mode" data-marked="false" aria-pressed="${!state.onlyMarked}">シート全体</button>

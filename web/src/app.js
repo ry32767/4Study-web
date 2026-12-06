@@ -2035,9 +2035,11 @@ document.addEventListener("submit", async (event) => {
     if (form.id === "memory-paper") {
       const { sheet } = sheetData(state.store.data, state);
       const items = new Map(
-        sheet.sections.flatMap((section) =>
-          section.items.map((item) => [item.number, item]),
-        ),
+        sheet.sections
+          .filter((section) => !section.supplemental)
+          .flatMap((section) =>
+            section.items.map((item) => [item.number, item]),
+          ),
       );
       const seen = new Set();
       const rows = [];
