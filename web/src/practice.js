@@ -2,6 +2,7 @@ import { activeAttempts, keyOf, safeStudyImage } from "./core.js";
 import { schoolGroup } from "./school.js";
 import { latestRecords, reviewCandidates } from "./planner.js";
 import { libraryItem, matchesLibrary } from "./library.js";
+import { wordOrder } from "./word-order.js";
 
 export const originalLabels = {
   correct: "元テスト：正解",
@@ -69,6 +70,8 @@ export function objectiveAnswer(q) {
       : null;
   }
   if (q.answer_format !== "short" || !q.answer?.trim()) return null;
+  const ordering = wordOrder(q);
+  if (ordering) return { label: q.answer, ...ordering };
   const answer = normalizeShortAnswer(q.answer);
   return {
     label: q.answer,

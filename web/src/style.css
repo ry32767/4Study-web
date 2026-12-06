@@ -129,7 +129,8 @@
 .practice-options .stack {
   margin-top: 8px;
 }
-.choice-list {
+.choice-list,
+.word-order {
   border: 0;
   padding: 0;
   margin: 0;
@@ -137,6 +138,34 @@
 }
 .choice-list legend {
   margin-bottom: 12px;
+}
+.word-order legend {
+  font-weight: 600;
+}
+.word-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.word-tiles button {
+  min-width: 44px;
+  max-width: 100%;
+  padding-inline: 12px;
+  overflow-wrap: anywhere;
+}
+.word-tiles button:disabled,
+.word-order [data-word-reset]:disabled {
+  cursor: default;
+}
+.ordered-words {
+  min-height: 60px;
+  margin-block: 10px;
+  padding: 7px;
+  border: 1px dashed var(--border);
+  border-radius: var(--small-radius);
+}
+.ordered-words button {
+  background: var(--tint);
 }
 .choice {
   display: flex;

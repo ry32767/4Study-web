@@ -41,6 +41,11 @@ import "./worksheet.css";
 import { Store, client, localEnabled } from "./store.js";
 import { safeStudyImage } from "./core.js";
 import { cropFigure } from "./study-figures.js";
+import {
+  changeWordOrder,
+  restoreWordOrder,
+  wordOrderFields,
+} from "./word-order.js";
 import winningUnderlines from "./winning-underlines.json";
 import { samples } from "./sample.js";
 import { SCHOOL, schoolGroup, schoolSummary, validateTest } from "./school.js";
@@ -931,6 +936,7 @@ function restorePracticeDraft() {
       } else field.value = entry.value;
     }
   }
+  restoreWordOrder(form);
   if (draft.revealed && form.querySelector("#grading")) revealAttempt(form);
 }
 function modal(html) {
@@ -1091,13 +1097,16 @@ function practiceContext(q, reviewing = false) {
 function attemptForm(q, old = null) {
   const choices = old ? [] : practiceChoices(q);
   const automatic = !old && objectiveAnswer(q);
-  const response = choices.length
-    ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${choices.map((choice, i) => `<label class="choice"><input type="radio" name="response" value="${esc(choice.id)}" required><span>${i + 1}. ${esc(choice.text)}</span></label>`).join("")}</fieldset>`
-    : q.answer_format === "short" && !old
-      ? `<label>答え<input name="response" maxlength="200" required></label>`
-      : `<label>自分の回答・途中式<textarea name="response" maxlength="20000" placeholder="紙で解いた場合はメモだけでも構いません。">${esc(old?.response || "")}</textarea></label>`;
+  const words = automatic?.words;
+  const response = words
+    ? wordOrderFields(words, esc)
+    : choices.length
+      ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${choices.map((choice, i) => `<label class="choice"><input type="radio" name="response" value="${esc(choice.id)}" required><span>${i + 1}. ${esc(choice.text)}</span></label>`).join("")}</fieldset>`
+      : q.answer_format === "short" && !old
+        ? `<label>答え<input name="response" maxlength="200" required></label>`
+        : `<label>自分の回答・途中式<textarea name="response" maxlength="20000" placeholder="紙で解いた場合はメモだけでも構いません。">${esc(old?.response || "")}</textarea></label>`;
   const controls = automatic
-    ? '<button class="primary" type="submit">回答する</button>'
+    ? `<button class="primary" type="submit" ${words ? "disabled" : ""}>回答する</button>`
     : `<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden>${practiceExplanation(q)}<div class="stack">${gradeFields(q, old)}<button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div>`;
   return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2>${old ? '<p class="meta">採点訂正</p>' : ""}${practiceProblem(q)}${practiceContext(q)}<form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
 }
@@ -1336,6 +1345,19 @@ document.addEventListener("keydown", (event) => {
   menu.focus();
 });
 document.addEventListener("click", async (event) => {
+  const word = event.target.closest(
+    ".word-order button[data-word-index], .word-order button[data-word-remove], .word-order button[data-word-reset]",
+  );
+  if (word) {
+    if (state.busy || word.disabled) return;
+    try {
+      changeWordOrder(word);
+      rememberDraft();
+    } catch (error) {
+      notice(error.message);
+    }
+    return;
+  }
   const jump = event.target.closest('a[href^="#"]');
   if (jump) {
     const target = document.getElementById(jump.getAttribute("href").slice(1));

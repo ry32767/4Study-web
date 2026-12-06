@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { navigate } from "./navigation.js";
+import { objectiveAnswer } from "../src/practice.js";
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -21,6 +22,21 @@ function publishedExercises(id) {
 
 const information = publishedExercises("INFO1-LESSON-MEMORY-20261205");
 const activeWriting = publishedExercises("LE2-ACTIVE-WRITING-MEMORY-20261205");
+
+test("all published Active Writing ordering exercises grade the given words in order", () => {
+  const { questions } = read(
+    `../public/study/worksheets/${activeWriting.id.toLowerCase()}-${activeWriting.version}.json`,
+  );
+  const ordering = questions.filter((q) => q.prompt.startsWith("【並べ替え】"));
+  expect(ordering).toHaveLength(16);
+  for (const q of ordering) {
+    const { words, matches } = objectiveAnswer(q);
+    const answer = q.answer.toLowerCase().replace(/[,.]/g, "");
+    expect(words.slice().sort()).toEqual(answer.split(" ").sort());
+    expect(matches(answer)).toBe(true);
+    expect(matches(answer.split(" ").reverse().join(" "))).toBe(false);
+  }
+});
 
 test("public worksheets open their own unit exercises", async ({
   page,
@@ -133,10 +149,34 @@ test("public worksheets open their own unit exercises", async ({
     "語句（すべて使用）",
   );
   await page.screenshot({ path: testInfo.outputPath("active-mobile.png") });
-  await page
-    .getByLabel("答え", { exact: true })
-    .fill("Music brings people together.");
-  await page.getByRole("button", { name: "回答する" }).click();
+  const bank = page.getByRole("group", { name: "選べる語句" });
+  const ordered = page.getByRole("group", { name: "並べた語句" });
+  const submit = page.getByRole("button", { name: "回答する" });
+  await expect(submit).toBeDisabled();
+  await bank.getByRole("button", { name: "people", exact: true }).click();
+  await ordered.getByRole("button", { name: "people を戻す" }).click();
+  await expect(
+    bank.getByRole("button", { name: "people", exact: true }),
+  ).toBeEnabled();
+  await bank.getByRole("button", { name: "music", exact: true }).press("Enter");
+  await navigation.getByRole("button", { name: "4", exact: true }).click();
+  await navigation.getByRole("button", { name: "3", exact: true }).click();
+  await expect(
+    ordered.getByRole("button", { name: "music を戻す" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "やり直す" }).click();
+  await expect(ordered.getByRole("button")).toHaveCount(0);
+  for (const word of ["music", "people", "brings", "together"])
+    await bank.getByRole("button", { name: word, exact: true }).click();
+  await submit.click();
+  await expect(page.locator(".practice-verdict h2")).toHaveText(
+    "不正解 · 0/1点",
+  );
+  await page.getByRole("button", { name: "この問題をもう一度" }).click();
+  await expect(ordered.getByRole("button")).toHaveCount(0);
+  for (const word of ["music", "brings", "people", "together"])
+    await bank.getByRole("button", { name: word, exact: true }).click();
+  await submit.click();
   await expect(page.locator(".practice-verdict")).toContainText("正解 · 1/1点");
   await page.getByRole("button", { name: "次の問題へ" }).click();
   await expect(navigation.locator('[aria-current="step"]')).toHaveText("4");
