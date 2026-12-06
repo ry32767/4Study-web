@@ -1,0 +1,63 @@
+.lobby {
+  padding-block: clamp(32px, 6vw, 72px);
+}
+.lobby h1 {
+  margin: 0 0 24px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  font-size: clamp(28px, 4vw, 48px);
+}
+#games {
+  display: grid;
+  gap: 20px;
+}
+.game-cover {
+  display: block;
+  text-decoration: none;
+}
+.game-cover .banner-copy {
+  padding: clamp(24px, 4.5vw, 64px);
+}
+.game-cover .hero-kicker {
+  color: var(--acid);
+  margin-bottom: 13px;
+}
+.cover-description {
+  max-width: 29em;
+  margin: 15px 0 23px;
+  font-weight: 550;
+}
+.game-cover:hover .primary-btn {
+  background: white;
+}
+.game-cover .globe {
+  height: 149%;
+  top: -25%;
+  right: 0;
+  width: 50%;
+}
+.cover-name {
+  font-size: clamp(45px, 6.2vw, 84px);
+}
+@media (max-width: 700px) {
+  .game-cover .banner-copy {
+    width: 100%;
+    padding-top: 128px;
+  }
+  .game-cover .globe {
+    width: 68%;
+    height: 60%;
+    top: -6%;
+    right: -5%;
+  }
+  .game-cover .cover-description {
+    max-width: 29em;
+    font-size: 0.87rem;
+  }
+  .game-cover .hero-kicker {
+    margin-bottom: 6px;
+  }
+  .lobby h1 {
+    margin-bottom: 14px;
+  }
+}

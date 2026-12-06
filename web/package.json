@@ -9,8 +9,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
     "test:ui": "playwright test",
-    "check": "prettier --check src tests index.html playwright.config.js vite.config.js package.json",
-    "format": "prettier --write src tests index.html playwright.config.js vite.config.js package.json"
+    "check": "prettier --check src tests public/games index.html playwright.config.js vite.config.js package.json",
+    "format": "prettier --write src tests public/games index.html playwright.config.js vite.config.js package.json"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0"

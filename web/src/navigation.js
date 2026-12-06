@@ -60,7 +60,7 @@ export function navigation(tab) {
   const selected = ["memory", "practice"].includes(tab) ? "subjects" : tab;
   const link = (key) => navLink(key, titles[key], key === selected);
   return `<aside class="sidebar"><div class="nav-head"><div class="brand"><span class="brand-mark" aria-hidden="true">4</span>4Study</div><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-navigation" data-action="menu">メニュー</button></div>
-    <nav id="main-navigation" aria-label="主なメニュー">${link("dashboard")}${sections.map(([title, keys]) => `<div class="nav-group"><p>${title}</p>${keys.map(link).join("")}</div>`).join("")}<div class="nav-settings">${link("settings")}</div></nav></aside>`;
+    <nav id="main-navigation" aria-label="主なメニュー">${link("dashboard")}${sections.map(([title, keys]) => `<div class="nav-group"><p>${title}</p>${keys.map(link).join("")}</div>`).join("")}<div class="nav-group"><p>息抜き</p><a href="./games/index.html">ミニゲーム</a></div><div class="nav-settings">${link("settings")}</div></nav></aside>`;
 }
 
 export function exerciseNavigation(tab) {
