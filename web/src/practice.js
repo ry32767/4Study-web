@@ -107,9 +107,22 @@ export function practiceMistakes(attempts, q) {
     (a) =>
       a.question_id === q.id &&
       a.question_version === q.version &&
-      a.score !== null &&
-      a.score < a.max_points,
+      isPracticeMistake(a),
   ).length;
+}
+
+export function isPracticeMistake(attempt) {
+  return attempt?.score != null && attempt.score < attempt.max_points;
+}
+
+export function practiceMistakeCounts(attempts) {
+  const counts = new Map();
+  for (const attempt of activeAttempts(attempts)) {
+    if (!isPracticeMistake(attempt)) continue;
+    const id = attempt.question_id;
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  return counts;
 }
 export function figureFootprint({ x, y, width, height }) {
   const sizes = [width, height];

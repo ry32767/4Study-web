@@ -50,6 +50,8 @@ import {
   recallableKeys,
   objectiveAnswer,
   practiceChoices,
+  isPracticeMistake,
+  practiceMistakeCounts,
   mistakeCount,
   originalLabels,
   activeSessionEvent,
@@ -139,6 +141,7 @@ const state = {
   recallSession: "",
   includeVariants: false,
   practiceMode: "all",
+  practiceMinimumMistakes: 1,
   exerciseFilters: librarySelection(),
   memoryFilters: librarySelection(),
   libraryOpen: {
@@ -229,6 +232,7 @@ function recordRoute() {
     "minimumMistakes",
     "exactOnly",
     "practiceMode",
+    "practiceMinimumMistakes",
     "includeVariants",
     "schoolGroup",
     "schoolCourse",
@@ -362,6 +366,8 @@ function head(text, sub) {
 function login(message = "") {
   state.store = null;
   state.minimumMistakes = 1;
+  state.practiceMode = "all";
+  state.practiceMinimumMistakes = 1;
   state.practice = null;
   clearNavigation();
   state.tab = "dashboard";
@@ -519,6 +525,7 @@ function exerciseItems() {
 }
 function exerciseContext(entries = exerciseItems()) {
   const selected = state.exerciseFilters;
+  const mistakesOnly = state.practiceMode === "mistakes";
   const criteria = {
     reviewOnly: true,
     includeVariants: state.includeVariants,
@@ -526,6 +533,9 @@ function exerciseContext(entries = exerciseItems()) {
     originalResult: state.originalResult,
   };
   const all = questionList(state.store.data, criteria);
+  const counts = mistakesOnly
+    ? practiceMistakeCounts(state.store.data.attempts)
+    : null;
   const matched = entries.filter((item) => matchesLibrary(item, selected));
   const byKey = new Map(
     matched.filter((item) => item.q).map((item) => [item.key, item]),
@@ -538,10 +548,17 @@ function exerciseContext(entries = exerciseItems()) {
             .filter((q) => q.kind === "variant")
             .map((q) => ({ q, reason: "選択した類題" })),
         ]
-      : all.map((q) => ({
-          q,
-          reason: dueFor(q, state.store.data.attempts).reason,
-        }))
+      : counts
+        ? all.flatMap((q) => {
+            const count = counts.get(q.id) ?? 0;
+            return count >= state.practiceMinimumMistakes
+              ? [{ q, reason: `誤答・部分点 ${count}回` }]
+              : [];
+          })
+        : all.map((q) => ({
+            q,
+            reason: dueFor(q, state.store.data.attempts).reason,
+          }))
   ).filter(({ q }) => byKey.has(keyOf(q)));
   const availableIds = new Set(
     state.store.data.questions
@@ -550,6 +567,7 @@ function exerciseContext(entries = exerciseItems()) {
   );
   const previews = new Map();
   if (
+    !mistakesOnly &&
     !state.exactOnly &&
     (!state.originalResult || state.originalResult === "unknown")
   ) {
@@ -567,13 +585,15 @@ function exerciseContext(entries = exerciseItems()) {
     rows,
     previews,
     byKey,
-    pending: matched.filter((item) => item.q && item.q.status !== "verified")
-      .length,
+    pending: mistakesOnly
+      ? 0
+      : matched.filter((item) => item.q && item.q.status !== "verified").length,
   };
 }
 function exercises() {
   const entries = exerciseItems();
   const { rows, previews, byKey, pending } = exerciseContext(entries);
+  const mistakesOnly = state.practiceMode === "mistakes";
   const count =
     rows.length +
     [...previews.values()].reduce((n, item) => n + item.keys.length, 0);
@@ -587,10 +607,11 @@ function exercises() {
     ${libraryFilters(entries, state.exerciseFilters, { esc, open: state.libraryOpen.exercise, scopes: examScopes(entries), mode: "exercise" })}
     ${exerciseFilters()}
     <section class="panel"><div class="section-title"><h2>演習問題</h2><p class="muted">${count}問${pending ? ` · 要確認 ${pending}件` : ""}</p></div>
-      <div class="actions">${count ? '<button class="primary" data-action="library-solve">このセットを解く</button>' : ""}${previous?.key ? '<button data-action="resume-practice">途中の演習を再開</button>' : ""}</div>
+      <div class="actions"><button type="button" class="${mistakesOnly ? "primary" : ""}" data-action="library-mistakes" aria-pressed="${mistakesOnly}">間違えた問題</button>${count ? `<button class="primary" data-action="library-solve">${mistakesOnly ? "このセットを解き直す" : "このセットを解く"}</button>` : ""}${previous?.key ? '<button data-action="resume-practice">途中の演習を再開</button>' : ""}</div>
+      ${mistakesOnly ? `<form id="practice-threshold" class="recall-threshold"><label for="practice-minimum">間違い回数</label><input type="number" name="minimum" id="practice-minimum" min="1" step="1" value="${state.practiceMinimumMistakes}" aria-describedby="practice-minimum-unit" required><span id="practice-minimum-unit">回以上</span><button type="submit">絞り込む</button></form>` : ""}
       ${[...previews].map(([id, preview]) => `<article class="question-row"><div><h3>${esc(preview.title)}</h3><p class="meta">公開教材 · ${preview.keys.length + (loaded.get(id) ?? 0)}問</p></div><button type="button" data-action="library-solve" data-material="${esc(id)}">この教材を解く</button></article>`).join("")}
       ${rows.map(({ q, reason }) => row(q, reason)).join("")}
-      ${count ? "" : '<p class="empty">条件に合う演習問題はありません。</p>'}
+      ${count ? "" : `<p class="empty">${mistakesOnly ? `条件に合う、${state.practiceMinimumMistakes}回以上間違えた問題はありません。` : "条件に合う演習問題はありません。"}</p>`}
     </section>`;
 }
 function memoryItems(view = sheetData(state.store.data, state)) {
@@ -940,16 +961,17 @@ async function solve(key, old = null, unitQueue = null) {
   await preparePracticeQuestion(q);
   if (state.store !== store) return;
   if (!old) {
-    const continuing = state.tab === "practice";
+    const continuing = state.tab === "practice" && !unitQueue;
     if (continuing) rememberDraft();
     const previous = state.resumePractice
       ? state.store.privateValue("practice", null)
       : null;
-    const from = continuing
-      ? state.practice.from
-      : previous
-        ? previous.from
-        : state.tab;
+    const from =
+      state.tab === "practice"
+        ? state.practice.from
+        : previous
+          ? previous.from
+          : state.tab;
     const queue = continuing
       ? state.practice.queue
       : previous
@@ -971,7 +993,7 @@ async function solve(key, old = null, unitQueue = null) {
                 ? [key]
                 : exerciseContext().rows.map(({ q }) => keyOf(q))));
     const completed =
-      !continuing && !previous && from === "today"
+      !continuing && !unitQueue && !previous && from === "today"
         ? new Set(
             activeAttempts(state.store.data.attempts)
               .filter((a) => jstDay(new Date(a.attempted_at)) === jstDay())
@@ -1103,6 +1125,15 @@ function nextPracticeKey(p) {
   );
 }
 
+function missedPracticeKeys(p) {
+  const missed = new Set(
+    activeAttempts(state.store.data.attempts)
+      .filter(isPracticeMistake)
+      .map(({ id }) => id),
+  );
+  return p.queue.filter((key) => missed.has(p.results.get(key)));
+}
+
 function practiceScreen() {
   const p = state.practice;
   const current = keyOf(p.q);
@@ -1131,7 +1162,8 @@ function practiceScreen() {
     const ungraded = results.filter(
       ({ attempt }) => attempt.score === null,
     ).length;
-    content = `<h2>今回の結果</h2><p>正解 ${correct} / ${results.length - ungraded}問${ungraded ? ` ・ 未採点 ${ungraded}問` : ""}</p>${results.map(({ attempt, q, number }) => practiceResultDetails(q, attempt, `問${number}`)).join("")}`;
+    const missed = missedPracticeKeys(p).length;
+    content = `<h2>今回の結果</h2><p>正解 ${correct} / ${results.length - ungraded}問${ungraded ? ` ・ 未採点 ${ungraded}問` : ""}</p>${missed ? `<div class="actions"><button class="primary" data-action="practice-retry-set">間違えた問題を解き直す（${missed}問）</button></div>` : ""}${results.map(({ attempt, q, number }) => practiceResultDetails(q, attempt, `問${number}`)).join("")}`;
   } else if (result) {
     const outcome =
       result.score === null
@@ -1490,6 +1522,10 @@ document.addEventListener("click", async (event) => {
       notice("暗記シートを登録しました。");
     } else if (action === "library-solve") {
       await startLibraryExercise(button.dataset.material);
+    } else if (action === "library-mistakes") {
+      state.practiceMode =
+        state.practiceMode === "mistakes" ? "all" : "mistakes";
+      await renderLibraryFocus('[data-action="library-mistakes"]');
     } else if (action === "worksheet-update") {
       await selectCatalogWorksheet(button.dataset.key);
       await render();
@@ -1587,6 +1623,9 @@ document.addEventListener("click", async (event) => {
     } else if (action === "practice-next") {
       const next = nextPracticeKey(state.practice);
       if (next) await solve(next);
+    } else if (action === "practice-retry-set") {
+      const queue = missedPracticeKeys(state.practice);
+      if (queue.length) await solve(queue[0], null, queue);
     } else if (action === "practice-summary") {
       state.practice.summary = true;
       persistPractice(state.practice);
@@ -2045,14 +2084,21 @@ document.addEventListener("submit", async (event) => {
       notice("記録をこの端末に復元しました。");
       return;
     }
-    if (form.id === "memory-threshold") {
+    if (form.id === "memory-threshold" || form.id === "practice-threshold") {
       const minimum = Number(data.get("minimum"));
       if (!Number.isSafeInteger(minimum) || minimum < 1)
         throw new Error("間違い回数は1以上の整数で入力してください。");
-      state.minimumMistakes = minimum;
-      resetMemory();
+      const memory = form.id === "memory-threshold";
+      if (memory) {
+        state.minimumMistakes = minimum;
+        resetMemory();
+      } else {
+        state.practiceMinimumMistakes = minimum;
+      }
       await render();
-      document.getElementById("memory-minimum")?.focus({ preventScroll: true });
+      document
+        .getElementById(memory ? "memory-minimum" : "practice-minimum")
+        ?.focus({ preventScroll: true });
       return;
     }
     if (form.id === "memory-paper") {

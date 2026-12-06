@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { validateQuestions } from "../src/core.js";
 import { objectiveAnswer, practiceChoices } from "../src/practice.js";
+import { navigate } from "./navigation.js";
 
 const id = "GEO-WINNING-COMPASS-MEMORY-20261206";
 const pack = JSON.parse(
@@ -251,6 +252,10 @@ for (const width of [390, 1440]) {
     ).toBeVisible();
     await page.getByRole("button", { name: "次の問題へ" }).click();
     await expect(page.getByRole("radio")).toHaveCount(4);
+    const missedPrompt = await page
+      .locator(".practice-sheet .problem")
+      .last()
+      .innerText();
     await page.getByRole("radio").first().check();
     await page.getByRole("button", { name: "回答する" }).click();
     await expect(page.locator(".practice-verdict")).toContainText("不正解");
@@ -276,6 +281,20 @@ for (const width of [390, 1440]) {
     await expect(
       page.getByRole("button", { name: "この問題を覚える" }),
     ).toHaveCount(0);
+    await page.getByRole("button", { name: "演習結果へ" }).click();
+    await page
+      .getByRole("button", { name: "間違えた問題を解き直す（1問）" })
+      .click();
+    await expect(
+      page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),
+    ).toHaveCount(1);
+    await expect(page.locator(".practice-sheet .problem").last()).toHaveText(
+      missedPrompt,
+    );
+    await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
+    await page.getByRole("radio").first().check();
+    await page.getByRole("button", { name: "回答する" }).click();
+    await expect(page.locator(".practice-verdict")).toContainText("不正解");
     await page.getByRole("button", { name: "一覧に戻る" }).click();
     await expect(page.locator("#memory-sheet")).toHaveValue(id);
     await expect(page.locator(".recall-unit-head h3")).toHaveText(
@@ -284,6 +303,27 @@ for (const width of [390, 1440]) {
     await expect(
       page.locator('.memory-card [data-memory-key*="-E"]'),
     ).toHaveCount(0);
+    await navigate(page, "教科別の演習");
+    await page
+      .getByRole("button", { name: "間違えた問題", exact: true })
+      .click();
+    await expect(page.locator(".question-row")).toHaveCount(1);
+    await expect(page.locator(".question-row")).toContainText(
+      "誤答・部分点 2回",
+    );
+    const practiceMinimum = page.getByRole("spinbutton", {
+      name: "間違い回数",
+    });
+    await practiceMinimum.fill("3");
+    await practiceMinimum.press("Enter");
+    await expect(page.locator(".question-row")).toHaveCount(0);
+    await practiceMinimum.fill("2");
+    await practiceMinimum.press("Enter");
+    await expect(page.locator(".question-row")).toHaveCount(1);
+    await page.getByRole("button", { name: "このセットを解き直す" }).click();
+    await expect(page.locator(".practice-sheet .problem").last()).toHaveText(
+      missedPrompt,
+    );
   });
 }
 
