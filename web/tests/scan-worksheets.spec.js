@@ -9,10 +9,12 @@ const catalog = read("../src/worksheet-catalog.json");
 const layouts = read("../src/worksheet-layouts.json");
 const scramble = "LE2-SCRAMBLE-MEMORY-20261206";
 const koumon = "KOBUN-KOUMON-MEMORY-20261206";
+const shimensoka = "KOBUN-SHIMENSOKA-MEMORY-20261207";
 
 for (const { id, blanks, drills, units } of [
   { id: scramble, blanks: 140, drills: 140, units: 7 },
   { id: koumon, blanks: 72, drills: 0, units: 3 },
+  { id: shimensoka, blanks: 51, drills: 0, units: 4 },
 ]) {
   test(`${id} connects every scanned item to the published sheet`, () => {
     const entry = catalog.find((row) => row.id === id);
@@ -155,6 +157,39 @@ for (const width of [390, 1440]) {
     await page.getByText("解答一覧", { exact: true }).click();
     await expect(page.locator(".recall-answer-key")).toContainText(
       "小人の言有りて",
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
+
+  test(`Shimensoka renders the scanned sections and records recall at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/?worksheet=${shimensoka}`);
+    await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await expect(page.getByLabel("暗記ワークシート")).toHaveValue(shimensoka);
+
+    const pin = page.locator(".memory-card .sticky-answer").first();
+    await expect(pin).toHaveAttribute("aria-expanded", "false");
+    await pin.click();
+    await expect(pin).toHaveAttribute("aria-expanded", "true");
+    await expect(pin.locator(".recall-slot")).toContainText("陣");
+    await page.getByRole("button", { name: "間違えた ＋1" }).click();
+    await page.reload();
+    await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await expect(pin.locator(".memory-count")).toHaveText("1");
+
+    const next = page.getByRole("button", { name: "次の範囲" });
+    for (let index = 0; index < 3; index++) await next.click();
+    await expect(page.locator(".recall-unit-head h3")).toContainText(
+      "項王自刎",
+    );
+    await page.getByText("解答一覧", { exact: true }).click();
+    await expect(page.locator(".recall-answer-key li")).toHaveCount(6);
+    await expect(page.locator(".recall-answer-key li").last()).toContainText(
+      "故人",
     );
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
