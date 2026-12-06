@@ -28,6 +28,42 @@ export async function loadCatalogWorksheet(id) {
   return { entry, questions, sheet };
 }
 
+// Version 4 changes only explanations. Earlier attempts keep their original question keys.
+const winningSheetId = "GEO-WINNING-COMPASS-MEMORY-20261206";
+const winningExplanations = new Map();
+let winningRequest;
+
+export async function preparePracticeExplanation(question) {
+  if (
+    question.version !== 3 ||
+    !/^GEO-WINNING-20261206-E\d{2}$/.test(question.id)
+  )
+    return;
+  winningRequest ??= loadCatalogWorksheet(winningSheetId)
+    .then(({ questions }) => {
+      for (const candidate of questions)
+        if (candidate.version === 4 && candidate.status === "verified")
+          winningExplanations.set(candidate.id, candidate);
+    })
+    .catch(() => {
+      winningRequest = undefined;
+    });
+  await winningRequest;
+}
+
+export function practiceExplanationText(question) {
+  const revision = winningExplanations.get(question.id);
+  if (
+    question.version === 3 &&
+    revision?.prompt === question.prompt &&
+    revision.answer === question.answer &&
+    revision.source_id === question.source_id &&
+    revision.source_question === question.source_question
+  )
+    return revision.explanation;
+  return question.explanation;
+}
+
 export async function openCatalogWorksheet(store, id) {
   const entry = entries.find((candidate) => candidate.id === id);
   if (!entry) throw new Error("公開ワークシートが見つかりません。");

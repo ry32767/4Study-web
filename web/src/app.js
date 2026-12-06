@@ -11,6 +11,8 @@ import { prepareTests } from "./test-import.js";
 import {
   loadCatalogWorksheet,
   openCatalogWorksheet,
+  practiceExplanationText,
+  preparePracticeExplanation,
   worksheetCatalog,
 } from "./worksheet-catalog.js";
 import worksheetLayouts from "./worksheet-layouts.json";
@@ -824,6 +826,9 @@ async function solve(key, old = null, unitQueue = null) {
     (q) => keyOf(q) === key && q.status === "verified",
   );
   if (!q) throw new Error("確認済みの問題が見つかりません。");
+  const store = state.store;
+  await preparePracticeExplanation(q);
+  if (state.store !== store) return;
   if (!old) {
     const continuing = state.tab === "practice";
     if (continuing) rememberDraft();
@@ -960,7 +965,7 @@ function attemptForm(q, old = null) {
 
 function practiceExplanation(q, attempt = null) {
   const answer = objectiveAnswer(q)?.label ?? q.answer;
-  return `<div class="answer-block">${attempt ? `<h3>自分の回答</h3><p class="prose">${esc(attempt.response || "回答メモなし")}</p>` : ""}<h3>解答</h3><p class="answer prose">${esc(answer)}</p><h3>解答解説・考え方</h3><p class="prose">${esc(q.explanation || "解説は未登録です。")}</p><p class="source">出典 ${esc(q.source_label)} / ${esc(q.source_page)}ページ / 問${esc(q.source_question || "未登録")}<br>原本ID ${esc(q.source_id)} ・ 分析ID ${esc(q.analysis_id)} ・ 弱点ID ${esc(q.weakness_id)}</p></div>`;
+  return `<div class="answer-block">${attempt ? `<h3>自分の回答</h3><p class="prose">${esc(attempt.response || "回答メモなし")}</p>` : ""}<h3>解答</h3><p class="answer prose">${esc(answer)}</p><h3>解答解説・考え方</h3><p class="prose">${esc(practiceExplanationText(q) || "解説は未登録です。")}</p><p class="source">出典 ${esc(q.source_label)} / ${esc(q.source_page)}ページ / 問${esc(q.source_question || "未登録")}<br>原本ID ${esc(q.source_id)} ・ 分析ID ${esc(q.analysis_id)} ・ 弱点ID ${esc(q.weakness_id)}</p></div>`;
 }
 
 function practiceResultLabel(a) {

@@ -151,3 +151,62 @@ for (const width of [390, 1440]) {
     await expect(third.locator(".study-crop img")).toHaveCount(2);
   });
 }
+
+test("a resumed version 3 exercise keeps its answer and displays the expanded explanation", async ({
+  page,
+}) => {
+  const previousPack = JSON.parse(
+    readFileSync(
+      new URL(
+        `../public/study/worksheets/${id.toLowerCase()}-3.json`,
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const questions = previousPack.questions.filter(
+    (q) => q.answer_format === "short",
+  );
+  await page.addInitScript(
+    ({ questions }) => {
+      const prefix = "four-study:v1:local:00000000-0000-4000-8000-000000000000";
+      const [first] = questions;
+      const attempt = {
+        id: "winning-v3-attempt",
+        question_id: first.id,
+        question_version: first.version,
+        response: first.answer,
+        score: 1,
+        max_points: 1,
+        attempted_at: "2026-12-06T02:00:00.000Z",
+      };
+      const queue = questions.map((q) => `${q.id}@${q.version}`);
+      localStorage.setItem(
+        `${prefix}:demo`,
+        JSON.stringify({ questions, attempts: [attempt] }),
+      );
+      localStorage.setItem(
+        `${prefix}:practice`,
+        JSON.stringify({
+          key: queue[1],
+          from: "subjects",
+          queue,
+          drafts: [],
+          results: [[queue[0], attempt.id]],
+          last: queue[0],
+        }),
+      );
+    },
+    { questions },
+  );
+
+  await page.goto("/?view=practice");
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  await expect(page.getByText(/2 \/ 29問/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "1 記録済み" })).toBeVisible();
+  await expect(page.getByText(/第3版/)).toBeVisible();
+  const feedback = page.locator(".practice-feedback");
+  await feedback.locator(":scope > summary").click();
+  await expect(feedback.getByText(/地図の凡例を見ると/)).toBeVisible();
+  await expect(feedback.getByText(/チャパティ/)).toBeVisible();
+});
