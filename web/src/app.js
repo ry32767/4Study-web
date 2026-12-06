@@ -40,6 +40,7 @@ import "./library.css";
 import "./worksheet.css";
 import { Store, client, localEnabled } from "./store.js";
 import { safeStudyImage } from "./core.js";
+import { cropFigure } from "./study-figures.js";
 import { samples } from "./sample.js";
 import { SCHOOL, schoolGroup, schoolSummary, validateTest } from "./school.js";
 import { analysisView, testsView, testDialog, testTrend } from "./school-ui.js";
@@ -1042,9 +1043,8 @@ function practiceContext(q, reviewing = false) {
   const cropped =
     figure && context?.crops?.length
       ? context.crops
-          .map(
-            (crop) =>
-              `<div class="study-crop" style="--crop-aspect:${crop.aspect};--src-scale:${10000 / crop.width}%;--src-left:${(-100 * crop.x) / crop.width}%;--src-top:${(-100 * crop.y) / crop.height}%"><img src="${esc(context.figure)}" alt="${esc(context.alt || "原本の図表")}"></div>`,
+          .map((crop) =>
+            cropFigure(context.figure, crop, context.alt || "原本の図表", esc),
           )
           .join("")
       : "";

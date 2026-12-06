@@ -1,5 +1,6 @@
 import layouts from "./worksheet-layouts.json";
 import { keyOf } from "./core.js";
+import { cropFigure } from "./study-figures.js";
 import { latestRecords } from "./planner.js";
 import {
   activeSessionEvent,
@@ -190,10 +191,8 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   }
 
   function image(figure) {
-    if (figure.crop) {
-      const crop = figure.crop;
-      return `<div class="study-crop" style="--crop-aspect:${crop.aspect};--src-scale:${10000 / crop.width}%;--src-left:${(-100 * crop.x) / crop.width}%;--src-top:${(-100 * crop.y) / crop.height}%"><img loading="lazy" src="${esc(figure.src)}" alt="${esc(figure.alt || "図表")}"></div>`;
-    }
+    if (figure.crop)
+      return cropFigure(figure.src, figure.crop, figure.alt || "図表", esc);
     const size = hasFigureSize(figure)
       ? ` width="${figure.width}" height="${figure.height}"`
       : "";

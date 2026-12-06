@@ -1568,8 +1568,8 @@ body:has(.memory-record) #notice {
   border: 1px solid var(--border);
   margin-block: 10px;
 }
-.shared-context .study-crop img,
-.recall-schematics .study-crop img {
+.shared-context .study-crop:not(.study-crop-file) img,
+.recall-schematics .study-crop:not(.study-crop-file) img {
   position: absolute;
   width: var(--src-scale);
   max-width: none;
@@ -1577,6 +1577,17 @@ body:has(.memory-record) #notice {
   height: auto;
   left: var(--src-left);
   top: var(--src-top);
+}
+.study-crop-file img {
+  display: block;
+  width: 100%;
+  max-height: none;
+  height: auto;
+}
+.study-crop-open {
+  display: inline-block;
+  padding-block: 6px;
+  font-size: 0.875rem;
 }
 .trend-legend {
   display: flex;

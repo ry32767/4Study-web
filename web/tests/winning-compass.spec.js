@@ -161,6 +161,13 @@ for (const width of [390, 1440]) {
       .locator(".recall-block")
       .filter({ has: page.getByRole("heading", { name: "集約度" }) });
     await expect(intensity.locator("img")).toBeVisible();
+    await expect
+      .poll(() => intensity.locator("img").evaluate((img) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    const zoom = intensity.getByRole("link", { name: "図を拡大" });
+    const zoomHref = await zoom.getAttribute("href");
+    expect(zoomHref).toMatch(/\.jpeg$/);
+    await expect(intensity.locator("img")).toHaveAttribute("src", zoomHref);
     await expect(intensity.locator(".sticky-answer")).toHaveCount(2);
 
     await page.getByRole("button", { name: "復習を終える" }).click();
@@ -201,6 +208,17 @@ for (const width of [390, 1440]) {
     await expect(page.locator(".shared-context .study-crop")).toHaveCount(2);
     const image = page.locator(".shared-context .study-crop img").first();
     await expect(image).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "図を拡大", exact: true }),
+    ).toHaveCount(2);
+    expect(
+      await image.evaluate((img) => img.getBoundingClientRect().width),
+    ).toBeLessThan(width);
+    const cropSrc = await image.getAttribute("src");
+    const original = await page
+      .getByRole("link", { name: "原本画像を拡大して開く" })
+      .getAttribute("href");
+    expect(cropSrc).not.toBe(`/${original}`);
     await expect
       .poll(() => image.evaluate((el) => el.naturalWidth))
       .toBeGreaterThan(0);
