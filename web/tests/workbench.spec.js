@@ -658,3 +658,33 @@ test("a published worksheet can be added from Remember and keeps its recall hist
   await navigate(page, "暗記シート");
   await expect(picker).toHaveValue(id);
 });
+
+test("reviewing a missed chart shows the matching figure and related prompts", async ({
+  page,
+}) => {
+  await page.goto("/?worksheet=GEO-AGRI-MEMORY-20261205");
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  await page
+    .getByRole("button", { name: "紙の結果を記録", exact: true })
+    .click();
+  await page.getByLabel(/シート番号/).fill("292");
+  await page.getByRole("button", { name: "まとめて記録" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "閉じる" })
+    .click();
+  await page.getByRole("button", { name: "間違えた箇所のある範囲" }).click();
+  await expect(
+    page.getByRole("heading", { name: "4地点の雨温図" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "南アジアの1月と7月" }),
+  ).toHaveCount(0);
+  const chart = page.locator(".recall-reading-item");
+  await expect(
+    chart.getByRole("img", { name: /^4地点の雨温図/ }),
+  ).toBeVisible();
+  await expect(chart).toContainText("気候区分も左から順に答える");
+  await expect(chart.getByText(/月降水量の棒に729.3 mm/)).toBeVisible();
+  await expect(chart.locator('[data-number="293"]')).toBeVisible();
+});

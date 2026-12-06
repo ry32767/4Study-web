@@ -124,6 +124,45 @@ for (const width of [390, 1440]) {
     await first.click();
     await expect(first).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByText(/年降水量が/).first()).toBeVisible();
+    await page.getByRole("button", { name: "間違えた ＋1" }).click();
+    await page.getByRole("button", { name: "間違えた箇所のある範囲" }).click();
+    const climate = page
+      .locator(".recall-block")
+      .filter({ has: page.getByRole("heading", { name: "気温・降水量" }) });
+    await expect(climate).toContainText("耕地の限界はおよそ最暖月");
+    await expect(climate.locator(".sticky-answer")).toHaveCount(3);
+    await expect(climate.locator(".memory-count")).toHaveText("1");
+    await expect(page.getByRole("heading", { name: "地形と技術" })).toHaveCount(
+      0,
+    );
+    await page.getByRole("button", { name: "付箋をすべてはがす" }).click();
+    await expect(
+      climate.locator('.sticky-answer[aria-expanded="true"]'),
+    ).toHaveCount(3);
+    await page.getByRole("button", { name: "付箋をすべて戻す" }).click();
+    await expect(
+      climate.locator('.sticky-answer[aria-expanded="false"]'),
+    ).toHaveCount(3);
+    const second = climate.locator('[data-number="2"]');
+    await second.click();
+    await page.getByRole("button", { name: "間違えた ＋1" }).click();
+    await expect(climate.locator(".memory-count")).toHaveCount(2);
+
+    await page
+      .getByRole("button", { name: "紙の結果を記録", exact: true })
+      .click();
+    await page.getByLabel(/シート番号/).fill("06");
+    await page.getByRole("button", { name: "まとめて記録" }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "閉じる" })
+      .click();
+    const intensity = page
+      .locator(".recall-block")
+      .filter({ has: page.getByRole("heading", { name: "集約度" }) });
+    await expect(intensity.locator("img")).toBeVisible();
+    await expect(intensity.locator(".sticky-answer")).toHaveCount(2);
+    await page.getByRole("button", { name: "シート全体" }).click();
     await page.getByRole("button", { name: /この単元の演習を解く/ }).click();
     await expect(
       page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),

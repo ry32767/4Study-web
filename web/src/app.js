@@ -28,7 +28,9 @@ import {
   updateLibrarySelection,
 } from "./library.js";
 import {
+  markedMemoryUnits,
   memoryScope,
+  memoryUnitItems,
   memoryView,
   memoryUnits,
   unitPracticeKeys,
@@ -1644,19 +1646,15 @@ document.addEventListener("click", async (event) => {
       ].includes(action)
     ) {
       const sheet = sheetData(state.store.data, state);
-      const activeUnit = memoryScope(memoryUnits(sheet), state.memoryUnit);
+      const units = memoryUnits(sheet);
       const items = state.onlyMarked
-        ? sheet.visible
-            .flatMap((section) => section.items)
-            .filter(
-              (item) =>
-                mistakeCount(
-                  state.store.data.recall_events,
-                  item.q,
-                  item.b.id,
-                ) > 0,
-            )
-        : (activeUnit?.panes.flatMap((section) => section.items) ?? []);
+        ? markedMemoryUnits(
+            units,
+            (item) =>
+              mistakeCount(state.store.data.recall_events, item.q, item.b.id) >
+              0,
+          ).flatMap(memoryUnitItems)
+        : memoryUnitItems(memoryScope(units, state.memoryUnit));
       let focusNumber = state.memoryActive;
       if (action === "hide-answers") {
         for (const item of items) state.memoryOpen.delete(String(item.number));

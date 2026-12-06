@@ -42,6 +42,47 @@ export function memoryScope(units, index) {
   return units.find((unit) => unit.index === index) ?? units[0];
 }
 
+export function memoryUnitItems(unit) {
+  return unit?.reviewItems ?? unit?.panes.flatMap((pane) => pane.items) ?? [];
+}
+
+export function markedMemoryUnits(units, isMarked) {
+  return units.flatMap((unit) => {
+    const items = memoryUnitItems(unit);
+    const missed = new Set(items.filter(isMarked).map((item) => item.number));
+    if (!missed.size) return [];
+    if (!unit.lines) return [unit];
+
+    const numbers = new Set();
+    const includesMistake = (parts) => {
+      if (!parts.some((number) => missed.has(number))) return false;
+      for (const part of parts) if (typeof part === "number") numbers.add(part);
+      return true;
+    };
+    // Keep the original indexes so reading figures and disclosure keys still match.
+    const lines = unit.lines.map((line) =>
+      includesMistake(line.parts) ? line : null,
+    );
+    const reading = unit.reading.map((exercise) =>
+      includesMistake([
+        ...exercise.numbers,
+        ...exercise.rows.map(([, number]) => number),
+        ...(exercise.followup?.blanks ?? []),
+      ])
+        ? exercise
+        : null,
+    );
+    return [
+      {
+        ...unit,
+        lines,
+        reading,
+        reviewItems: items.filter((item) => numbers.has(item.number)),
+      },
+    ];
+  });
+}
+
 export function unitPracticeKeys(unit, questions) {
   if (!unit?.drills?.length) return [];
   const available = new Set(
@@ -84,7 +125,6 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   if (!sheet) return picker;
 
   const ordered = (items) => [...items].sort((a, b) => a.number - b.number);
-  const itemsFor = (unit) => unit.panes.flatMap((section) => section.items);
   const full = sheet.sections.flatMap((s) => s.items);
   const worksheetBlanks = sheet.sections.reduce(
     (sum, section) => sum + (section.supplemental ? 0 : section.items.length),
@@ -103,6 +143,12 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   ).length;
   const units = memoryUnits(sheetView);
   const selected = memoryScope(units, state.memoryUnit);
+  const reviewUnits = state.onlyMarked
+    ? markedMemoryUnits(units, (item) => marked.get(item.number) > 0)
+    : [];
+  const scope = state.onlyMarked
+    ? reviewUnits.flatMap(memoryUnitItems)
+    : memoryUnitItems(selected);
   const markedThisSession = full.filter((item) =>
     activeSessionEvent(
       data.recall_events,
@@ -111,7 +157,9 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       item.b.id,
     ),
   ).length;
-  const active = items.get(Number(state.memoryActive));
+  const active = scope.find(
+    (item) => item.number === Number(state.memoryActive),
+  );
   const recorded =
     active &&
     activeSessionEvent(
@@ -164,7 +212,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
 
   function answerKey(unit) {
     return `<details class="recall-answer-key" data-disclosure="answers-${unit.index}"><summary>解答一覧</summary><ul>${ordered(
-      itemsFor(unit),
+      memoryUnitItems(unit),
     )
       .map(
         (item) =>
@@ -177,13 +225,26 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
     const readingPane = unit.panes.at(-1);
     const images = readingPane.figures;
     const lines = unit.lines
-      .map(
-        (line, i) =>
-          `<section class="recall-block"><h4>${esc(line.title)}</h4><p class="recall-prose">${line.parts.map((part) => (typeof part === "number" ? sticker(items.get(part)) : esc(part))).join("")}</p>${line.figures.length ? `<details class="recall-disclosure" data-disclosure="figures-${unit.index}-${i}"><summary>図を見る</summary><div class="recall-schematics">${line.figures.map((figure) => `<figure>${image(figure)}</figure>`).join("")}</div></details>` : ""}</section>`,
-      )
+      .map((line, index) => {
+        if (!line) return "";
+        const prose = line.parts
+          .map((part) =>
+            typeof part === "number" ? sticker(items.get(part)) : esc(part),
+          )
+          .join("");
+        const pictures = line.figures.length
+          ? `<div class="recall-schematics">${line.figures.map((figure) => `<figure>${image(figure)}</figure>`).join("")}</div>`
+          : "";
+        const figures =
+          pictures && !state.onlyMarked
+            ? `<details class="recall-disclosure" data-disclosure="figures-${unit.index}-${index}"><summary>図を見る</summary>${pictures}</details>`
+            : pictures;
+        return `<section class="recall-block"><h4>${esc(line.title)}</h4><p class="recall-prose">${prose}</p>${figures}</section>`;
+      })
       .join("");
     const reading = unit.reading
       .map((exercise, index) => {
+        if (!exercise) return "";
         const figure = images[index];
         const pins = exercise.numbers.map((n) => items.get(n));
         const prompts = exercise.rows
@@ -194,16 +255,16 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
           .join("");
         const suffix = `${unit.index}-${index}`;
         const key = `<details class="recall-disclosure" data-disclosure="key-${suffix}"><summary>答え入りの図を見る</summary><figure class="recall-artwork"><div class="memory-figure recall-image-key">${image(figure)}${pins.map((item) => `<span class="recall-picture-answer" style="--x:${item.x}%;--y:${item.y}%;--pin-width:${item.width}%;--pin-height:${item.height}%">${esc(item.b.answer)}</span>`).join("")}</div></figure></details>`;
-        return `<article class="recall-block recall-reading-item"><h5>${esc(figure.title)}</h5><p class="recall-instruction">${esc(exercise.instruction || "図の手がかりから、番号の語句を答える。")}</p>${artwork(figure, pins, suffix, true)}${exercise.followup ? `<p class="recall-instruction">${esc(exercise.followup.instruction)}</p><p class="recall-prose">${exercise.followup.blanks.map((n, i) => `<span class="recall-climate">${i + 1}番目 ${sticker(items.get(n))}</span>`).join("")}</p>` : ""}${key}${exercise.fold_rows ? `<details class="recall-disclosure" data-disclosure="read-${suffix}"><summary>${esc(exercise.fold_rows)}</summary>${prompts}</details>` : prompts}</article>`;
+        return `<article class="recall-block recall-reading-item"><h5>${esc(figure.title)}</h5><p class="recall-instruction">${esc(exercise.instruction || "図の手がかりから、番号の語句を答える。")}</p>${artwork(figure, pins, suffix, true)}${exercise.followup ? `<p class="recall-instruction">${esc(exercise.followup.instruction)}</p><p class="recall-prose">${exercise.followup.blanks.map((n, i) => `<span class="recall-climate">${i + 1}番目 ${sticker(items.get(n))}</span>`).join("")}</p>` : ""}${key}${exercise.fold_rows && !state.onlyMarked ? `<details class="recall-disclosure" data-disclosure="read-${suffix}"><summary>${esc(exercise.fold_rows)}</summary>${prompts}</details>` : prompts}</article>`;
       })
       .join("");
-    const practice = readingPane.practice;
+    const practice = !state.onlyMarked && readingPane.practice;
     return `${lines}${reading ? `<section id="memory-reading" class="recall-reading"><h4>図表の読み取り</h4>${reading}</section>` : ""}${practice ? `<section class="recall-block"><h4>${esc(unit.practiceTitle || "1文で説明")}</h4><p class="recall-prose">${esc(practice.prompt)}</p><details class="recall-disclosure" data-disclosure="explain-${unit.index}"><summary>解答例</summary><p>${esc(practice.answer)}</p></details></section>` : ""}${answerKey(unit)}`;
   }
 
   function regular(unit) {
     const figures = unit.panes[0].figures ?? [];
-    const source = itemsFor(unit);
+    const source = memoryUnitItems(unit);
     const onFigure = (item) =>
       item.x != null &&
       item.y != null &&
@@ -218,7 +279,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
         const pins = source.filter(
           (item) => onFigure(item) && (item.figureIndex ?? 0) === index,
         );
-        return pins.length
+        return figure && (pins.length || state.onlyMarked)
           ? artwork(
               figure,
               pins,
@@ -233,20 +294,10 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       )}${Array.from(lines.values(), (line) => `<div class="recall-line"><p class="recall-prose">${line.map((item) => `${esc(item.b.before)}${sticker(item)}${esc(item.b.after)}`).join("")}</p></div>`).join("")}${answerKey(unit)}`;
   }
 
-  function mistakeReview(unit) {
-    return ordered(itemsFor(unit))
-      .filter((item) => marked.get(item.number))
-      .map(
-        (item) =>
-          `<div class="recall-line"><p class="recall-prose">${esc(item.b.before)}${sticker(item)}${esc(item.b.after)}</p></div>`,
-      )
-      .join("");
-  }
-
   const authorUnits = units.filter((unit) => !unit.supplemental);
   const extraUnits = units.filter((unit) => unit.supplemental);
   const unitButton = (unit) =>
-    `<button type="button" data-action="memory-unit" data-unit="${unit.index}" ${unit === selected ? 'aria-current="true"' : ""}><span>${esc(unit.name)}</span><small>${itemsFor(unit).length}空欄</small></button>`;
+    `<button type="button" data-action="memory-unit" data-unit="${unit.index}" ${unit === selected ? 'aria-current="true"' : ""}><span>${esc(unit.name)}</span><small>${memoryUnitItems(unit).length}空欄</small></button>`;
   const unitOption = (unit) =>
     `<option value="${unit.index}" ${unit === selected ? "selected" : ""}>${esc(unit.name)}</option>`;
   const coverage =
@@ -254,7 +305,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       ? `<details class="recall-coverage" data-disclosure="coverage-${selected.index}"><summary>この単元の${esc(selected.coverageLabel || "スライド")}対応表</summary><table><thead><tr><th>${esc(selected.coverageLabel || "スライド")}</th><th>関連する問題</th></tr></thead><tbody>${selected.coverage.map(([page, numbers]) => `<tr><th scope="row">${page}</th><td>${numbers.length ? numbers.map((n) => `<a href="#recall-q-${n}">${numberText(n)}</a>`).join("　") : "目次・進行"}</td></tr>`).join("")}</tbody></table></details>`
       : "";
   const unitHeading = (unit) =>
-    `<div class="recall-unit-head"><h3 tabindex="-1">${esc(unit.name)}</h3><span>${itemsFor(unit).length}空欄</span></div>`;
+    `<div class="recall-unit-head"><h3 tabindex="-1">${esc(unit.name)}</h3><span>${memoryUnitItems(unit).length}空欄</span></div>`;
   const sequence = selected?.supplemental ? extraUnits : authorUnits;
   const unitPosition = sequence.indexOf(selected);
   const previous = sequence[unitPosition - 1];
@@ -272,20 +323,15 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
     ? `<p class="recall-jump"><button type="button" data-action="memory-practice">この単元の演習を解く（${practiceKeys.length}問）</button></p>`
     : "";
   const content = state.onlyMarked
-    ? units
+    ? reviewUnits
         .map(
           (unit) =>
-            `<section class="memory-card" id="memory-range-${unit.index}">${unitHeading(unit)}${mistakeReview(unit)}</section>`,
+            `<section class="memory-card" id="memory-range-${unit.index}">${unitHeading(unit)}${unit.lines ? authored(unit) : regular(unit)}</section>`,
         )
         .join("") || "<p>間違いを記録した箇所はありません。</p>"
     : selected
       ? `<section class="memory-card" id="memory-range-${selected.index}">${unitHeading(selected)}${practiceButton}${selected.reading?.length ? '<p class="recall-jump"><a href="#memory-reading">図表の読み取りへ</a></p>' : ""}${selected.lines ? authored(selected) : regular(selected)}${rangeNavigation}</section>`
       : "";
-  const scope = state.onlyMarked
-    ? units.flatMap(itemsFor).filter((item) => marked.get(item.number))
-    : selected
-      ? itemsFor(selected)
-      : [];
   const shown =
     scope.length > 0 &&
     scope.every((item) => state.memoryOpen.has(String(item.number)));
