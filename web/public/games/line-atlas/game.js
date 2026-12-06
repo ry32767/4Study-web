@@ -25,7 +25,7 @@
     } catch {}
   };
   let sound = records.sound === true;
-  let context;
+  const effect = $("game-audio");
   let tour = [],
     position = 0,
     practice = null;
@@ -92,36 +92,10 @@
     practice = null;
   }
 
-  function playTone(value) {
-    if (!sound || !context || context.state !== "running") return;
-    const start = context.currentTime;
-    const notes = atlasRankFor(value).notes;
-    notes.forEach((hz, i) => {
-      const osc = context.createOscillator(),
-        gain = context.createGain();
-      const time =
-        start + i * 0.1 + (value === 100 && i === notes.length - 1 ? 0.12 : 0);
-      osc.type = "triangle";
-      osc.frequency.value = hz;
-      gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.exponentialRampToValueAtTime(0.065, time + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.18);
-      osc.connect(gain).connect(context.destination);
-      osc.onended = () => {
-        osc.disconnect();
-        gain.disconnect();
-      };
-      osc.start(time);
-      osc.stop(time + 0.19);
-    });
-  }
-
-  function unlockSound() {
+  function playEffect(clip) {
     if (!sound) return;
-    try {
-      context ||= new AudioContext();
-      if (context.state === "suspended") context.resume().catch(() => {});
-    } catch {}
+    effect.src = "audio/" + clip + ".wav";
+    effect.play().catch(() => {});
   }
 
   function updateSound() {
@@ -293,7 +267,6 @@
     ev.preventDefault();
     pointer = ev.pointerId;
     ink.setPointerCapture(pointer);
-    unlockSound();
     active().stroke = [];
     livePath = "";
     readMoves(ev);
@@ -337,7 +310,7 @@
       );
     save();
     render();
-    playTone(r.result);
+    playEffect(atlasRankFor(r.result).clip);
     showAtlasAward({
       value: r.result,
       subject: r.q.name,
@@ -360,6 +333,7 @@
     Math.round(tour.reduce((sum, r) => sum + r.result, 0) / tour.length);
   const setFocus = () => $("challenge").focus({ preventScroll: true });
   function startView() {
+    effect.pause();
     render();
     setFocus();
     if ($("challenge").getBoundingClientRect().top < 0)
@@ -484,7 +458,7 @@
   $("credits").onclick = () =>
     show(
       "地図と採点について",
-      '<p>自分の線とお手本を、それぞれ長さに沿って96点に分け、対応する点のずれから精度を求めます。描く速さや方向は自由。途中で終わったり余分に往復したりすると、その分だけずれが大きくなります。</p><p>経緯線は指定の緯度・経度と比較します。概略線では地図幅の1.5%以内のずれを許容し、採点後に帯で表示します。帯はゲームの許容幅です。</p><p>白地図と日付変更線の区間は <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth 1:50m</a> を使用。南オーストラリア州のゴイダー線は <a href="https://location.sa.gov.au/LMS/Reports/ReportMetadata.aspx?p_no=1614" target="_blank" rel="noopener">州政府のGIS資料</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）の東部を簡略化しました。</p><p>等降水量線は <a href="https://doi.org/10.5676/DWD_GPCC/CLIM_M_V2022_050" target="_blank" rel="noopener">GPCC Climatology Version 2022（ドイツ気象局、0.5度格子）</a>の1991～2020年月降水量平年値を合計し、地域ごとの連続した区間を抽出・簡略化しました。</p><p>自己ベストと効果音の設定はこのブラウザに保存します。</p>',
+      '<p>自分の線とお手本を、それぞれ長さに沿って96点に分け、対応する点のずれから精度を求めます。描く速さや方向は自由。途中で終わったり余分に往復したりすると、その分だけずれが大きくなります。</p><p>経緯線は指定の緯度・経度と比較します。概略線では地図幅の1.5%以内のずれを許容し、採点後に帯で表示します。帯はゲームの許容幅です。</p><p>白地図と日付変更線の区間は <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth 1:50m</a> を使用。南オーストラリア州のゴイダー線は <a href="https://location.sa.gov.au/LMS/Reports/ReportMetadata.aspx?p_no=1614" target="_blank" rel="noopener">州政府のGIS資料</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）の東部を簡略化しました。</p><p>等降水量線は <a href="https://doi.org/10.5676/DWD_GPCC/CLIM_M_V2022_050" target="_blank" rel="noopener">GPCC Climatology Version 2022（ドイツ気象局、0.5度格子）</a>の1991～2020年月降水量平年値を合計し、地域ごとの連続した区間を抽出・簡略化しました。</p><p>効果音にはKenneyの「Interface Sounds」と「Music Jingles」（CC0）を使用しています。<a href="audio/CREDITS.txt" target="_blank" rel="noopener">使った音源と配布元を見る</a></p><p>自己ベストと効果音の設定はこのブラウザに保存します。</p>',
     );
   $("library-open").onclick = showLibrary;
   $("close-dialog").onclick = () => dialog.close();
@@ -509,7 +483,8 @@
     records.sound = sound;
     save();
     updateSound();
-    unlockSound();
+    if (sound) playEffect("switch");
+    else effect.pause();
   };
   newTour();
   const direct = byId.get(new URLSearchParams(location.search).get("line"));

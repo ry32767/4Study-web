@@ -5,7 +5,7 @@ globalThis.atlasRanks = [
     comment: "探検の第一歩！ お手本がどの陸地を通るか見つけよう。",
     metal: "#edba91",
     night: "#44314b",
-    notes: [349.23, 440, 523.25],
+    clip: "apprentice",
   },
   {
     min: 40,
@@ -13,7 +13,7 @@ globalThis.atlasRanks = [
     comment: "航路が見えてきた！ 両端の位置を確かめて、もう一筆。",
     metal: "#96e0cd",
     night: "#174b52",
-    notes: [392, 493.88, 587.33],
+    clip: "explorer",
   },
   {
     min: 60,
@@ -21,7 +21,7 @@ globalThis.atlasRanks = [
     comment: "大陸を渡る腕前！ 自分の線とお手本を重ねて見てみよう。",
     metal: "#a9cfff",
     night: "#213c72",
-    notes: [392, 493.88, 587.33, 659.25],
+    clip: "traveler",
   },
   {
     min: 75,
@@ -29,7 +29,7 @@ globalThis.atlasRanks = [
     comment: "見事な航路！ 目印をもうひとつ覚えたら、さらに上を狙える。",
     metal: "#dbc3ff",
     night: "#40306e",
-    notes: [440, 554.37, 659.25, 880],
+    clip: "navigator",
   },
   {
     min: 90,
@@ -37,7 +37,7 @@ globalThis.atlasRanks = [
     comment: "なんという精度！ 地図を読み切った、職人の一筆。",
     metal: "#ffe689",
     night: "#493551",
-    notes: [523.25, 659.25, 783.99, 987.77, 1046.5],
+    clip: "cartographer",
   },
   {
     min: 100,
@@ -45,7 +45,7 @@ globalThis.atlasRanks = [
     comment: "精度100%！ この一筆に、満点の花火を打ち上げよう。",
     metal: "#efff8a",
     night: "#302377",
-    notes: [523.25, 659.25, 783.99, 1046.5, 987.77, 1318.51],
+    clip: "perfect",
   },
 ];
 globalThis.atlasRankFor = (value) =>

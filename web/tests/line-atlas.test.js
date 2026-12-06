@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import "../public/games/line-atlas/catalog.js";
 import "../public/games/line-atlas/map-data.js";
 import "../public/games/line-atlas/geometry.js";
@@ -10,11 +11,28 @@ test("every percentage receives a rank and only 100 unlocks the top medal", () =
   const ranks = globalThis.atlasRanks;
   for (let value = 0; value <= 100; value++) {
     const rank = globalThis.atlasRankFor(value);
-    assert.ok(rank.comment && rank.notes.length && rank.name.endsWith("級"));
+    assert.ok(rank.comment && rank.clip && rank.name.endsWith("級"));
     assert.equal(rank, ranks.filter((r) => r.min <= value).at(-1));
   }
   assert.notEqual(globalThis.atlasRankFor(99), ranks.at(-1));
   assert.equal(globalThis.atlasRankFor(100), ranks.at(-1));
+});
+
+test("the sound switch and every rank have distinct bundled PCM clips", () => {
+  const clips = ["switch", ...globalThis.atlasRanks.map((rank) => rank.clip)];
+  assert.equal(new Set(clips).size, clips.length);
+  for (const clip of clips) {
+    const file = new URL(
+      "../public/games/line-atlas/audio/" + clip + ".wav",
+      import.meta.url,
+    );
+    const bytes = readFileSync(file);
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    assert.equal(bytes.toString("ascii", 8, 12), "WAVE");
+    assert.equal(bytes.readUInt16LE(20), 1); // PCM
+    assert.equal(bytes.readUInt32LE(4) + 8, bytes.length);
+    assert.ok(bytes.subarray(44).some((value) => value !== 0));
+  }
 });
 
 test("every catalog entry has a unique id, an attributable answer and a drawable regional extent", () => {

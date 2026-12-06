@@ -1,0 +1,21 @@
+LINE ATLAS 効果音
+
+制作: Kenney
+ライセンス: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Interface Sounds 1.0
+https://kenney.nl/assets/interface-sounds
+  switch.wav       : toggle_002.ogg
+  apprentice.wav   : pluck_001.ogg
+
+Music Jingles 1.0
+https://kenney.nl/assets/music-jingles
+  explorer.wav     : jingles_PIZZI01.ogg
+  traveler.wav     : jingles_STEEL09.ogg
+  navigator.wav    : jingles_NES03.ogg
+  cartographer.wav : jingles_PIZZI12.ogg
+  perfect.wav      : jingles_NES09.ogg の後に jingles_HIT12.ogg と
+                     jingles_NES12.ogg を重ねて再生
+
+ゲーム用に前後の余白と音量を調整し、モノラルのWAV（24 kHz、16 bit PCM）に変換しました。

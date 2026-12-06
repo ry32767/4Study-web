@@ -2,6 +2,16 @@ import { expect, test } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 
+async function observePlayback(page) {
+  const audio = page.locator("#game-audio");
+  await audio.evaluate((el) => {
+    el.addEventListener("playing", () => {
+      el.dataset.played = new URL(el.currentSrc).pathname.split("/").pop();
+    });
+  });
+  return audio;
+}
+
 async function draw(page, reverse = false) {
   const box = await page.locator("#ink").boundingBox();
   const left = box.x + 1,
@@ -21,6 +31,12 @@ test("the real mouse can trace a referenced curve for full marks on a laptop", a
 }, testInfo) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/games/line-atlas/index.html?line=goyder");
+  const audio = await observePlayback(page);
+  const sound = page.getByRole("button", { name: "効果音" });
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await expect(audio).not.toHaveAttribute("src", /./);
+  await sound.click();
+  await expect(audio).toHaveAttribute("data-played", "switch.wav");
   const board = await page.locator("#ink").boundingBox();
   expect(board.y + board.height).toBeLessThanOrEqual(768);
   const points = await page.evaluate(() => {
@@ -37,10 +53,17 @@ test("the real mouse can trace a referenced curve for full marks on a laptop", a
   await page.mouse.up();
   await expect(page.locator("#score")).toHaveText("100");
   await expect(page.locator("#award-name")).toHaveText("伝説の測量王級！！");
+  await expect(audio).toHaveAttribute("data-played", "perfect.wav");
   await expect(page.locator("#award-count")).toHaveText("100");
   await page.screenshot({ path: testInfo.outputPath("perfect-award.png") });
   await page.locator("#award-next").click();
   await expect(page.locator("#award")).not.toBeVisible();
+  await sound.click();
+  await expect(audio).toHaveJSProperty("paused", true);
+  await draw(page);
+  await expect(audio).toHaveAttribute("src", "audio/perfect.wav");
+  await expect(audio).toHaveJSProperty("paused", true);
+  await page.locator("#retry").click();
   await expect(page.locator("#status")).toContainText("一筆");
   await expect(page.locator("#source")).toHaveAttribute(
     "href",
@@ -116,6 +139,9 @@ test("standalone files play offline and a touch stroke scores on the narrow boar
     await page.getByRole("searchbox").fill("ゴイダー");
     await expect(page.locator(".line-option")).toHaveCount(1);
     await page.locator(".line-option").click();
+    const audio = await observePlayback(page);
+    await page.getByRole("button", { name: "効果音" }).tap();
+    await expect(audio).toHaveAttribute("data-played", "switch.wav");
     await expect(page.locator("#question")).toContainText("ゴイダー");
     await page.locator("#hint").click();
     await expect(page.locator("#pins circle")).toHaveCount(2);
@@ -149,6 +175,12 @@ test("standalone files play offline and a touch stroke scores on the narrow boar
       touchPoints: [],
     });
     await expect(page.locator("#debrief")).toBeVisible();
+    const clip = await page.evaluate(
+      () =>
+        atlasRankFor(Number(document.getElementById("score").textContent)).clip,
+    );
+    await expect(audio).toHaveAttribute("data-played", clip + ".wav");
+    await expect(audio).toHaveJSProperty("ended", true);
     await expect(page.locator("#award-name")).toContainText("級！！");
     await expect(page.locator("#award-count")).toHaveText(
       await page.locator("#score").innerText(),

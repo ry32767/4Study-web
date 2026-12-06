@@ -12,7 +12,7 @@
 
 ## ミニゲーム
 
-[ミニゲーム一覧](https://ry32767.github.io/4Study-web/games/index.html) はログインなしで遊べます。「LINE ATLAS」は白地図に地理の線を一筆で引く全44問。5問チャレンジと好きな線を選ぶ練習があり、自己ベストは端末のブラウザに保存します。オフラインでは `web/public/games/index.html` を直接開きます。
+[ミニゲーム一覧](https://ry32767.github.io/4Study-web/games/index.html) はログインなしで遊べます。「LINE ATLAS」は白地図に地理の線を一筆で引く全44問。5問チャレンジと好きな線を選ぶ練習があり、自己ベストは端末のブラウザに保存します。オフラインでは `web/public/games/index.html` を直接開きます。 画面上部の「効果音」をオンにすると、6つの称号に合わせた効果音が鳴ります。
 
 ゲームの追加は `web/public/games/` に専用のフォルダを作り、`registry.js` にタイトル・紹介文・画像・入口HTMLを登録します。
 
