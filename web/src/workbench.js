@@ -22,6 +22,7 @@ import {
   figureFootprint,
   hasFigureSize,
   recallBlanks,
+  recallableKeys,
   validWorksheetFigure,
 } from "./practice.js";
 import {
@@ -299,6 +300,7 @@ export function planView(state, { esc, head }) {
             ),
         ]
       : [];
+  const recallKeys = draft ? new Set() : recallableKeys(state.store.data);
   const glyph = { today: "今日", tomorrow: "明日", week: "今週" };
   const renderItem = ({ item, index }) => {
     const p = progress.get(item.id);
@@ -315,7 +317,7 @@ export function planView(state, { esc, head }) {
           ? item.locked
             ? `<small>${item.day < context.today ? "過去の確定済み予定" : "実施済みの時間"}</small>`
             : `<div class="plan-edit-row"><label class="check"><input type="checkbox" name="choose-${index}" ${item.preselected ? "checked" : ""}>計画に入れる</label><label>時間（分）<input name="time-${index}" type="number" min="1" max="1440" value="${esc(item.minutes)}"></label><label>順序<input name="order-${index}" type="number" min="1" value="${index + 1}"></label>${period === "week" ? `<label>日付<select name="day-${index}">${eligibleDays.map((day) => option(day, dateText(day), item.day, esc)).join("")}</select></label>` : ""}</div>`
-          : `${item.question ? `<div class="actions">${actionButton("solve", "解く", `data-key="${esc(item.question)}"`)}${actionButton("memorize", "覚える", `data-key="${esc(item.question)}"`)}</div>` : ""}${progressForm(item, p, esc)}`
+          : `${item.question ? `<div class="actions">${actionButton("solve", "解く", `data-key="${esc(item.question)}"`)}${recallKeys.has(item.question) ? actionButton("memorize", "覚える", `data-key="${esc(item.question)}"`) : ""}</div>` : ""}${progressForm(item, p, esc)}`
       }</div></article>`;
   };
   return `${head(state.planView === "today" ? "今日の学習" : period === "week" && context.offset ? "週間計画" : `${glyph[state.planView]}の計画`, period === "week" ? `${dateText(start)} – ${dateText(shiftDay(start, 6))}` : dateText(start))}
@@ -682,7 +684,7 @@ export function validateSheet(input, questions) {
               number > 999999 ||
               used.has(number) ||
               !q ||
-              !recallBlanks(q).some((b) => b.id === blank) ||
+              !recallBlanks(q, true).some((b) => b.id === blank) ||
               references.has(ref) ||
               (line != null && (!Number.isSafeInteger(line) || line < 0)) ||
               ((width != null || height != null) && (!diagram || !box)) ||

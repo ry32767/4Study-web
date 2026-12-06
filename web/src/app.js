@@ -43,6 +43,7 @@ import { SCHOOL, schoolGroup, schoolSummary, validateTest } from "./school.js";
 import { analysisView, testsView, testDialog, testTrend } from "./school-ui.js";
 import {
   questionList,
+  recallableKeys,
   objectiveAnswer,
   practiceChoices,
   mistakeCount,
@@ -1125,7 +1126,7 @@ function practiceScreen() {
             ? "incorrect"
             : "partial";
     const next = nextPracticeKey(p);
-    content = `<div class="practice-verdict" data-outcome="${outcome}"><h2 id="practice-verdict" tabindex="-1">${practiceResultLabel(result)}</h2><button class="primary" data-action="${next ? "practice-next" : "practice-summary"}">${next ? "次の問題へ" : "演習結果へ"}</button></div>${practiceExplanation(p.q, result)}<details class="practice-feedback"><summary>問題・図表を見る</summary><p class="problem prose">${esc(p.q.prompt)}</p>${practiceContext(p.q, true)}</details><div class="actions"><button data-action="practice-retry">この問題をもう一度</button><button data-action="memorize" data-key="${esc(current)}">この問題を覚える</button></div>`;
+    content = `<div class="practice-verdict" data-outcome="${outcome}"><h2 id="practice-verdict" tabindex="-1">${practiceResultLabel(result)}</h2><button class="primary" data-action="${next ? "practice-next" : "practice-summary"}">${next ? "次の問題へ" : "演習結果へ"}</button></div>${practiceExplanation(p.q, result)}<details class="practice-feedback"><summary>問題・図表を見る</summary><p class="problem prose">${esc(p.q.prompt)}</p>${practiceContext(p.q, true)}</details><div class="actions"><button data-action="practice-retry">この問題をもう一度</button>${recallableKeys(state.store.data).has(current) ? `<button data-action="memorize" data-key="${esc(current)}">この問題を覚える</button>` : ""}</div>`;
   } else {
     content = attemptForm(p.q);
   }
@@ -1611,7 +1612,7 @@ document.addEventListener("click", async (event) => {
       const index = Number(button.dataset.unit);
       await selectMemoryUnit(
         index,
-        button.closest(".recall-next")
+        button.closest(".recall-range-navigation")
           ? ".recall-unit-head h3"
           : `.recall-index [data-unit="${index}"]`,
       );

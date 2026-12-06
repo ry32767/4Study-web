@@ -108,13 +108,18 @@
   background: var(--primary-hover);
 }
 .recall-footer,
-.recall-next {
+.recall-range-navigation {
   margin-top: 20px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
 }
-.recall-next {
-  text-align: right;
+.recall-range-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.recall-range-next {
+  margin-inline-start: auto;
 }
 .recall-unit-picker {
   display: none;

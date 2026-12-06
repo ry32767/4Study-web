@@ -76,10 +76,20 @@ export function objectiveAnswer(q) {
   };
 }
 
-export function recallBlanks(q) {
-  return q.blanks?.length
-    ? q.blanks
-    : [{ id: "answer", before: q.prompt, answer: q.answer, after: "" }];
+export function recallBlanks(q, registered = false) {
+  if (q.blanks?.length) return q.blanks;
+  if (!registered && q.answer_format !== "memory") return [];
+  return [{ id: "answer", before: q.prompt, answer: q.answer, after: "" }];
+}
+
+export function recallableKeys(data) {
+  return new Set(
+    [...sheetData(data, {}).available.values()].flatMap((sheet) =>
+      sheet.sections.flatMap((section) =>
+        section.items.map(({ q }) => keyOf(q)),
+      ),
+    ),
+  );
 }
 export function mistakeCount(events, q, blankId) {
   const undone = new Set(events.map((e) => e.supersedes).filter(Boolean));
@@ -207,7 +217,7 @@ export function sheetData(data, state) {
         items: section.items.flatMap((item) => {
           if (!Number.isSafeInteger(item?.number) || item.number < 1) return [];
           const q = verified.get(item.question);
-          const b = q && recallBlanks(q).find((b) => b.id === item.blank);
+          const b = q && recallBlanks(q, true).find((b) => b.id === item.blank);
           if (!b) return [];
           if (!coveredBlanks.has(q.id)) coveredBlanks.set(q.id, new Set());
           coveredBlanks.get(q.id).add(b.id);
@@ -234,6 +244,8 @@ export function sheetData(data, state) {
         numeric: true,
       }),
   )) {
+    const blanks = recallBlanks(q);
+    if (!blanks.length) continue;
     const { materials, materialLabel } = libraryItem(q);
     const registered = available.get(materials);
     const key = registered ? materials : `source:${materials}`;
@@ -249,7 +261,7 @@ export function sheetData(data, state) {
         0,
       ) ??
       0;
-    const items = recallBlanks(q)
+    const items = blanks
       .filter((b) => !covered?.has(b.id))
       .map((b) => ({ number: ++number, q, b }));
     sourceCounts.set(key, number);

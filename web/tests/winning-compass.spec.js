@@ -102,6 +102,23 @@ for (const width of [390, 1440]) {
         .locator("#memory-sheet option")
         .filter({ hasText: /Winning COM\.-PASS/ }),
     ).toHaveCount(1);
+    const ranges = page.getByRole("navigation", { name: "前後の範囲" });
+    const previous = ranges.getByRole("button", { name: "前の範囲" });
+    const next = ranges.getByRole("button", { name: "次の範囲" });
+    await expect(previous).toHaveCount(0);
+    await next.click();
+    await expect(page.locator(".recall-unit-head h3")).toHaveText(
+      "主要な穀物と家畜",
+    );
+    await expect(page.locator(".recall-unit-head h3")).toBeFocused();
+    await previous.click();
+    await expect(page.locator(".recall-unit-head h3")).toHaveText(
+      "立地条件と生産性",
+    );
+    await expect(previous).toHaveCount(0);
+    await expect(page.getByText("追加の暗記項目", { exact: true })).toHaveCount(
+      0,
+    );
     const first = page.locator('[data-action="flip-blank"][data-number="1"]');
     await expect(first).toHaveCount(1);
     await first.click();
@@ -158,12 +175,17 @@ for (const width of [390, 1440]) {
     ).toBeVisible();
     await expect(third.locator(".study-crop img")).toHaveCount(2);
     await page.getByRole("button", { name: "1 記録済み", exact: true }).click();
-    await page.getByRole("button", { name: "この問題を覚える" }).click();
-    await expect(page.locator("#memory-sheet")).toHaveValue(id);
     await expect(
-      page.getByRole("heading", { name: "立地条件と生産性", exact: true }),
-    ).toBeVisible();
-    await expect(page.locator(".memory-list .sticky-answer")).toHaveCount(3);
+      page.getByRole("button", { name: "この問題を覚える" }),
+    ).toHaveCount(0);
+    await page.getByRole("button", { name: "一覧に戻る" }).click();
+    await expect(page.locator("#memory-sheet")).toHaveValue(id);
+    await expect(page.locator(".recall-unit-head h3")).toHaveText(
+      "立地条件と生産性",
+    );
+    await expect(
+      page.locator('.memory-card [data-memory-key*="-E"]'),
+    ).toHaveCount(0);
   });
 }
 

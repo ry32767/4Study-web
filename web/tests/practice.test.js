@@ -50,7 +50,8 @@ test("recall counts are per blank and version, independent of grades and success
   assert.equal(mistakeCount(events, q, "relative"), 2);
   assert.equal(mistakeCount(events, q), 3);
   assert.equal(practiceMistakes([], q), 0);
-  assert.equal(recallBlanks(samples[0])[0].id, "answer");
+  assert.deepEqual(recallBlanks(samples[0]), []);
+  assert.equal(recallBlanks(samples[0], true)[0].id, "answer");
   assert.equal(recallBlanks(q)[0].id, "relative");
 });
 test("old question JSON defaults and malformed choices/blanks are validated", () => {

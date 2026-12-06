@@ -232,8 +232,7 @@ test("教材を教科、教材、分野の順で選び、まとめて開閉で�
     .locator("option")
     .filter({ hasText: /Active Writing/ });
   await expect(activeOptions).toHaveCount(1);
-  await picker.selectOption(`source:${activeWriting.id}`);
-  await page.getByRole("button", { name: "公開ワークシートを追加" }).click();
+  await picker.selectOption(`catalog:${activeWriting.id}`);
   await expect(picker).toHaveValue(activeWriting.id);
   await expect(activeOptions).toHaveCount(1);
 });
