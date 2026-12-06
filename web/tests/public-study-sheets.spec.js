@@ -7,10 +7,21 @@ const read = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const catalog = read("../src/worksheet-catalog.json");
 const layouts = read("../src/worksheet-layouts.json");
+const revisedLayouts = {
+  "GEO-AGRI-MEMORY-20261205": read("../src/agri-recall-layout.json"),
+  "INFO1-LESSON-MEMORY-20261205": read("../src/info-recall-layout.json"),
+  "LE2-ACTIVE-WRITING-MEMORY-20261205": read(
+    "../src/active-writing-recall-layout.json",
+  ),
+};
+
+function packageAt(id, version) {
+  return read(`../public/study/worksheets/${id.toLowerCase()}-${version}.json`);
+}
 
 function publishedExercises(id) {
   const entry = catalog.find((worksheet) => worksheet.id === id);
-  const layout = layouts[id];
+  const layout = revisedLayouts[id] ?? layouts[id];
   if (entry.version !== layout.version)
     throw new Error(`The layout version does not match the catalog for ${id}`);
   return {
@@ -22,6 +33,82 @@ function publishedExercises(id) {
 
 const information = publishedExercises("INFO1-LESSON-MEMORY-20261205");
 const activeWriting = publishedExercises("LE2-ACTIVE-WRITING-MEMORY-20261205");
+
+for (const [id, layout] of Object.entries(revisedLayouts)) {
+  test(`${id} keeps its registered blanks and unit exercises`, () => {
+    const previous = layouts[id];
+    const pack = packageAt(id, layout.version);
+    expect(pack).toEqual(packageAt(id, previous.version));
+    expect(layout.version).toBe(
+      catalog.find((entry) => entry.id === id).version,
+    );
+    expect(layout.units.map((unit) => unit.drills)).toEqual(
+      previous.units.map((unit) => unit.drills),
+    );
+    for (const unit of layout.units) {
+      const expected = unit.sections.flatMap((index) =>
+        pack.sheet.sections[index].items.map((item) => item.number),
+      );
+      const content = (unit.blocks ?? unit.lines)
+        .flatMap((block) =>
+          block.rows
+            ? block.rows.flatMap((row) => row.flatMap((cell) => cell.parts))
+            : (block.parts ?? []),
+        )
+        .filter((part) => typeof part === "number");
+      const reading = (unit.reading ?? [])
+        .filter(Boolean)
+        .flatMap((entry) => [
+          ...entry.numbers,
+          ...entry.rows.map(([, number]) => number),
+          ...(entry.followup?.blanks ?? []),
+        ]);
+      expect(new Set([...content, ...reading]), unit.name).toEqual(
+        new Set(expected),
+      );
+    }
+  });
+}
+
+for (const entry of [information, activeWriting]) {
+  test(`${entry.title} displays source structure and keeps recall history at phone width`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`/?worksheet=${entry.id}`);
+    await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await expect(
+      page.getByRole("heading", { name: entry.title }),
+    ).toBeVisible();
+    await expect(page.locator(".recall-table th").first()).toBeVisible();
+    const pin = page.locator(".memory-card .sticky-answer").first();
+    await pin.click();
+    await expect(pin).toHaveAttribute("aria-expanded", "true");
+    await page.getByRole("button", { name: "間違えた ＋1" }).click();
+    await expect(pin.locator(".memory-count")).toHaveText("1");
+    await page.evaluate(({ id, version }) => {
+      const key = Object.keys(localStorage).find((name) =>
+        name.endsWith(":demo"),
+      );
+      const data = JSON.parse(localStorage.getItem(key));
+      const record = data.study_records.find((row) => row.record_key === id);
+      record.payload.catalogVersion = version - 1;
+      localStorage.setItem(key, JSON.stringify(data));
+    }, entry);
+    await page.reload();
+    await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await expect(pin.locator(".memory-count")).toHaveText("1");
+    await page.getByRole("button", { name: "間違えた箇所のある範囲" }).click();
+    await expect(page.locator(".memory-card .memory-count").first()).toHaveText(
+      "1",
+    );
+    await expect(page.locator(".recall-answer-key summary")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(390);
+    await page.screenshot({ path: testInfo.outputPath("updated-recall.png") });
+  });
+}
 
 test("all published Active Writing ordering exercises grade the given words in order", () => {
   const { questions } = read(

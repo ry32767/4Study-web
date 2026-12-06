@@ -1,0 +1,1471 @@
+{
+  "version": 3,
+  "scopeNote": "今回のプリントは第1・2・3・5・6章。",
+  "units": [
+    {
+      "name": "第1章　情報社会と問題解決",
+      "sections": [0],
+      "reading": [],
+      "coverage": [
+        [1, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]],
+        [3, [11, 12, 13, 14, 15, 16, 17, 18, 19]],
+        [5, [20, 21, 22, 23, 24, 25, 26, 27]],
+        [6, [28, 29, 30]],
+        [9, [31, 32, 33, 34, 35]],
+        [10, [36, 37, 38]],
+        [13, [39, 40, 41, 42, 43, 44]]
+      ],
+      "coverageLabel": "PDFページ",
+      "practiceTitle": "1文で説明",
+      "drills": [
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U1-01@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U1-02@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U1-03@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U1-04@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U1-05@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U1-06@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U1-07@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-6-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-6-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-6-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-6-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-4-GAP-answer-3@1"
+      ],
+      "blocks": [
+        {
+          "title": "データから知恵へ",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [1],
+                "header": "row"
+              },
+              {
+                "parts": ["観察した事実を数字や記号にしたもの"]
+              }
+            ],
+            [
+              {
+                "parts": [2],
+                "header": "row"
+              },
+              {
+                "parts": ["データを目的に合わせて整理し意味を持たせたもの"]
+              }
+            ],
+            [
+              {
+                "parts": [3],
+                "header": "row"
+              },
+              {
+                "parts": ["情報を分析・蓄積したもの"]
+              }
+            ],
+            [
+              {
+                "parts": [4],
+                "header": "row"
+              },
+              {
+                "parts": ["知識を判断や価値の創造に生かす力"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "情報の三つの性質",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [5],
+                "header": "row"
+              },
+              {
+                "parts": ["人に知らせた後も手元に残る"]
+              }
+            ],
+            [
+              {
+                "parts": [6],
+                "header": "row"
+              },
+              {
+                "parts": ["同じものをコピーできる"]
+              }
+            ],
+            [
+              {
+                "parts": [7],
+                "header": "row"
+              },
+              {
+                "parts": ["短時間で広く伝わる"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "情報の分類",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [8],
+                "header": "row"
+              },
+              {
+                "parts": ["生物にとって固有の意味を持つ"]
+              }
+            ],
+            [
+              {
+                "parts": [9],
+                "header": "row"
+              },
+              {
+                "parts": ["意思疎通に使う"]
+              }
+            ],
+            [
+              {
+                "parts": [10],
+                "header": "row"
+              },
+              {
+                "parts": ["記号が意味から切り離されて扱われる"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "情報を見極める",
+          "parts": [
+            "情報を吟味しメディアを活用する力を",
+            11,
+            "と呼ぶ。複数の出典を比べる方法は",
+            12,
+            "。授業資料では内容の確からしさを",
+            13,
+            "と呼んでいる。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "偏りが生まれる仕組み",
+          "parts": [
+            "似た意見の人の間で同じ主張が反響するのは",
+            14,
+            "。個人向けの情報選別で別の立場が見えにくくなるのは",
+            15,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "社会とAI",
+          "parts": [
+            "モノがネットにつながる仕組みを",
+            16,
+            "と呼ぶ。データから規則性を学ぶ技術は",
+            17,
+            "、多層のニューラルネットワークを用いる手法は",
+            18,
+            "。AIやIoTを活用して社会課題の解決を目指す構想は",
+            19,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "産業財産権",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [20],
+                "header": "row"
+              },
+              {
+                "parts": ["発明"]
+              }
+            ],
+            [
+              {
+                "parts": [21],
+                "header": "row"
+              },
+              {
+                "parts": ["物品の形状・構造などの考案"]
+              }
+            ],
+            [
+              {
+                "parts": [22],
+                "header": "row"
+              },
+              {
+                "parts": ["デザイン"]
+              }
+            ],
+            [
+              {
+                "parts": [23],
+                "header": "row"
+              },
+              {
+                "parts": ["商品やサービスの目印"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "著作権と人格権",
+          "parts": [
+            "創作とともに権利が生じ、登録を要しない考え方は",
+            24,
+            "。公表するかを決めるのは",
+            25,
+            "、名前の表示を決めるのは",
+            26,
+            "、意に反する変更を受けないのは",
+            27,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "引用の考え方",
+          "parts": [
+            "プリントで確認する引用の条件には、引用する側とされる側の",
+            28,
+            "が明白であること、",
+            29,
+            "が区別できること、",
+            30,
+            "を示すことがある。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "個人情報",
+          "parts": [
+            "氏名などから特定の本人を識別できる情報を",
+            31,
+            "という。取り扱いに特別な配慮を要するものは",
+            32,
+            "。識別も復元もできないよう加工したものは",
+            33,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "同意の方式",
+          "parts": [
+            "本人が受け入れる意思を先に示す方式は",
+            34,
+            "、本人が拒否の意思を示せるようにする方式は",
+            35,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "個人の権利",
+          "parts": [
+            "私生活に関する情報の保護が",
+            36,
+            "、顔や姿を無断で利用されない利益が",
+            37,
+            "、氏名・肖像などが持つ顧客吸引力の経済的な利益が",
+            38,
+            "に関わる。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "情報セキュリティ",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [39],
+                "header": "row"
+              },
+              {
+                "parts": ["権限のある人だけがアクセスできる"]
+              }
+            ],
+            [
+              {
+                "parts": [40],
+                "header": "row"
+              },
+              {
+                "parts": ["情報が正確で改ざんされていない"]
+              }
+            ],
+            [
+              {
+                "parts": [41],
+                "header": "row"
+              },
+              {
+                "parts": ["必要なとき使える"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "情報を選別する",
+          "parts": [
+            "有害なサイトなどへのアクセスを制限する仕組みは",
+            42,
+            "。拒否対象を列挙するのは",
+            43,
+            "、許可対象を列挙するのは",
+            44,
+            "。"
+          ],
+          "figures": []
+        }
+      ]
+    },
+    {
+      "name": "第2章　コミュニケーションとデジタル化",
+      "sections": [1],
+      "reading": [
+        {
+          "numbers": [76],
+          "rows": [["値を取った後、ビット列にする前の工程は何か。　", 76, ""]]
+        }
+      ],
+      "coverage": [
+        [1, [45, 46, 47, 48, 49, 50, 51, 52]],
+        [3, [53, 54, 55, 56]],
+        [15, [57, 58, 59, 60, 61, 62, 76]],
+        [17, [63, 64, 65, 66, 67, 68, 69]],
+        [19, [70, 71, 72, 73, 74, 75]]
+      ],
+      "coverageLabel": "PDFページ",
+      "practiceTitle": "1文で説明",
+      "drills": [
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U2-01@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U2-02@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U2-03@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U2-04@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U2-05@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U2-06@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U2-07@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-7-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-7-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U2-F15-7-GAP-answer-1@1"
+      ],
+      "blocks": [
+        {
+          "title": "媒体と時間",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["時間"],
+                "header": "col"
+              },
+              {
+                "parts": ["直接"],
+                "header": "col"
+              },
+              {
+                "parts": ["間接"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [45],
+                "header": "row"
+              },
+              {
+                "parts": ["会話"]
+              },
+              {
+                "parts": ["電話"]
+              }
+            ],
+            [
+              {
+                "parts": [46],
+                "header": "row"
+              },
+              {
+                "parts": ["—"]
+              },
+              {
+                "parts": ["手紙"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "使いやすさとアクセス",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [47],
+                "header": "row"
+              },
+              {
+                "parts": ["物の形などが行動を連想させる性質"]
+              }
+            ],
+            [
+              {
+                "parts": [48],
+                "header": "row"
+              },
+              {
+                "parts": ["操作を案内する目印"]
+              }
+            ],
+            [
+              {
+                "parts": [49],
+                "header": "row"
+              },
+              {
+                "parts": ["操作のしやすさ"]
+              }
+            ],
+            [
+              {
+                "parts": [50],
+                "header": "row"
+              },
+              {
+                "parts": ["必要な情報への到達しやすさ"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "設計の考え方",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [51],
+                "header": "row"
+              },
+              {
+                "parts": ["既にある障壁を取り除く考え方"]
+              }
+            ],
+            [
+              {
+                "parts": [52],
+                "header": "row"
+              },
+              {
+                "parts": ["初めから多様な人が利用しやすいように設計する考え方"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "情報量と表し方",
+          "parts": [
+            "連続量による表現は",
+            53,
+            "、離散量による表現は",
+            54,
+            "。2通りを区別する単位は",
+            55,
+            "で、",
+            56,
+            "ビットは1バイト。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "文字のデジタル化",
+          "parts": [
+            "文字と番号の対応を定めるのは",
+            57,
+            "。26種類の文字を固定長で識別するには1文字",
+            58,
+            "ビットが最小で、6文字は",
+            59,
+            "ビットになる。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "デジタル化の手順",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [60],
+                "header": "row"
+              },
+              {
+                "parts": ["波形から一定間隔で値を拾う"]
+              }
+            ],
+            [
+              {
+                "parts": [61],
+                "header": "row"
+              },
+              {
+                "parts": ["値を決められた段階に丸める"]
+              }
+            ],
+            [
+              {
+                "parts": [62],
+                "header": "row"
+              },
+              {
+                "parts": ["各段階をビット列にする"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "音の記録",
+          "parts": [
+            "1秒当たりの波の繰り返し数は",
+            63,
+            "、1回にかかる時間は",
+            64,
+            "。標本化周波数は、元の信号に含まれる最大周波数の",
+            65,
+            "より大きくする。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "画像の記録",
+          "parts": [
+            "画像を構成する最小の点は",
+            66,
+            "。点の細かさは",
+            67,
+            "、色や明るさを表す段階は",
+            68,
+            "。光の三原色は",
+            69,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "データの圧縮",
+          "parts": [
+            "完全に元へ戻せる圧縮を",
+            70,
+            "、一部の情報を省く圧縮を",
+            71,
+            "と呼ぶ。復元処理は",
+            72,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "可逆圧縮の三方式",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [73],
+                "header": "row"
+              },
+              {
+                "parts": ["同じ記号の連続回数を記録する"]
+              }
+            ],
+            [
+              {
+                "parts": [74],
+                "header": "row"
+              },
+              {
+                "parts": ["頻度が高い記号に短い符号を割り当てる"]
+              }
+            ],
+            [
+              {
+                "parts": [75],
+                "header": "row"
+              },
+              {
+                "parts": ["既出パターンの位置などを利用する"]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "第3章　コンピュータの仕組み",
+      "sections": [2],
+      "reading": [
+        {
+          "numbers": [105],
+          "rows": [["A＝B＝1のときの桁上がりCは何か。　", 105, ""]]
+        }
+      ],
+      "coverage": [
+        [4, [77, 78, 79, 80, 81, 82, 83, 84]],
+        [7, [85, 86, 87]],
+        [8, [88, 89, 90, 91, 92]],
+        [11, [93, 94, 95, 96]],
+        [12, [97, 98, 99, 105]],
+        [23, [100, 101, 102, 103, 104]]
+      ],
+      "coverageLabel": "PDFページ",
+      "practiceTitle": "1文で説明",
+      "drills": [
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U3-01@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U3-02@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U3-03@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U3-04@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U3-05@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U3-06@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-7-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-7-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P8-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P8-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P11-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P11-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P11-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P11-1-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-F12-4-GAP-answer-1@1"
+      ],
+      "blocks": [
+        {
+          "title": "コンピュータの構成",
+          "parts": [
+            "入力・出力・記憶に加え、計算をする",
+            77,
+            "と各装置に指示する",
+            78,
+            "がある。この二つをまとめるのが",
+            79,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "記憶とOS",
+          "parts": [
+            "実行時に使う揮発性のメモリは",
+            80,
+            "、長期保存には",
+            81,
+            "を使う。ハードウェアの資源を管理し応用ソフトを支えるのは",
+            82,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "2進数と補数",
+          "parts": [
+            "2進数1011を10進数で表すと",
+            83,
+            "。固定ビット幅で負の整数を表す方法の一つが",
+            84,
+            "で、符号付き4ビットでは1111が−1に対応する。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "浮動小数点数",
+          "parts": [
+            "正負を表す",
+            85,
+            "、小数点の位置に関わる",
+            86,
+            "、有効な数字を表す",
+            87,
+            "で構成する。プリントでは単精度が32ビット、倍精度が64ビット。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "演算誤差の違い",
+          "parts": [
+            "表現できる大きさを超えるのは",
+            88,
+            "、極めて小さく表せないのは",
+            89,
+            "。桁数の制限で近い値を使うと",
+            90,
+            "が生じる。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "計算方法で変わる誤差",
+          "parts": [
+            "近い値の引き算で有効数字が減るのは",
+            91,
+            "、大きな値と非常に小さい値の加算で小さい値の情報が失われるのは",
+            92,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "論理演算",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["入力 A"],
+                "header": "col"
+              },
+              {
+                "parts": ["入力 B"],
+                "header": "col"
+              },
+              {
+                "parts": [93],
+                "header": "col"
+              },
+              {
+                "parts": [94],
+                "header": "col"
+              },
+              {
+                "parts": [96],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["0"]
+              }
+            ],
+            [
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["1"]
+              }
+            ],
+            [
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["1"]
+              }
+            ],
+            [
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["0"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "入力を反転する演算",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["入力"],
+                "header": "col"
+              },
+              {
+                "parts": [95],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": ["0"]
+              },
+              {
+                "parts": ["1"]
+              }
+            ],
+            [
+              {
+                "parts": ["1"]
+              },
+              {
+                "parts": ["0"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "半加算器",
+          "parts": [
+            "1ビットの加算で和Sを求めるのは",
+            97,
+            "、桁上がりCを求めるのは",
+            98,
+            "。下位桁からの桁上がりも扱うのは",
+            99,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "CPUとメモリの間",
+          "parts": [
+            "よく使うデータを置いて読み込みを速めるのは",
+            100,
+            "。CPU内部で処理中の値を保持するのは",
+            101,
+            "。次の命令の番地を保持するのは",
+            102,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "命令とデータの向き",
+          "parts": [
+            "主記憶からレジスタへ値を移す命令は",
+            103,
+            "、レジスタから主記憶へ値を書き戻す命令は",
+            104,
+            "。プリント中では計算途中の値をレジスタAに入れる。"
+          ],
+          "figures": []
+        }
+      ]
+    },
+    {
+      "name": "第5章　ネットワークと情報システム",
+      "sections": [3],
+      "reading": [],
+      "coverage": [
+        [1, [106, 107, 108, 109, 110, 111, 112, 113, 114]],
+        [3, [115, 116, 117, 118, 119]],
+        [5, [120, 121, 122, 123, 124, 125]],
+        [6, [126, 127, 128, 129]],
+        [9, [130, 131]],
+        [10, [132, 133, 134, 135, 136, 137]],
+        [13, [138, 139, 140, 141, 142, 143, 144]]
+      ],
+      "coverageLabel": "PDFページ",
+      "practiceTitle": "1文で説明",
+      "drills": [
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U5-01@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U5-02@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U5-03@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U5-04@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U5-05@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U5-06@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U5-07@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U5-08@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-3-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-3-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-3-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-3-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-7-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-7-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P1-7-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P3-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P3-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P3-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P3-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P3-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P5-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P5-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P5-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P5-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P5-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P5-4-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P6-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P6-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P6-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P6-1-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P9-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P9-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-5-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-5-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-4@1"
+      ],
+      "blocks": [
+        {
+          "title": "ネットワークの範囲",
+          "parts": [
+            "校内のような限られた範囲のネットワークは",
+            106,
+            "、離れた場所の間をつなぐ広域ネットワークは",
+            107,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "サービスの構成と通信規約",
+          "parts": [
+            "サービスを提供するのは",
+            108,
+            "、要求するのは",
+            109,
+            "。端末が対等に通信する方式は",
+            110,
+            "。通信の取り決めは",
+            111,
+            "と呼ぶ。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "IPアドレス",
+          "parts": [
+            "端末などに割り当てられる通信上の番号が",
+            112,
+            "。IPv4は",
+            113,
+            "ビット、IPv6は",
+            114,
+            "ビット。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "ネットワーク機器",
+          "parts": [
+            "異なるネットワークをつなぐのは",
+            115,
+            "、同じLANで複数の機器をつなぐのは",
+            116,
+            "。IPアドレスなどの設定を自動で配る仕組みは",
+            117,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "IPアドレスの区分",
+          "parts": [
+            "IPv4でネットワーク部とホスト部を区別するのが",
+            118,
+            "。例として192.168.1.0/24では192.168.1.0がネットワークアドレス、192.168.1.255が",
+            119,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "名前と通信方式",
+          "parts": [
+            "ドメイン名からIPアドレスを調べるのは",
+            120,
+            "、それを行う仕組みは",
+            121,
+            "。複数の通信で回線を共有し、宛先ごとの小片を運ぶのは",
+            122,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "電子メール",
+          "parts": [
+            "メールの転送・送信には",
+            123,
+            "を使う。受信時、メールを取得する代表的な規約は",
+            124,
+            "、サーバ上のメールを複数端末で管理しやすい規約は",
+            125,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "認証と防御",
+          "parts": [
+            "符号やパスワードは",
+            126,
+            "、ICカードなどは",
+            127,
+            "、指紋などは",
+            128,
+            "。異なる要素を組み合わせるのは",
+            129,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "仮想ネットワークと誤り検出",
+          "parts": [
+            "公共のネットワーク上で仮想の専用ネットワークを構成するのは",
+            130,
+            "。ビット列に冗長な検査用ビットを付ける例は",
+            131,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "暗号と署名",
+          "parts": [
+            "暗号化前のデータは",
+            132,
+            "、元に戻す操作は",
+            133,
+            "。Web通信の暗号化に使われるのが",
+            134,
+            "、送信者の確認や改ざん検知に使われるのが",
+            135,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "二種類の鍵",
+          "parts": [
+            "同じ鍵で暗号化と復号を行うのは",
+            136,
+            "。受信者の公開鍵で暗号化し、その受信者の秘密鍵で復号するのは",
+            137,
+            "。"
+          ],
+          "figures": []
+        },
+        {
+          "title": "バックアップ方式",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [138],
+                "header": "row"
+              },
+              {
+                "parts": ["すべて保存する"]
+              }
+            ],
+            [
+              {
+                "parts": [139],
+                "header": "row"
+              },
+              {
+                "parts": ["直近のフル以降の変更をまとめる"]
+              }
+            ],
+            [
+              {
+                "parts": [140],
+                "header": "row"
+              },
+              {
+                "parts": ["直前のバックアップ以降の変更を積み重ねる"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "関係データベース",
+          "parts": [
+            "表の行は",
+            141,
+            "、列は",
+            142,
+            "。行を一意に識別するのは",
+            143,
+            "。別の表のキーを参照する列は",
+            144,
+            "として使える。"
+          ],
+          "figures": []
+        }
+      ]
+    },
+    {
+      "name": "第6章　データの種類と尺度",
+      "sections": [4],
+      "reading": [
+        {
+          "numbers": [151],
+          "rows": [["摂氏温度では数量として値の何を比べられるか。　", 151, ""]]
+        }
+      ],
+      "coverage": [[14, [145, 146, 147, 148, 149, 150, 151]]],
+      "coverageLabel": "PDFページ",
+      "practiceTitle": "1文で説明",
+      "drills": [
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U6-01@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U6-02@1",
+        "INFO1-LESSON-MEMORY-20261205-DRILL-U6-03@1",
+        "INFO1-LESSON-MEMORY-20261205-U6-P14-1-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U6-P14-1-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U6-P14-3-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U6-P14-3-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U6-P14-5-GAP-answer-1@1",
+        "INFO1-LESSON-MEMORY-20261205-U6-P14-5-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U6-F14-7-GAP-answer-1@1"
+      ],
+      "blocks": [
+        {
+          "title": "質的データと量的データ",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [145],
+                "header": "row"
+              },
+              {
+                "parts": ["血液型など分類に意味がある"]
+              }
+            ],
+            [
+              {
+                "parts": [146],
+                "header": "row"
+              },
+              {
+                "parts": ["長さや時間のように数量として扱える"]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "分類と順位",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [147],
+                "header": "row"
+              },
+              {
+                "parts": ["血液型のように分類の区別だけが意味を持つ尺度"]
+              }
+            ],
+            [
+              {
+                "parts": [148],
+                "header": "row"
+              },
+              {
+                "parts": [
+                  "順位のように順序に意味があって隣同士の差が一定とは限らない尺度"
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "title": "差と比",
+          "headerRows": 1,
+          "rows": [
+            [
+              {
+                "parts": ["用語"],
+                "header": "col"
+              },
+              {
+                "parts": ["説明"],
+                "header": "col"
+              }
+            ],
+            [
+              {
+                "parts": [149],
+                "header": "row"
+              },
+              {
+                "parts": ["摂氏温度のように差に意味がある尺度"]
+              }
+            ],
+            [
+              {
+                "parts": [150],
+                "header": "row"
+              },
+              {
+                "parts": [
+                  "経過時間のように意味のあるゼロ点があり比も使える尺度"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

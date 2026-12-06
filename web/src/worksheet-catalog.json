@@ -1,21 +1,21 @@
 [
   {
     "id": "GEO-AGRI-MEMORY-20261205",
-    "version": 1,
+    "version": 2,
     "title": "農業の暗記シート",
     "subject": "地理総合",
     "blanks": 301
   },
   {
     "id": "INFO1-LESSON-MEMORY-20261205",
-    "version": 2,
+    "version": 3,
     "title": "情報Ⅰの暗記シート",
     "subject": "情報Ⅰ",
     "blanks": 151
   },
   {
     "id": "LE2-ACTIVE-WRITING-MEMORY-20261205",
-    "version": 2,
+    "version": 3,
     "title": "Active Writingの暗記シート",
     "subject": "論理表現Ⅱ",
     "blanks": 73

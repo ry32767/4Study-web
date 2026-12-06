@@ -12,7 +12,13 @@ import {
 const read = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const catalog = read("../src/worksheet-catalog.json");
-const layouts = read("../src/worksheet-layouts.json");
+const layouts = {
+  ...read("../src/worksheet-layouts.json"),
+  "GEO-AGRI-MEMORY-20261205": read("../src/agri-recall-layout.json"),
+  "GEO-WINNING-COMPASS-MEMORY-20261206": read(
+    "../src/winning-recall-layout.json",
+  ),
+};
 
 test("published geography source labels resolve to one material and eight units", () => {
   const id = "GEO-AGRI-MEMORY-20261205";
