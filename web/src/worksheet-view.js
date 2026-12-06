@@ -144,7 +144,10 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   const units = memoryUnits(sheetView);
   const selected = memoryScope(units, state.memoryUnit);
   const reviewUnits = state.onlyMarked
-    ? markedMemoryUnits(units, (item) => marked.get(item.number) > 0)
+    ? markedMemoryUnits(
+        units,
+        (item) => marked.get(item.number) >= state.minimumMistakes,
+      )
     : [];
   const scope = state.onlyMarked
     ? reviewUnits.flatMap(memoryUnitItems)
@@ -328,7 +331,10 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
           (unit) =>
             `<section class="memory-card" id="memory-range-${unit.index}">${unitHeading(unit)}${unit.lines ? authored(unit) : regular(unit)}</section>`,
         )
-        .join("") || "<p>間違いを記録した箇所はありません。</p>"
+        .join("") ||
+      (state.minimumMistakes === 1
+        ? "<p>間違いを記録した箇所はありません。</p>"
+        : `<p>${state.minimumMistakes}回以上間違えた箇所はありません。</p>`)
     : selected
       ? `<section class="memory-card" id="memory-range-${selected.index}">${unitHeading(selected)}${practiceButton}${selected.reading?.length ? '<p class="recall-jump"><a href="#memory-reading">図表の読み取りへ</a></p>' : ""}${selected.lines ? authored(selected) : regular(selected)}${rangeNavigation}</section>`
       : "";
@@ -346,6 +352,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
           <button type="button" data-action="memory-mode" data-marked="false" aria-pressed="${!state.onlyMarked}">シート全体</button>
           <button type="button" data-action="memory-mode" data-marked="true" aria-pressed="${state.onlyMarked}" aria-label="間違えた箇所のある範囲">間違えた箇所 ${incorrect}</button>
         </div>
+        ${state.onlyMarked ? `<form id="memory-threshold" class="recall-threshold"><label for="memory-minimum">間違い回数</label><input type="number" name="minimum" id="memory-minimum" min="1" step="1" value="${state.minimumMistakes}" aria-describedby="memory-minimum-unit" required><span id="memory-minimum-unit">回以上</span><button type="submit">絞り込む</button></form>` : ""}
         <div class="recall-tools">
           <button type="button" data-action="${shown ? "hide-answers" : "memory-show"}" ${scope.length ? "" : "disabled"}>${shown ? "付箋をすべて戻す" : "付箋をすべてはがす"}</button>
           <button type="button" data-action="memory-paper-dialog">紙の結果を記録</button>

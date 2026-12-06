@@ -122,6 +122,7 @@ const state = {
   practice: null,
   originalResult: "",
   onlyMarked: false,
+  minimumMistakes: 1,
   memorySheet: "",
   exactOnly: false,
   practiceDrafts: new Map(),
@@ -223,6 +224,7 @@ function recordRoute() {
     "memorySheet",
     "memoryUnit",
     "onlyMarked",
+    "minimumMistakes",
     "exactOnly",
     "practiceMode",
     "includeVariants",
@@ -357,6 +359,7 @@ function head(text, sub) {
 }
 function login(message = "") {
   state.store = null;
+  state.minimumMistakes = 1;
   state.practice = null;
   clearNavigation();
   state.tab = "dashboard";
@@ -1651,8 +1654,8 @@ document.addEventListener("click", async (event) => {
         ? markedMemoryUnits(
             units,
             (item) =>
-              mistakeCount(state.store.data.recall_events, item.q, item.b.id) >
-              0,
+              mistakeCount(state.store.data.recall_events, item.q, item.b.id) >=
+              state.minimumMistakes,
           ).flatMap(memoryUnitItems)
         : memoryUnitItems(memoryScope(units, state.memoryUnit));
       let focusNumber = state.memoryActive;
@@ -2029,6 +2032,16 @@ document.addEventListener("submit", async (event) => {
       await state.store.restoreDevice(JSON.parse(await file.text()));
       await render();
       notice("記録をこの端末に復元しました。");
+      return;
+    }
+    if (form.id === "memory-threshold") {
+      const minimum = Number(data.get("minimum"));
+      if (!Number.isSafeInteger(minimum) || minimum < 1)
+        throw new Error("間違い回数は1以上の整数で入力してください。");
+      state.minimumMistakes = minimum;
+      resetMemory();
+      await render();
+      document.getElementById("memory-minimum")?.focus({ preventScroll: true });
       return;
     }
     if (form.id === "memory-paper") {

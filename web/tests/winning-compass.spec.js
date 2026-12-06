@@ -162,6 +162,35 @@ for (const width of [390, 1440]) {
       .filter({ has: page.getByRole("heading", { name: "集約度" }) });
     await expect(intensity.locator("img")).toBeVisible();
     await expect(intensity.locator(".sticky-answer")).toHaveCount(2);
+
+    await page.getByRole("button", { name: "復習を終える" }).click();
+    await page.getByRole("button", { name: "新しい復習を始める" }).click();
+    await climate.locator('[data-number="1"]').click();
+    await page.getByRole("button", { name: "間違えた ＋1" }).click();
+    await expect(climate.locator('[data-number="1"] .memory-count')).toHaveText(
+      "2",
+    );
+    const minimum = page.getByRole("spinbutton", { name: "間違い回数" });
+    await minimum.fill("2");
+    await page.getByRole("button", { name: "絞り込む" }).click();
+    await expect(minimum).toHaveValue("2");
+    await expect(intensity).toHaveCount(0);
+    await expect(climate.locator(".sticky-answer")).toHaveCount(3);
+    await page.getByRole("button", { name: "付箋をすべてはがす" }).click();
+    await expect(
+      climate.locator('.sticky-answer[aria-expanded="true"]'),
+    ).toHaveCount(3);
+    await minimum.fill("3");
+    await minimum.press("Enter");
+    await expect(
+      page.getByText("3回以上間違えた箇所はありません。"),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "付箋をすべてはがす" }),
+    ).toBeDisabled();
+    await minimum.fill("1");
+    await minimum.press("Enter");
+    await expect(intensity.locator("img")).toBeVisible();
     await page.getByRole("button", { name: "シート全体" }).click();
     await page.getByRole("button", { name: /この単元の演習を解く/ }).click();
     await expect(

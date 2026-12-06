@@ -74,6 +74,7 @@
 }
 .recall-toolbar,
 .recall-modes,
+.recall-threshold,
 .recall-tools,
 .recall-footer {
   display: flex;
@@ -88,6 +89,10 @@
 .recall-tools {
   align-items: stretch;
 }
+.recall-threshold input {
+  inline-size: 4.5rem;
+}
+.recall-threshold button,
 .recall-tools button {
   font-size: 0.875rem;
   padding-inline: 8px;
