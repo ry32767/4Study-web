@@ -15,7 +15,6 @@ import {
   preparePracticeQuestion,
   worksheetCatalog,
 } from "./worksheet-catalog.js";
-import worksheetLayouts from "./worksheet-layouts.json";
 import {
   chooseExamScope,
   libraryFilters,
@@ -34,6 +33,7 @@ import {
   memoryView,
   memoryUnits,
   unitPracticeKeys,
+  worksheetLayouts,
 } from "./worksheet-view.js";
 import "./style.css";
 import "./library.css";
@@ -763,6 +763,11 @@ async function render(focus = false) {
     el.dataset.picture,
     { scroll: el.scrollLeft, zoom: el.classList.contains("is-zoomed") },
   ]);
+  const tablePositions = new Map(
+    [...(oldSheet?.querySelectorAll("[data-recall-scroll]") ?? [])].map(
+      (el) => [el.dataset.recallScroll, el.scrollLeft],
+    ),
+  );
   const view = {
     dashboard: () => dashboardView(state, { esc, head }),
     today,
@@ -806,6 +811,9 @@ async function render(focus = false) {
       if (!previous) continue;
       setMemoryZoom(frame, previous.zoom);
       frame.scrollLeft = previous.scroll;
+    }
+    for (const table of currentSheet.querySelectorAll("[data-recall-scroll]")) {
+      table.scrollLeft = tablePositions.get(table.dataset.recallScroll) ?? 0;
     }
   }
   if (focus) {
@@ -1083,11 +1091,10 @@ function practiceContext(q, reviewing = false) {
       : "";
   if (!context?.text && !figure) return "";
   let contextText = esc(context.text);
-  if (source.version === 5)
-    for (const phrase of winningUnderlines[source.id] ?? []) {
-      const literal = esc(phrase);
-      contextText = contextText.replace(literal, `<u>${literal}</u>`);
-    }
+  for (const phrase of winningUnderlines[source.id] ?? []) {
+    const literal = esc(phrase);
+    contextText = contextText.replace(literal, `<u>${literal}</u>`);
+  }
   const content = `${context.text ? `<p class="prose">${contextText}</p>` : ""}${figure ? `${cropped || `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">`}${context.figure.startsWith("study/worksheets/") ? `<p><a href="${esc(context.figure)}" target="_blank" rel="noopener noreferrer">原本画像を拡大して開く</a></p>` : ""}` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p>`;
   return reviewing
     ? `<section class="shared-context" aria-label="共通本文・図表">${content}</section>`
@@ -1731,6 +1738,7 @@ document.addEventListener("click", async (event) => {
           ).flatMap(memoryUnitItems)
         : memoryUnitItems(memoryScope(units, state.memoryUnit));
       let focusNumber = state.memoryActive;
+      let focusOccurrence = 0;
       if (action === "hide-answers") {
         for (const item of items) state.memoryOpen.delete(String(item.number));
         state.memoryActive = "";
@@ -1752,6 +1760,9 @@ document.addEventListener("click", async (event) => {
       if (action === "memory-close") state.memoryActive = "";
       if (action === "flip-blank") {
         focusNumber = button.dataset.number;
+        focusOccurrence = [
+          ...document.querySelectorAll(`[data-number="${focusNumber}"]`),
+        ].indexOf(button);
         if (state.memoryOpen.has(focusNumber)) {
           state.memoryOpen.delete(focusNumber);
           if (state.memoryActive === focusNumber) state.memoryActive = "";
@@ -1772,7 +1783,9 @@ document.addEventListener("click", async (event) => {
       }
       await render();
       const focus = ["flip-blank", "memory-close"].includes(action)
-        ? document.querySelector('[data-number="' + focusNumber + '"]')
+        ? document.querySelectorAll(`[data-number="${focusNumber}"]`)[
+            focusOccurrence
+          ]
         : document.querySelector(
             '[data-action="' + action + '"]:not(:disabled)',
           );

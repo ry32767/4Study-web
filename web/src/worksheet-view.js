@@ -1,4 +1,5 @@
 import layouts from "./worksheet-layouts.json";
+import winningRecallLayout from "./winning-recall-layout.json";
 import { keyOf } from "./core.js";
 import { cropFigure } from "./study-figures.js";
 import { latestRecords } from "./planner.js";
@@ -9,11 +10,34 @@ import {
   mistakeCount,
 } from "./practice.js";
 
+const winningId = "GEO-WINNING-COMPASS-MEMORY-20261206";
+export const worksheetLayouts = {
+  ...layouts,
+  [winningId]: winningRecallLayout,
+};
+
+function worksheetLayout(key, version) {
+  const latest = worksheetLayouts[key];
+  const previous = layouts[key];
+  if (latest?.version === version) return latest;
+  return previous?.version === version ? previous : null;
+}
+
+function blockNumbers(block) {
+  const parts = block.rows
+    ? block.rows.flatMap((row) => row.flatMap((cell) => cell.parts))
+    : (block.parts ?? []);
+  return [
+    ...parts.filter((part) => typeof part === "number"),
+    ...(block.numbers ?? []),
+  ];
+}
+
 export function memoryUnits(sheetView) {
   const { key, sheet, visible } = sheetView;
   if (!sheet) return [];
-  const layout = layouts[key];
-  if (layout && layout.version === sheet.catalogVersion) {
+  const layout = worksheetLayout(key, sheet.catalogVersion);
+  if (layout) {
     const authored = layout.units
       .map((unit, index) => ({
         ...unit,
@@ -52,6 +76,22 @@ export function markedMemoryUnits(units, isMarked) {
     const items = memoryUnitItems(unit);
     const missed = new Set(items.filter(isMarked).map((item) => item.number));
     if (!missed.size) return [];
+    if (unit.blocks) {
+      const numbers = new Set();
+      const blocks = unit.blocks.map((block) => {
+        const references = blockNumbers(block);
+        if (!references.some((number) => missed.has(number))) return null;
+        for (const number of references) numbers.add(number);
+        return block;
+      });
+      return [
+        {
+          ...unit,
+          blocks,
+          reviewItems: items.filter((item) => numbers.has(item.number)),
+        },
+      ];
+    }
     if (!unit.lines) return [unit];
 
     const numbers = new Set();
@@ -96,9 +136,7 @@ export function unitPracticeKeys(unit, questions) {
 
 export function memoryView(data, state, sheetView, { esc, catalog }) {
   const { key, sheet, sheets } = sheetView;
-  const layout = layouts[key];
-  const scopeNote =
-    layout && layout.version === sheet?.catalogVersion ? layout.scopeNote : "";
+  const scopeNote = worksheetLayout(key, sheet?.catalogVersion)?.scopeNote;
   const versions = new Map(
     latestRecords(data.study_records ?? [], "sheet").map(
       ({ record_key, payload }) => [record_key, payload.catalogVersion ?? 0],
@@ -223,6 +261,56 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       .join("")}</ul></details>`;
   }
 
+  function structured(unit) {
+    const rendered = new Set();
+    const renderParts = (parts) =>
+      parts
+        .map((part) => {
+          if (typeof part === "string") return esc(part);
+          if (typeof part === "number") {
+            const duplicate = rendered.has(part);
+            rendered.add(part);
+            return sticker(items.get(part), false, duplicate);
+          }
+          return `<strong>${esc(part.strong)}</strong>`;
+        })
+        .join("");
+    const content = unit.blocks
+      .map((block, index) => {
+        if (!block) return "";
+        const title = block.title ? `<h4>${esc(block.title)}</h4>` : "";
+        if (block.rows) {
+          const rows = block.rows.map(
+            (row) =>
+              `<tr>${row
+                .map((cell) => {
+                  const tag = cell.header ? "th" : "td";
+                  const scope = cell.header === "row" ? "row" : "col";
+                  return `<${tag}${cell.header ? ` scope="${scope}"` : ""}${cell.rowspan ? ` rowspan="${esc(cell.rowspan)}"` : ""}${cell.colspan ? ` colspan="${esc(cell.colspan)}"` : ""}>${renderParts(cell.parts)}</${tag}>`;
+                })
+                .join("")}</tr>`,
+          );
+          const headerRows =
+            block.headerRows ??
+            (block.rows[0].every(
+              (cell) => cell.header === true || cell.header === "col",
+            )
+              ? 1
+              : 0);
+          const caption = block.caption
+            ? `<caption>${esc(block.caption)}</caption>`
+            : "";
+          return `<section class="recall-block">${title}<div class="recall-table-scroll" data-recall-scroll="${unit.index}-${index}" tabindex="0" role="region" aria-label="${esc(block.caption || block.title || unit.name)}"><table class="recall-table">${caption}${headerRows ? `<thead>${rows.slice(0, headerRows).join("")}</thead>` : ""}<tbody>${rows.slice(headerRows).join("")}</tbody></table></div></section>`;
+        }
+        if (block.figure) {
+          return `<div class="recall-schematics"><figure>${image(block.figure)}${block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : ""}</figure></div>`;
+        }
+        return `<section class="recall-block">${title}<p class="recall-prose">${renderParts(block.parts)}</p></section>`;
+      })
+      .join("");
+    return content + answerKey(unit);
+  }
+
   function authored(unit) {
     const readingPane = unit.panes.at(-1);
     const images = readingPane.figures;
@@ -296,6 +384,11 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       )}${Array.from(lines.values(), (line) => `<div class="recall-line"><p class="recall-prose">${line.map((item) => `${esc(item.b.before)}${sticker(item)}${esc(item.b.after)}`).join("")}</p></div>`).join("")}${answerKey(unit)}`;
   }
 
+  function unitContent(unit) {
+    if (unit.blocks) return structured(unit);
+    return unit.lines ? authored(unit) : regular(unit);
+  }
+
   const authorUnits = units.filter((unit) => !unit.supplemental);
   const extraUnits = units.filter((unit) => unit.supplemental);
   const unitButton = (unit) =>
@@ -328,14 +421,14 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
     ? reviewUnits
         .map(
           (unit) =>
-            `<section class="memory-card" id="memory-range-${unit.index}">${unitHeading(unit)}${unit.lines ? authored(unit) : regular(unit)}</section>`,
+            `<section class="memory-card" id="memory-range-${unit.index}">${unitHeading(unit)}${unitContent(unit)}</section>`,
         )
         .join("") ||
       (state.minimumMistakes === 1
         ? "<p>間違いを記録した箇所はありません。</p>"
         : `<p>${state.minimumMistakes}回以上間違えた箇所はありません。</p>`)
     : selected
-      ? `<section class="memory-card" id="memory-range-${selected.index}">${unitHeading(selected)}${practiceButton}${selected.reading?.length ? '<p class="recall-jump"><a href="#memory-reading">図表の読み取りへ</a></p>' : ""}${selected.lines ? authored(selected) : regular(selected)}${rangeNavigation}</section>`
+      ? `<section class="memory-card" id="memory-range-${selected.index}">${unitHeading(selected)}${practiceButton}${selected.reading?.length ? '<p class="recall-jump"><a href="#memory-reading">図表の読み取りへ</a></p>' : ""}${unitContent(selected)}${rangeNavigation}</section>`
       : "";
   const shown =
     scope.length > 0 &&

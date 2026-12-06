@@ -178,6 +178,40 @@
   line-height: 2.22;
   overflow-wrap: anywhere;
 }
+.recall-table-scroll {
+  overflow-x: auto;
+  margin: 4px 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.recall-table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.7;
+}
+.recall-table caption {
+  padding: 6px 8px;
+  text-align: left;
+}
+.recall-table th,
+.recall-table td {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.recall-table th {
+  background: var(--recall-heading);
+}
+.recall-table th[scope="row"] {
+  min-width: 3.5em;
+}
+.recall-table td {
+  min-width: 7.5em;
+}
+.recall-table .recall-inline {
+  vertical-align: baseline;
+}
 .recall-sheet .recall-line {
   padding: 5px 0;
 }

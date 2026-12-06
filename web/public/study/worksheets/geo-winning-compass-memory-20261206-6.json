@@ -1,0 +1,3553 @@
+{
+  "sheet": {
+    "id": "GEO-WINNING-COMPASS-MEMORY-20261206",
+    "title": "Winning COM.-PASS 農林水産業",
+    "source_id": "GEO-WINNING-COMPASS-20261206",
+    "sections": [
+      {
+        "title": "立地条件と生産性",
+        "page": "40",
+        "figures": [],
+        "items": [
+          {
+            "number": 1,
+            "question": "GEO-WINNING-20261206-B01@2",
+            "blank": "answer"
+          },
+          {
+            "number": 2,
+            "question": "GEO-WINNING-20261206-B02@2",
+            "blank": "answer"
+          },
+          {
+            "number": 3,
+            "question": "GEO-WINNING-20261206-B03@2",
+            "blank": "answer"
+          },
+          {
+            "number": 4,
+            "question": "GEO-WINNING-20261206-B04@2",
+            "blank": "answer"
+          },
+          {
+            "number": 5,
+            "question": "GEO-WINNING-20261206-B05@2",
+            "blank": "answer"
+          },
+          {
+            "number": 6,
+            "question": "GEO-WINNING-20261206-B06@2",
+            "blank": "answer"
+          },
+          {
+            "number": 7,
+            "question": "GEO-WINNING-20261206-B07@2",
+            "blank": "answer"
+          }
+        ]
+      },
+      {
+        "title": "主要な穀物と家畜",
+        "page": "40",
+        "figures": [],
+        "items": [
+          {
+            "number": 8,
+            "question": "GEO-WINNING-20261206-B08@2",
+            "blank": "answer"
+          },
+          {
+            "number": 9,
+            "question": "GEO-WINNING-20261206-B09@2",
+            "blank": "answer"
+          },
+          {
+            "number": 10,
+            "question": "GEO-WINNING-20261206-B10@2",
+            "blank": "answer"
+          },
+          {
+            "number": 11,
+            "question": "GEO-WINNING-20261206-B11@2",
+            "blank": "answer"
+          },
+          {
+            "number": 12,
+            "question": "GEO-WINNING-20261206-B12@2",
+            "blank": "answer"
+          },
+          {
+            "number": 13,
+            "question": "GEO-WINNING-20261206-B13@2",
+            "blank": "answer"
+          },
+          {
+            "number": 14,
+            "question": "GEO-WINNING-20261206-B14@2",
+            "blank": "answer"
+          },
+          {
+            "number": 15,
+            "question": "GEO-WINNING-20261206-B15@2",
+            "blank": "answer"
+          },
+          {
+            "number": 16,
+            "question": "GEO-WINNING-20261206-B16@2",
+            "blank": "answer"
+          },
+          {
+            "number": 17,
+            "question": "GEO-WINNING-20261206-B17@2",
+            "blank": "answer"
+          }
+        ]
+      },
+      {
+        "title": "伝統的な農業",
+        "page": "41",
+        "figures": [],
+        "items": [
+          {
+            "number": 18,
+            "question": "GEO-WINNING-20261206-B18@2",
+            "blank": "answer"
+          },
+          {
+            "number": 19,
+            "question": "GEO-WINNING-20261206-B19@2",
+            "blank": "answer"
+          },
+          {
+            "number": 20,
+            "question": "GEO-WINNING-20261206-B20@2",
+            "blank": "answer"
+          },
+          {
+            "number": 21,
+            "question": "GEO-WINNING-20261206-B21@2",
+            "blank": "answer"
+          },
+          {
+            "number": 22,
+            "question": "GEO-WINNING-20261206-B22@2",
+            "blank": "answer"
+          },
+          {
+            "number": 23,
+            "question": "GEO-WINNING-20261206-B23@2",
+            "blank": "answer"
+          }
+        ]
+      },
+      {
+        "title": "商業的な農業",
+        "page": "41",
+        "figures": [],
+        "items": [
+          {
+            "number": 24,
+            "question": "GEO-WINNING-20261206-B24@2",
+            "blank": "answer"
+          },
+          {
+            "number": 25,
+            "question": "GEO-WINNING-20261206-B25@2",
+            "blank": "answer"
+          },
+          {
+            "number": 26,
+            "question": "GEO-WINNING-20261206-B26@2",
+            "blank": "answer"
+          },
+          {
+            "number": 27,
+            "question": "GEO-WINNING-20261206-B27@2",
+            "blank": "answer"
+          },
+          {
+            "number": 28,
+            "question": "GEO-WINNING-20261206-B28@2",
+            "blank": "answer"
+          },
+          {
+            "number": 29,
+            "question": "GEO-WINNING-20261206-B29@2",
+            "blank": "answer"
+          },
+          {
+            "number": 30,
+            "question": "GEO-WINNING-20261206-B30@2",
+            "blank": "answer"
+          }
+        ]
+      },
+      {
+        "title": "企業的農業",
+        "page": "42",
+        "figures": [],
+        "items": [
+          {
+            "number": 31,
+            "question": "GEO-WINNING-20261206-B31@2",
+            "blank": "answer"
+          },
+          {
+            "number": 32,
+            "question": "GEO-WINNING-20261206-B32@2",
+            "blank": "answer"
+          },
+          {
+            "number": 33,
+            "question": "GEO-WINNING-20261206-B33@2",
+            "blank": "answer"
+          },
+          {
+            "number": 34,
+            "question": "GEO-WINNING-20261206-B34@2",
+            "blank": "answer"
+          },
+          {
+            "number": 35,
+            "question": "GEO-WINNING-20261206-B35@2",
+            "blank": "answer"
+          },
+          {
+            "number": 36,
+            "question": "GEO-WINNING-20261206-B36@2",
+            "blank": "answer"
+          },
+          {
+            "number": 37,
+            "question": "GEO-WINNING-20261206-B37@2",
+            "blank": "answer"
+          }
+        ]
+      },
+      {
+        "title": "農業をめぐる動き",
+        "page": "42",
+        "figures": [],
+        "items": [
+          {
+            "number": 38,
+            "question": "GEO-WINNING-20261206-B38@2",
+            "blank": "answer"
+          },
+          {
+            "number": 39,
+            "question": "GEO-WINNING-20261206-B39@2",
+            "blank": "answer"
+          },
+          {
+            "number": 40,
+            "question": "GEO-WINNING-20261206-B40@2",
+            "blank": "answer"
+          },
+          {
+            "number": 41,
+            "question": "GEO-WINNING-20261206-B41@2",
+            "blank": "answer"
+          },
+          {
+            "number": 42,
+            "question": "GEO-WINNING-20261206-B42@2",
+            "blank": "answer"
+          },
+          {
+            "number": 43,
+            "question": "GEO-WINNING-20261206-B43@2",
+            "blank": "answer"
+          }
+        ]
+      },
+      {
+        "title": "林業",
+        "page": "43",
+        "figures": [],
+        "items": [
+          {
+            "number": 44,
+            "question": "GEO-WINNING-20261206-B44@2",
+            "blank": "answer"
+          },
+          {
+            "number": 45,
+            "question": "GEO-WINNING-20261206-B45@2",
+            "blank": "answer"
+          },
+          {
+            "number": 46,
+            "question": "GEO-WINNING-20261206-B46@2",
+            "blank": "answer"
+          },
+          {
+            "number": 47,
+            "question": "GEO-WINNING-20261206-B47@2",
+            "blank": "answer"
+          },
+          {
+            "number": 48,
+            "question": "GEO-WINNING-20261206-B48@2",
+            "blank": "answer"
+          },
+          {
+            "number": 49,
+            "question": "GEO-WINNING-20261206-B49@2",
+            "blank": "answer"
+          },
+          {
+            "number": 50,
+            "question": "GEO-WINNING-20261206-B50@2",
+            "blank": "answer"
+          }
+        ]
+      },
+      {
+        "title": "水産業",
+        "page": "43",
+        "figures": [],
+        "items": [
+          {
+            "number": 51,
+            "question": "GEO-WINNING-20261206-B51@2",
+            "blank": "answer"
+          },
+          {
+            "number": 52,
+            "question": "GEO-WINNING-20261206-B52@2",
+            "blank": "answer"
+          },
+          {
+            "number": 53,
+            "question": "GEO-WINNING-20261206-B53@2",
+            "blank": "answer"
+          },
+          {
+            "number": 54,
+            "question": "GEO-WINNING-20261206-B54@2",
+            "blank": "answer"
+          },
+          {
+            "number": 55,
+            "question": "GEO-WINNING-20261206-B55@2",
+            "blank": "answer"
+          },
+          {
+            "number": 56,
+            "question": "GEO-WINNING-20261206-B56@2",
+            "blank": "answer"
+          },
+          {
+            "number": 57,
+            "question": "GEO-WINNING-20261206-B57@2",
+            "blank": "answer"
+          },
+          {
+            "number": 58,
+            "question": "GEO-WINNING-20261206-B58@2",
+            "blank": "answer"
+          },
+          {
+            "number": 59,
+            "question": "GEO-WINNING-20261206-B59@2",
+            "blank": "answer"
+          },
+          {
+            "number": 60,
+            "question": "GEO-WINNING-20261206-B60@2",
+            "blank": "answer"
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "GEO-WINNING-20261206-B01",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "耕地の限界はおよそ最暖月10℃（年平均気温0℃）で、森林限界に近い。年降水量が（　）mm程度を超えると牧畜、（　）mm程度を超えると畑作、（　）mm程度を超えると稲作が可能になる。",
+      "answer": "250",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄1",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "耕地の限界はおよそ最暖月10℃（年平均気温0℃）で、森林限界に近い。年降水量が",
+          "answer": "250",
+          "after": "mm程度を超えると牧畜、"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B02",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "耕地の限界はおよそ最暖月10℃（年平均気温0℃）で、森林限界に近い。年降水量が（　）mm程度を超えると牧畜、（　）mm程度を超えると畑作、（　）mm程度を超えると稲作が可能になる。",
+      "answer": "500",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄2",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "mm程度を超えると牧畜、",
+          "answer": "500",
+          "after": "mm程度を超えると畑作、"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B03",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "耕地の限界はおよそ最暖月10℃（年平均気温0℃）で、森林限界に近い。年降水量が（　）mm程度を超えると牧畜、（　）mm程度を超えると畑作、（　）mm程度を超えると稲作が可能になる。",
+      "answer": "1000",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄3",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "mm程度を超えると畑作、",
+          "answer": "1000",
+          "after": "mm程度を超えると稲作が可能になる。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B04",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "傾斜地では階段耕作（棚田・段々畑）が行われ、アメリカでは土壌侵食を防ぐ（　）が使われる。耕作法の改善、品種開発、化学肥料の利用、（　）の発明、コールドチェーンの確立により耕地や流通が広がった。",
+      "answer": "等高線耕作",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄4",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "傾斜地では階段耕作（棚田・段々畑）が行われ、アメリカでは土壌侵食を防ぐ",
+          "answer": "等高線耕作",
+          "after": "が使われる。耕作法の改善、品種開発、化学肥料の利用、"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B05",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "傾斜地では階段耕作（棚田・段々畑）が行われ、アメリカでは土壌侵食を防ぐ（　）が使われる。耕作法の改善、品種開発、化学肥料の利用、（　）の発明、コールドチェーンの確立により耕地や流通が広がった。",
+      "answer": "冷凍船",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄5",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "が使われる。耕作法の改善、品種開発、化学肥料の利用、",
+          "answer": "冷凍船",
+          "after": "の発明、コールドチェーンの確立により耕地や流通が広がった。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B06",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "単位面積当たりの土地に投下する資本・労働力が多ければ（　）的、少なければ（　）的という。土地生産性は単位面積当たり、労働生産性は農民1人当たりの収穫高である。",
+      "answer": "集約",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄6",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "単位面積当たりの土地に投下する資本・労働力が多ければ",
+          "answer": "集約",
+          "after": "的、少なければ"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B07",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "単位面積当たりの土地に投下する資本・労働力が多ければ（　）的、少なければ（　）的という。土地生産性は単位面積当たり、労働生産性は農民1人当たりの収穫高である。",
+      "answer": "粗放",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄7",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "的、少なければ",
+          "answer": "粗放",
+          "after": "的という。土地生産性は単位面積当たり、労働生産性は農民1人当たりの収穫高である。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B08",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "米は長江中・下流域原産で、輸出上位国にはインド・（　）・ベトナムなどがある。小麦は（　）〜カフカス地方原産で、生産・輸出上位国に（　）が入る。熱帯アメリカ原産のトウモロコシは、飼料や油脂に使われ、近年は（　）の原料としても注目される。",
+      "answer": "タイ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄8",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "米は長江中・下流域原産で、輸出上位国にはインド・",
+          "answer": "タイ",
+          "after": "・ベトナムなどがある。小麦は"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B09",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "米は長江中・下流域原産で、輸出上位国にはインド・（　）・ベトナムなどがある。小麦は（　）〜カフカス地方原産で、生産・輸出上位国に（　）が入る。熱帯アメリカ原産のトウモロコシは、飼料や油脂に使われ、近年は（　）の原料としても注目される。",
+      "answer": "西アジア",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄9",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "・ベトナムなどがある。小麦は",
+          "answer": "西アジア",
+          "after": "〜カフカス地方原産で、生産・輸出上位国に"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B10",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "米は長江中・下流域原産で、輸出上位国にはインド・（　）・ベトナムなどがある。小麦は（　）〜カフカス地方原産で、生産・輸出上位国に（　）が入る。熱帯アメリカ原産のトウモロコシは、飼料や油脂に使われ、近年は（　）の原料としても注目される。",
+      "answer": "フランス",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄10",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "〜カフカス地方原産で、生産・輸出上位国に",
+          "answer": "フランス",
+          "after": "が入る。熱帯アメリカ原産のトウモロコシは、飼料や油脂に使われ、近年は"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B11",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "米は長江中・下流域原産で、輸出上位国にはインド・（　）・ベトナムなどがある。小麦は（　）〜カフカス地方原産で、生産・輸出上位国に（　）が入る。熱帯アメリカ原産のトウモロコシは、飼料や油脂に使われ、近年は（　）の原料としても注目される。",
+      "answer": "バイオエタノール",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄11",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "が入る。熱帯アメリカ原産のトウモロコシは、飼料や油脂に使われ、近年は",
+          "answer": "バイオエタノール",
+          "after": "の原料としても注目される。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B12",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "ネパールやチベットでは（　）が飼われる。牛の飼育頭数と牛肉輸出の上位国に（　）、頭数と輸出の上位国に（　）がある。豚肉輸出の上位国にはアメリカ・スペイン・（　）がある。羊の毛用品種は（　）種で、羊毛の輸出上位国に（　）がある。",
+      "answer": "ヤク",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄12",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "ネパールやチベットでは",
+          "answer": "ヤク",
+          "after": "が飼われる。牛の飼育頭数と牛肉輸出の上位国に"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B13",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "ネパールやチベットでは（　）が飼われる。牛の飼育頭数と牛肉輸出の上位国に（　）、頭数と輸出の上位国に（　）がある。豚肉輸出の上位国にはアメリカ・スペイン・（　）がある。羊の毛用品種は（　）種で、羊毛の輸出上位国に（　）がある。",
+      "answer": "ブラジル",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄13",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "が飼われる。牛の飼育頭数と牛肉輸出の上位国に",
+          "answer": "ブラジル",
+          "after": "、頭数と輸出の上位国に"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B14",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "ネパールやチベットでは（　）が飼われる。牛の飼育頭数と牛肉輸出の上位国に（　）、頭数と輸出の上位国に（　）がある。豚肉輸出の上位国にはアメリカ・スペイン・（　）がある。羊の毛用品種は（　）種で、羊毛の輸出上位国に（　）がある。",
+      "answer": "アメリカ（合衆国）",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄14",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "、頭数と輸出の上位国に",
+          "answer": "アメリカ（合衆国）",
+          "after": "がある。豚肉輸出の上位国にはアメリカ・スペイン・"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B15",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "ネパールやチベットでは（　）が飼われる。牛の飼育頭数と牛肉輸出の上位国に（　）、頭数と輸出の上位国に（　）がある。豚肉輸出の上位国にはアメリカ・スペイン・（　）がある。羊の毛用品種は（　）種で、羊毛の輸出上位国に（　）がある。",
+      "answer": "ドイツ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄15",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "がある。豚肉輸出の上位国にはアメリカ・スペイン・",
+          "answer": "ドイツ",
+          "after": "がある。羊の毛用品種は"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B16",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "ネパールやチベットでは（　）が飼われる。牛の飼育頭数と牛肉輸出の上位国に（　）、頭数と輸出の上位国に（　）がある。豚肉輸出の上位国にはアメリカ・スペイン・（　）がある。羊の毛用品種は（　）種で、羊毛の輸出上位国に（　）がある。",
+      "answer": "メリノ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄16",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "がある。羊の毛用品種は",
+          "answer": "メリノ",
+          "after": "種で、羊毛の輸出上位国に"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B17",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "ネパールやチベットでは（　）が飼われる。牛の飼育頭数と牛肉輸出の上位国に（　）、頭数と輸出の上位国に（　）がある。豚肉輸出の上位国にはアメリカ・スペイン・（　）がある。羊の毛用品種は（　）種で、羊毛の輸出上位国に（　）がある。",
+      "answer": "オーストラリア",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "40",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄17",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "種で、羊毛の輸出上位国に",
+          "answer": "オーストラリア",
+          "after": "がある。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B18",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "遊牧では牧草と水を求めて家畜と移動し、モンゴルの組み立て式テントは（　）という。移動式焼畑農業では草木灰を肥料にし、（　）（マニオク）などを栽培する。生活に便利な場所へ定住して行う原始的定住農業でも同じ作物がみられる。",
+      "answer": "ゲル",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄18",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "遊牧では牧草と水を求めて家畜と移動し、モンゴルの組み立て式テントは",
+          "answer": "ゲル",
+          "after": "という。移動式焼畑農業では草木灰を肥料にし、"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B19",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "遊牧では牧草と水を求めて家畜と移動し、モンゴルの組み立て式テントは（　）という。移動式焼畑農業では草木灰を肥料にし、（　）（マニオク）などを栽培する。生活に便利な場所へ定住して行う原始的定住農業でも同じ作物がみられる。",
+      "answer": "キャッサバ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄19",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "という。移動式焼畑農業では草木灰を肥料にし、",
+          "answer": "キャッサバ",
+          "after": "（マニオク）などを栽培する。生活に便利な場所へ定住して行う原始的定住農業でも同じ作物がみられる。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B20",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "乾燥地のオアシス農業では（　）や湧水、（　）などの地下水路を利用し、（　）（デーツ）などを栽培する。アジア式の集約的稲作・畑作農業では、経営規模が小さく（　）主体の手労働と役畜が中心となる。",
+      "answer": "外来河川",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄20",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "乾燥地のオアシス農業では",
+          "answer": "外来河川",
+          "after": "や湧水、"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B21",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "乾燥地のオアシス農業では（　）や湧水、（　）などの地下水路を利用し、（　）（デーツ）などを栽培する。アジア式の集約的稲作・畑作農業では、経営規模が小さく（　）主体の手労働と役畜が中心となる。",
+      "answer": "カナート",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄21",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "や湧水、",
+          "answer": "カナート",
+          "after": "などの地下水路を利用し、"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B22",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "乾燥地のオアシス農業では（　）や湧水、（　）などの地下水路を利用し、（　）（デーツ）などを栽培する。アジア式の集約的稲作・畑作農業では、経営規模が小さく（　）主体の手労働と役畜が中心となる。",
+      "answer": "ナツメヤシ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄22",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "などの地下水路を利用し、",
+          "answer": "ナツメヤシ",
+          "after": "（デーツ）などを栽培する。アジア式の集約的稲作・畑作農業では、経営規模が小さく"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B23",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "乾燥地のオアシス農業では（　）や湧水、（　）などの地下水路を利用し、（　）（デーツ）などを栽培する。アジア式の集約的稲作・畑作農業では、経営規模が小さく（　）主体の手労働と役畜が中心となる。",
+      "answer": "家族労働",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄23",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "（デーツ）などを栽培する。アジア式の集約的稲作・畑作農業では、経営規模が小さく",
+          "answer": "家族労働",
+          "after": "主体の手労働と役畜が中心となる。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B24",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "混合農業は作物栽培と家畜飼育を組み合わせ、アメリカ合衆国の（　）にも分布する。乳牛を飼い乳製品を生産する（　）は、北西ヨーロッパの（　）・オランダや五大湖周辺などにみられる。",
+      "answer": "コーンベルト（トウモロコシ地帯）",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄24",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "混合農業は作物栽培と家畜飼育を組み合わせ、アメリカ合衆国の",
+          "answer": "コーンベルト（トウモロコシ地帯）",
+          "after": "にも分布する。乳牛を飼い乳製品を生産する"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B25",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "混合農業は作物栽培と家畜飼育を組み合わせ、アメリカ合衆国の（　）にも分布する。乳牛を飼い乳製品を生産する（　）は、北西ヨーロッパの（　）・オランダや五大湖周辺などにみられる。",
+      "answer": "酪農",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄25",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "にも分布する。乳牛を飼い乳製品を生産する",
+          "answer": "酪農",
+          "after": "は、北西ヨーロッパの"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B26",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "混合農業は作物栽培と家畜飼育を組み合わせ、アメリカ合衆国の（　）にも分布する。乳牛を飼い乳製品を生産する（　）は、北西ヨーロッパの（　）・オランダや五大湖周辺などにみられる。",
+      "answer": "デンマーク",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄26",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "は、北西ヨーロッパの",
+          "answer": "デンマーク",
+          "after": "・オランダや五大湖周辺などにみられる。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B27",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "大都市近郊で野菜・果樹・花卉などを集約的に栽培するのが（　）農業であり、大都市周辺の（　）などにみられる。地中海式農業では、オリーブや（　）類など夏季の乾燥に耐える作物を育て、アメリカ合衆国の（　）州にも分布する。",
+      "answer": "園芸",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄27",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "大都市近郊で野菜・果樹・花卉などを集約的に栽培するのが",
+          "answer": "園芸",
+          "after": "農業であり、大都市周辺の"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B28",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "大都市近郊で野菜・果樹・花卉などを集約的に栽培するのが（　）農業であり、大都市周辺の（　）などにみられる。地中海式農業では、オリーブや（　）類など夏季の乾燥に耐える作物を育て、アメリカ合衆国の（　）州にも分布する。",
+      "answer": "オランダ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄28",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "農業であり、大都市周辺の",
+          "answer": "オランダ",
+          "after": "などにみられる。地中海式農業では、オリーブや"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B29",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "大都市近郊で野菜・果樹・花卉などを集約的に栽培するのが（　）農業であり、大都市周辺の（　）などにみられる。地中海式農業では、オリーブや（　）類など夏季の乾燥に耐える作物を育て、アメリカ合衆国の（　）州にも分布する。",
+      "answer": "柑橘",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄29",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "などにみられる。地中海式農業では、オリーブや",
+          "answer": "柑橘",
+          "after": "類など夏季の乾燥に耐える作物を育て、アメリカ合衆国の"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B30",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "大都市近郊で野菜・果樹・花卉などを集約的に栽培するのが（　）農業であり、大都市周辺の（　）などにみられる。地中海式農業では、オリーブや（　）類など夏季の乾燥に耐える作物を育て、アメリカ合衆国の（　）州にも分布する。",
+      "answer": "カリフォルニア",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-4d4e1233b2b5fee1ce79cd83",
+      "source_page": "41",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄30",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "類など夏季の乾燥に耐える作物を育て、アメリカ合衆国の",
+          "answer": "カリフォルニア",
+          "after": "州にも分布する。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B31",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "企業的牧畜は鉄道の発達と（　）の発明によって発展した。牛を集中的に肥育する（　）方式がある。企業的穀物農業はアメリカ合衆国の（　）、オーストラリアの（　）などに分布する。アメリカ合衆国の（　）〜グレートプレーンズやカナダのプレーリー3州では、大型機械による穀物生産が行われる。",
+      "answer": "冷凍船",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄31",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "企業的牧畜は鉄道の発達と",
+          "answer": "冷凍船",
+          "after": "の発明によって発展した。牛を集中的に肥育する"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B32",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "企業的牧畜は鉄道の発達と（　）の発明によって発展した。牛を集中的に肥育する（　）方式がある。企業的穀物農業はアメリカ合衆国の（　）、オーストラリアの（　）などに分布する。アメリカ合衆国の（　）〜グレートプレーンズやカナダのプレーリー3州では、大型機械による穀物生産が行われる。",
+      "answer": "フィードロット",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄32",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "の発明によって発展した。牛を集中的に肥育する",
+          "answer": "フィードロット",
+          "after": "方式がある。企業的穀物農業はアメリカ合衆国の"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B33",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "企業的牧畜は鉄道の発達と（　）の発明によって発展した。牛を集中的に肥育する（　）方式がある。企業的穀物農業はアメリカ合衆国の（　）、オーストラリアの（　）などに分布する。アメリカ合衆国の（　）〜グレートプレーンズやカナダのプレーリー3州では、大型機械による穀物生産が行われる。",
+      "answer": "グレートプレーンズ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄33",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "方式がある。企業的穀物農業はアメリカ合衆国の",
+          "answer": "グレートプレーンズ",
+          "after": "、オーストラリアの"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B34",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "企業的牧畜は鉄道の発達と（　）の発明によって発展した。牛を集中的に肥育する（　）方式がある。企業的穀物農業はアメリカ合衆国の（　）、オーストラリアの（　）などに分布する。アメリカ合衆国の（　）〜グレートプレーンズやカナダのプレーリー3州では、大型機械による穀物生産が行われる。",
+      "answer": "グレートアーテジアン（大鑽井）盆地",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄34",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "、オーストラリアの",
+          "answer": "グレートアーテジアン（大鑽井）盆地",
+          "after": "などに分布する。アメリカ合衆国の"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B35",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "企業的牧畜は鉄道の発達と（　）の発明によって発展した。牛を集中的に肥育する（　）方式がある。企業的穀物農業はアメリカ合衆国の（　）、オーストラリアの（　）などに分布する。アメリカ合衆国の（　）〜グレートプレーンズやカナダのプレーリー3州では、大型機械による穀物生産が行われる。",
+      "answer": "プレーリー",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄35",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "などに分布する。アメリカ合衆国の",
+          "answer": "プレーリー",
+          "after": "〜グレートプレーンズやカナダのプレーリー3州では、大型機械による穀物生産が行われる。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B36",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "欧米資本による技術・資本提供と低賃金労働力を使い、熱帯性作物を大規模に単一耕作する（　）農業では、コーヒー・茶・カカオ・天然ゴム・バナナ・（　）（パーム油）などが作られる。",
+      "answer": "プランテーション",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄36",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "欧米資本による技術・資本提供と低賃金労働力を使い、熱帯性作物を大規模に単一耕作する",
+          "answer": "プランテーション",
+          "after": "農業では、コーヒー・茶・カカオ・天然ゴム・バナナ・"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B37",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "欧米資本による技術・資本提供と低賃金労働力を使い、熱帯性作物を大規模に単一耕作する（　）農業では、コーヒー・茶・カカオ・天然ゴム・バナナ・（　）（パーム油）などが作られる。",
+      "answer": "油ヤシ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄37",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "農業では、コーヒー・茶・カカオ・天然ゴム・バナナ・",
+          "answer": "油ヤシ",
+          "after": "（パーム油）などが作られる。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B38",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "1960年代に高収量品種を導入して穀物生産を伸ばした動きは（　）。農産物の生産・流通・加工・販売を含む経済活動はアグリビジネスと呼ばれ、穀物メジャーのような（　）が影響力を持つ。（　）作物は害虫耐性や除草剤耐性を高めるなどの目的で開発され、栽培面積の上位国に（　）が入る。",
+      "answer": "緑の革命",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄38",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "1960年代に高収量品種を導入して穀物生産を伸ばした動きは",
+          "answer": "緑の革命",
+          "after": "。農産物の生産・流通・加工・販売を含む経済活動はアグリビジネスと呼ばれ、穀物メジャーのような"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B39",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "1960年代に高収量品種を導入して穀物生産を伸ばした動きは（　）。農産物の生産・流通・加工・販売を含む経済活動はアグリビジネスと呼ばれ、穀物メジャーのような（　）が影響力を持つ。（　）作物は害虫耐性や除草剤耐性を高めるなどの目的で開発され、栽培面積の上位国に（　）が入る。",
+      "answer": "農業関連企業",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄39",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "。農産物の生産・流通・加工・販売を含む経済活動はアグリビジネスと呼ばれ、穀物メジャーのような",
+          "answer": "農業関連企業",
+          "after": "が影響力を持つ。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B40",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "1960年代に高収量品種を導入して穀物生産を伸ばした動きは（　）。農産物の生産・流通・加工・販売を含む経済活動はアグリビジネスと呼ばれ、穀物メジャーのような（　）が影響力を持つ。（　）作物は害虫耐性や除草剤耐性を高めるなどの目的で開発され、栽培面積の上位国に（　）が入る。",
+      "answer": "遺伝子組換え",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄40",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "が影響力を持つ。",
+          "answer": "遺伝子組換え",
+          "after": "作物は害虫耐性や除草剤耐性を高めるなどの目的で開発され、栽培面積の上位国に"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B41",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "1960年代に高収量品種を導入して穀物生産を伸ばした動きは（　）。農産物の生産・流通・加工・販売を含む経済活動はアグリビジネスと呼ばれ、穀物メジャーのような（　）が影響力を持つ。（　）作物は害虫耐性や除草剤耐性を高めるなどの目的で開発され、栽培面積の上位国に（　）が入る。",
+      "answer": "アメリカ合衆国",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄41",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "作物は害虫耐性や除草剤耐性を高めるなどの目的で開発され、栽培面積の上位国に",
+          "answer": "アメリカ合衆国",
+          "after": "が入る。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B42",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "牛の個体管理や履歴追跡の仕組みは（　）。牛肉については（　）（狂牛病・牛海綿状脳症）を機に関心が高まった。",
+      "answer": "トレーサビリティ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄42",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "牛の個体管理や履歴追跡の仕組みは",
+          "answer": "トレーサビリティ",
+          "after": "。牛肉については"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B43",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "牛の個体管理や履歴追跡の仕組みは（　）。牛肉については（　）（狂牛病・牛海綿状脳症）を機に関心が高まった。",
+      "answer": "BSE",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "42",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄43",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "。牛肉については",
+          "answer": "BSE",
+          "after": "（狂牛病・牛海綿状脳症）を機に関心が高まった。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B44",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯林は（　）が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の（　）などを利用する。アマゾン川流域の熱帯林は（　）という。温帯林には、人が植えた（　）が多い。暖温帯南部の常緑広葉樹林は（　）樹林、東北日本や欧州北部などには（　）林がみられる。亜寒帯の針葉樹の純林は（　）という。",
+      "answer": "樹種",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄44",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "熱帯林は",
+          "answer": "樹種",
+          "after": "が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B45",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯林は（　）が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の（　）などを利用する。アマゾン川流域の熱帯林は（　）という。温帯林には、人が植えた（　）が多い。暖温帯南部の常緑広葉樹林は（　）樹林、東北日本や欧州北部などには（　）林がみられる。亜寒帯の針葉樹の純林は（　）という。",
+      "answer": "ラワン",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄45",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の",
+          "answer": "ラワン",
+          "after": "などを利用する。アマゾン川流域の熱帯林は"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B46",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯林は（　）が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の（　）などを利用する。アマゾン川流域の熱帯林は（　）という。温帯林には、人が植えた（　）が多い。暖温帯南部の常緑広葉樹林は（　）樹林、東北日本や欧州北部などには（　）林がみられる。亜寒帯の針葉樹の純林は（　）という。",
+      "answer": "セルバ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄46",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "などを利用する。アマゾン川流域の熱帯林は",
+          "answer": "セルバ",
+          "after": "という。温帯林には、人が植えた"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B47",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯林は（　）が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の（　）などを利用する。アマゾン川流域の熱帯林は（　）という。温帯林には、人が植えた（　）が多い。暖温帯南部の常緑広葉樹林は（　）樹林、東北日本や欧州北部などには（　）林がみられる。亜寒帯の針葉樹の純林は（　）という。",
+      "answer": "人工林",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄47",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "という。温帯林には、人が植えた",
+          "answer": "人工林",
+          "after": "が多い。暖温帯南部の常緑広葉樹林は"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B48",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯林は（　）が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の（　）などを利用する。アマゾン川流域の熱帯林は（　）という。温帯林には、人が植えた（　）が多い。暖温帯南部の常緑広葉樹林は（　）樹林、東北日本や欧州北部などには（　）林がみられる。亜寒帯の針葉樹の純林は（　）という。",
+      "answer": "照葉",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄48",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "が多い。暖温帯南部の常緑広葉樹林は",
+          "answer": "照葉",
+          "after": "樹林、東北日本や欧州北部などには"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B49",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯林は（　）が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の（　）などを利用する。アマゾン川流域の熱帯林は（　）という。温帯林には、人が植えた（　）が多い。暖温帯南部の常緑広葉樹林は（　）樹林、東北日本や欧州北部などには（　）林がみられる。亜寒帯の針葉樹の純林は（　）という。",
+      "answer": "混合",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄49",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "樹林、東北日本や欧州北部などには",
+          "answer": "混合",
+          "after": "林がみられる。亜寒帯の針葉樹の純林は"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B50",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯林は（　）が混在するため、密林での伐採・運搬が難しい。高級家具材のマホガニーや、合板材の（　）などを利用する。アマゾン川流域の熱帯林は（　）という。温帯林には、人が植えた（　）が多い。暖温帯南部の常緑広葉樹林は（　）樹林、東北日本や欧州北部などには（　）林がみられる。亜寒帯の針葉樹の純林は（　）という。",
+      "answer": "タイガ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄50",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "林がみられる。亜寒帯の針葉樹の純林は",
+          "answer": "タイガ",
+          "after": "という。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B51",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "黒潮は（　）海流、親潮は（　）海流。ペルー沖には（　）海流（ペルー海流）が流れ、海域には（　）が生じる。1970年代には（　）現象で不漁となることがあった。",
+      "answer": "日本",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄51",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "黒潮は",
+          "answer": "日本",
+          "after": "海流、親潮は"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B52",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "黒潮は（　）海流、親潮は（　）海流。ペルー沖には（　）海流（ペルー海流）が流れ、海域には（　）が生じる。1970年代には（　）現象で不漁となることがあった。",
+      "answer": "千島",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄52",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "海流、親潮は",
+          "answer": "千島",
+          "after": "海流。ペルー沖には"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B53",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "黒潮は（　）海流、親潮は（　）海流。ペルー沖には（　）海流（ペルー海流）が流れ、海域には（　）が生じる。1970年代には（　）現象で不漁となることがあった。",
+      "answer": "フンボルト",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄53",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "海流。ペルー沖には",
+          "answer": "フンボルト",
+          "after": "海流（ペルー海流）が流れ、海域には"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B54",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "黒潮は（　）海流、親潮は（　）海流。ペルー沖には（　）海流（ペルー海流）が流れ、海域には（　）が生じる。1970年代には（　）現象で不漁となることがあった。",
+      "answer": "湧昇",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄54",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "海流（ペルー海流）が流れ、海域には",
+          "answer": "湧昇",
+          "after": "が生じる。1970年代には"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B55",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "黒潮は（　）海流、親潮は（　）海流。ペルー沖には（　）海流（ペルー海流）が流れ、海域には（　）が生じる。1970年代には（　）現象で不漁となることがあった。",
+      "answer": "エルニーニョ",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄55",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "が生じる。1970年代には",
+          "answer": "エルニーニョ",
+          "after": "現象で不漁となることがあった。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B56",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "北東大西洋には（　）バンクと（　）バンク、北西大西洋には（　）バンクなどの浅い漁場がある。日本近海では（　）の漁獲制限と完全養殖化が進む。沿岸から200海里の排他的経済水域は（　）とも略される。",
+      "answer": "ドッガー（グレートフィッシャーとの順不同）",
+      "explanation": "解答冊子 p.12–13 で照合。56・57は順不同。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄56",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "北東大西洋には",
+          "answer": "ドッガー（グレートフィッシャーとの順不同）",
+          "after": "バンクと"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B57",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "北東大西洋には（　）バンクと（　）バンク、北西大西洋には（　）バンクなどの浅い漁場がある。日本近海では（　）の漁獲制限と完全養殖化が進む。沿岸から200海里の排他的経済水域は（　）とも略される。",
+      "answer": "グレートフィッシャー（ドッガーとの順不同）",
+      "explanation": "解答冊子 p.12–13 で照合。56・57は順不同。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄57",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "バンクと",
+          "answer": "グレートフィッシャー（ドッガーとの順不同）",
+          "after": "バンク、北西大西洋には"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B58",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "北東大西洋には（　）バンクと（　）バンク、北西大西洋には（　）バンクなどの浅い漁場がある。日本近海では（　）の漁獲制限と完全養殖化が進む。沿岸から200海里の排他的経済水域は（　）とも略される。",
+      "answer": "グランド",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄58",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "バンク、北西大西洋には",
+          "answer": "グランド",
+          "after": "バンクなどの浅い漁場がある。日本近海では"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B59",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "北東大西洋には（　）バンクと（　）バンク、北西大西洋には（　）バンクなどの浅い漁場がある。日本近海では（　）の漁獲制限と完全養殖化が進む。沿岸から200海里の排他的経済水域は（　）とも略される。",
+      "answer": "マグロ（クロマグロ）",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄59",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "バンクなどの浅い漁場がある。日本近海では",
+          "answer": "マグロ（クロマグロ）",
+          "after": "の漁獲制限と完全養殖化が進む。沿岸から200海里の排他的経済水域は"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-B60",
+      "version": 2,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "北東大西洋には（　）バンクと（　）バンク、北西大西洋には（　）バンクなどの浅い漁場がある。日本近海では（　）の漁獲制限と完全養殖化が進む。沿岸から200海里の排他的経済水域は（　）とも略される。",
+      "answer": "EEZ（排他的経済水域）",
+      "explanation": "解答冊子 p.12–13 で照合。",
+      "max_points": 1,
+      "minutes": 1,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-930ae7a96e2d13322b7fdb94",
+      "source_page": "43",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "空欄60",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "memory",
+      "choices": [],
+      "blanks": [
+        {
+          "id": "answer",
+          "before": "の漁獲制限と完全養殖化が進む。沿岸から200海里の排他的経済水域は",
+          "answer": "EEZ（排他的経済水域）",
+          "after": "とも略される。"
+        }
+      ]
+    },
+    {
+      "id": "GEO-WINNING-20261206-E01",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "作物の起源地と伝播\n\n次の図A～Cは，稲，小麦，トウモロコシのいずれかの作物の主な起源地と伝播の方向を示したものである。A～Cと作物名との正しい組合せを，下の①～⑥のうちから一つ選べ。",
+      "answer": "⑥",
+      "explanation": "地図の凡例を見ると、斜線で塗られた範囲が「主な起源地」、矢印が「主な伝播の方向」を示している。作物を見分けるには、まず矢印の行き先より、斜線の位置に注目する。\n\nAの斜線はメキシコから中央アメリカにかけてあり、トウモロコシの起源地に当たる。Bは西アジアからカフカスにかけての範囲で、小麦に対応する。Cでは中国の長江中・下流域が起点になっており、稲に対応する。\n\nA・B・Cの順に並べると、トウモロコシ・小麦・稲になる。中央アメリカのトルティーヤや小麦を使うチャパティなど、各地の食文化も作物を思い出す手がかりになる。\n\n解説の出典　解答冊子 p.12",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ba8075881628e2865ccafb0e",
+      "source_page": "44",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "1",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/67768a90566082ad1022.jpeg",
+        "alt": "原本 p.44 の図表・選択肢",
+        "crops": [
+          {
+            "x": 13,
+            "y": 8,
+            "width": 20,
+            "height": 29,
+            "aspect": 0.9438
+          },
+          {
+            "x": 34,
+            "y": 6,
+            "width": 18,
+            "height": 15,
+            "aspect": 1.6423
+          }
+        ],
+        "text": "A・B・Cの順\n① 稲・小麦・トウモロコシ\n② 稲・トウモロコシ・小麦\n③ 小麦・稲・トウモロコシ\n④ 小麦・トウモロコシ・稲\n⑤ トウモロコシ・稲・小麦\n⑥ トウモロコシ・小麦・稲"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E02",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "小麦カレンダー\n\n右の図は，いくつかの小麦生産国について，小麦の収穫期，春小麦および冬小麦の播種期を示したものであり，①～④は，イギリス，インド，オーストラリア，フランスのいずれかである。インドに該当するものを，図中の①～④のうちから一つ選べ。",
+      "answer": "②",
+      "explanation": "表では、灰色が収穫期、○が春小麦の播種期、△が冬小麦の播種期を表す。まず灰色の時期を比べると、①だけが年末から年始にかけて収穫する。候補のうちオーストラリアだけが南半球にあり、北半球の国とは栽培の季節が半年ほどずれる。\n\n次に北半球の候補を比べる。②には秋の△があり、翌年の春に灰色が続く。冬小麦は秋にまいて冬を越させる品種で、インドではこの作型で雨季に入る前に収穫する。春にまいて夏から秋に収穫する春小麦は、冬が寒い地域などで栽培される。\n\n③と④には春まきの○もある。フランスの③は④より収穫が早い。④はフランスより冷涼なイギリスで、生育に時間がかかり収穫期が遅い。\n\n解説の出典　解答冊子 p.12",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ba8075881628e2865ccafb0e",
+      "source_page": "44",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "2",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/67768a90566082ad1022.jpeg",
+        "alt": "原本 p.44 の図表・選択肢",
+        "crops": [
+          {
+            "x": 28,
+            "y": 38,
+            "width": 24,
+            "height": 17,
+            "aspect": 1.9321
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E03",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "立地条件と生産性",
+      "batch": "Winning COM.-PASS",
+      "prompt": "農業立地\n\n農業立地には市場からの距離に加え様々な要因が作用する。次の図中のア～ウは，米，野菜，果樹のいずれかについて，東日本の14都県における，東京からの距離と農地面積当たり収益の推計値＊を示したものである。また，図のA～Cは，田，畑，樹園地のいずれかについて，その14都県の農地面積の構成比を指数で示したものである。野菜と畑との正しい組合せを，下の①～⑨のうちから一つ選べ。\n＊農地面積当たり収益は，作物別農業産出額を田，畑，樹園地の面積で割った値。",
+      "answer": "⑥",
+      "explanation": "上の散布図は横軸が東京からの距離、縦軸が農地1 ha当たりの収益である。イは東京に近い地点で収益が高く、遠い地点では低くなる。新鮮さが重視される野菜は、大消費地まで短時間で届けられる近郊で高い収益を得やすいため、イに当たる。\n\nアは距離が変わっても収益が低めで大きく変わらない。各地で生産・消費される米の特徴と合う。ウは東京から離れても収益が高い地点がある。青森のリンゴや山形のサクランボのように、特産地でまとまって生産される果樹の特徴と合う。\n\n下の地図では色が濃いほど、その農地の割合が全国の構成比に比べて高い。Aは新潟・秋田などの米どころで高いので田、Bは果物の産地が目立つので樹園地、Cは東京周辺で高いので野菜栽培に使われる畑である。野菜と畑の組み合わせはイ・Cとなる。\n\n解説の出典　解答冊子 p.12",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ba8075881628e2865ccafb0e",
+      "source_page": "44",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "3",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 9,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/67768a90566082ad1022.jpeg",
+        "alt": "原本 p.44 の図表・選択肢",
+        "crops": [
+          {
+            "x": 29,
+            "y": 56,
+            "width": 23,
+            "height": 29,
+            "aspect": 1.0854
+          },
+          {
+            "x": 10,
+            "y": 78,
+            "width": 22,
+            "height": 19,
+            "aspect": 1.5846
+          }
+        ],
+        "text": "野菜・畑の順\n① ア・A\n② ア・B\n③ ア・C\n④ イ・A\n⑤ イ・B\n⑥ イ・C\n⑦ ウ・A\n⑧ ウ・B\n⑨ ウ・C"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E04",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "三大穀物と大豆\n\n次の図は，世界における三大穀物と大豆について，収穫面積と1 ha当たりの収量の変化を示したものである。図に関することがらについて述べた文章として下線部が最も適当なものを，後の①～④のうちから一つ選べ。",
+      "answer": "②",
+      "explanation": "横軸は収穫面積、縦軸は1 ha当たりの収量である。年代を表す白丸（1960年代）と黒丸（2000年代）の高さを、作物ごとに比べる。トウモロコシは約2 tから5 t弱まで伸びており、4作物の中で縦方向の増加幅が最も大きい。このことから②の下線部を選べる。\n\n①は、大豆の収穫面積が大きく増えたこと自体はグラフで読める。気候変動を主な原因とする説明は図からは判断できず、世界的な需要の拡大とブラジルやアルゼンチンでの増産が背景にある。③の米は約2 tから約4 tへの増加で、およそ2倍である。\n\n④の小麦は1980年代から2000年代にかけて収穫面積が減っている。図が示すのは面積と単収であり、世界の需要が満たされたかどうかは分からない。他の作物への転換なども考える必要がある。\n\n解説の出典　解答冊子 p.12",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ba8075881628e2865ccafb0e",
+      "source_page": "45",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "4",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "text": "① 大豆は，三大穀物と比べて，1960年代から2000年代にかけて最も収穫面積が拡大した。これは，気候変動によって栽培適地が拡大したことが主な要因と考えられる。\n② トウモロコシは，他の作物と比べて，1960年代から2000年代にかけて1 ha当たりの収量が最も増えた。近年の増収は，遺伝子組み換え技術の導入などが要因と考えられる。\n③ 米は，1960年代から2000年代にかけて1 ha当たりの収量が3倍以上となった。この間の増収は，「緑の革命」をはじめとする技術革新などが要因と考えられる。\n④ 小麦は，1980年代から2000年代にかけて他の作物への転換などによって収穫面積が減少した。これは，世界の食料需要に対して十分な小麦の供給が行われたことが主な要因と考えられる。",
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/67768a90566082ad1022.jpeg",
+        "alt": "原本 p.45 の図表・選択肢",
+        "crops": [
+          {
+            "x": 79,
+            "y": 8,
+            "width": 19,
+            "height": 29,
+            "aspect": 0.8966
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E05",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯の農作物\n\n次の図aとbは，バナナ＊の生産量と輸出量の上位5か国のいずれかを示したものである。これらを見て話し合った二人の生徒の会話文中の空欄アとイに当てはまる語句の組合せとして最も適当なものを，後の①～④のうちから一つ選べ。\n＊調理用のバナナを含む。",
+      "answer": "④",
+      "explanation": "図bでは、南アジアのインドと東アジアの中国が塗られている。2017年の資料では、この2か国はバナナを多く生産する一方で国内消費も多く、輸出上位を示す図aには現れない。したがって、生産量の上位5か国を示す図はbである。\n\n図aではエクアドル、グアテマラ、コスタリカなど中南米の国と、東南アジアのフィリピンが目立つ。日本の店でフィリピン産などを見かけるのは、買い手に届く品物が生産量より輸出量の影響を受けるためである。\n\n生産量と輸出量がともに多い国では、国内で食べることに加えて、販売目的で生産する割合が高い。この作物を商品作物と呼ぶ。空欄はアがb、イが商品作物になる。\n\n解説の出典　解答冊子 p.12–13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ba8075881628e2865ccafb0e",
+      "source_page": "45",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "5",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/67768a90566082ad1022.jpeg",
+        "alt": "原本 p.45 の図表・選択肢",
+        "crops": [
+          {
+            "x": 74,
+            "y": 34,
+            "width": 24,
+            "height": 18,
+            "aspect": 1.8247
+          }
+        ],
+        "text": "マリナ「バナナの生産量上位5か国には，日本のお店ではあまり見かけない生産国も多く，（ ア ）が生産量を示した図とわかるね」\nトオル「生産量と輸出量が両方とも多い国は，（ イ ）として生産するバナナの割合が高いと考えられるね」\n\nア・イの順\n① a・自給的な作物\n② a・商品作物\n③ b・自給的な作物\n④ b・商品作物"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E06",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "アジア各国の国土の特徴\n\n次の表は，国土の面積＊に占める耕地，牧場・牧草地，森林，その他の割合を国別に示したものであり，①～④は，アラブ首長国連邦，カンボジア，日本，モンゴルのいずれかである。カンボジアに該当するものを，表中の①～④のうちから一つ選べ。\n＊内水面面積を除く。",
+      "answer": "①",
+      "explanation": "表の中で割合が特に大きい欄から国を割り当てる。④は牧場・牧草地が68.2％で、草原が広く遊牧が盛んなモンゴル。③は「その他」が90.0％で耕地が1.3％しかなく、砂漠が広いアラブ首長国連邦に当たる。\n\n②は森林が68.4％、耕地が11.8％、牧場・牧草地が0.9％で、山地・森林が多い日本に当たる。残る①は森林が43.1％ありながら、耕地も26.4％を占める。東南アジアに位置し稲作が盛んなカンボジアは①である。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ba8075881628e2865ccafb0e",
+      "source_page": "45",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "6",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/67768a90566082ad1022.jpeg",
+        "alt": "原本 p.45 の図表・選択肢",
+        "crops": [
+          {
+            "x": 76,
+            "y": 58,
+            "width": 22,
+            "height": 15,
+            "aspect": 2.0072
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E07",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "主要な穀物と家畜",
+      "batch": "Winning COM.-PASS",
+      "prompt": "高山地域の農牧業\n\n次のア～ウは，アンデス山脈中央部，チベット高原，ヒマラヤ山脈南面のいずれかの地域における自然と生活について述べた文章である。ア～ウに該当する高山地域の組合せとして正しいものを，下の①～④のうちから一つ選べ。",
+      "answer": "②",
+      "explanation": "アの手がかりは永久凍土と岩塩である。夏が短い高原では、放牧のほか、生育期間の短い大麦やソバを栽培する。羊毛と、乾いた湖底から得られる岩塩を取引する記述も、チベット高原に対応する。\n\nイに出てくるヤクはチベットでも飼われるため、動物名だけで地域を決めると迷いやすい。ここでは、急斜面で標高4,000 m付近を境に針葉樹林から氷河に変わることと、森林伐採や土壌侵食が問題になっていることを合わせて読む。これがヒマラヤ山脈南面に当たる。\n\nウは低い場所でトウモロコシ、高い場所でジャガイモを作り分ける地域である。ジャガイモを乾燥させて保存食のチューニョにすることも、アンデス山脈中央部の手がかりになる。並びはチベット高原・ヒマラヤ山脈南面・アンデス山脈中央部である。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ba8075881628e2865ccafb0e",
+      "source_page": "45",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "7",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "text": "ア　高山ツンドラと永久凍土の広がるこの地域では，主として放牧が行われている。短い夏の間には，大麦やソバなどが栽培されるところもある。羊の毛織物や干上がった湖底でとれる岩塩が主要な交易品である。\nイ　標高4,000 m以下では針葉樹林の広がる急斜面が，それ以上では氷河がみられる。夏には森林限界よりも高い場所までヤクの移牧が行われている。近年，森林の過剰な伐採や土壌侵食などの問題が起こっている。\nウ　標高の低いところではトウモロコシや小麦が，高いところではジャガイモが栽培されている。冬の乾燥と気温の日較差を利用して，農民はジャガイモを足で踏み，水分をしぼり出して保存食品に仕上げている。\n\nア・イ・ウの順\n① アンデス山脈中央部・チベット高原・ヒマラヤ山脈南面\n② チベット高原・ヒマラヤ山脈南面・アンデス山脈中央部\n③ ヒマラヤ山脈南面・アンデス山脈中央部・チベット高原\n④ ヒマラヤ山脈南面・チベット高原・アンデス山脈中央部"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E08",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "農業地域の分布\n\n次の図中のA～Cは，企業的穀物農業地域，混合農業地域，プランテーション農業地域のいずれかである。A～Cと農業地域名との正しい組合せを，次の①～⑥のうちから一つ選べ。",
+      "answer": "②",
+      "explanation": "まず凡例と模様を照らし合わせる。Aの縦線はウクライナ周辺からカザフステップに続く。肥沃な黒土のチェルノーゼムが分布し、広い耕地で小麦などを大規模に生産する企業的穀物農業に当たる。\n\nBの黒い部分はアフリカや東南アジアの熱帯に散らばっている。コーヒー・茶・カカオなどを販売用に大規模栽培するプランテーション農業である。Cの網目は中部ヨーロッパを中心に広がり、作物栽培と家畜の飼育を同じ経営で組み合わせる混合農業に当たる。\n\n以上から、A・B・Cは企業的穀物農業・プランテーション農業・混合農業の順となる。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ff6cd35e85b567e9c9e32c51",
+      "source_page": "46",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "8",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a4b982e757e8c5471d2c.jpeg",
+        "alt": "原本 p.46 の図表・選択肢",
+        "crops": [
+          {
+            "x": 27,
+            "y": 4,
+            "width": 22,
+            "height": 26,
+            "aspect": 1.09
+          }
+        ],
+        "text": "A・B・Cの順\n① 企業的穀物農業・混合農業・プランテーション農業\n② 企業的穀物農業・プランテーション農業・混合農業\n③ 混合農業・企業的穀物農業・プランテーション農業\n④ 混合農業・プランテーション農業・企業的穀物農業\n⑤ プランテーション農業・企業的穀物農業・混合農業\n⑥ プランテーション農業・混合農業・企業的穀物農業"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E09",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "自然環境と農業の特徴\n\n次の図中の地点ア～エの周辺における自然環境と農業の特徴について述べた文として最も適当なものを，後の①～④のうちから一つ選べ。",
+      "answer": "①",
+      "explanation": "アは黒海の北にある。ここには肥沃な黒土のチェルノーゼムが分布し、比較的冷涼で少雨の環境を利用して小麦などが作られる。この位置と作物の対応が①の判断材料である。\n\nイはアラビア半島の乾燥地域に位置する。オアシスで代表的な作物はナツメヤシで、②のアブラヤシは高温多雨の地域に向く。ウは赤道近くの多雨地域なので、③のように雨季と乾季がはっきりする地域として扱うのは不適切である。\n\nエは南アフリカの南西端で、ブドウ栽培がみられる地中海性気候の地域である。この気候では夏に乾燥し冬に雨が降りやすいため、④は降水の季節が逆になっている。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ff6cd35e85b567e9c9e32c51",
+      "source_page": "46",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "9",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "text": "① アの周辺は，降水量の季節変化が少ない冷涼な気候であり，肥沃な土壌をいかして小麦などが栽培されている。\n② イの周辺は，1年中乾燥する気候であり，オアシスや灌漑施設を利用してアブラヤシなどが栽培されている。\n③ ウの周辺は，雨季と乾季が明瞭な高温の気候であり，焼畑によりキャッサバなどが栽培されている。\n④ エの周辺は，冬より夏の降水量が多い温暖な気候であり，ブドウなどが栽培されている。",
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a4b982e757e8c5471d2c.jpeg",
+        "alt": "原本 p.46 の図表・選択肢",
+        "crops": [
+          {
+            "x": 33,
+            "y": 31,
+            "width": 16,
+            "height": 25,
+            "aspect": 0.8244
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E10",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "伝統的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "畜産業\n\n次の①～④の文は，アルゼンチン，インド，オーストラリア，スイスのいずれかの国の畜産業の特徴について述べたものである。アルゼンチンに該当するものを，次の①～④のうちから一つ選べ。",
+      "answer": "①",
+      "explanation": "①にある「平坦で肥沃な土地」は、アルゼンチンのパンパを指す。牧草地として使える広い平原に大牧場が成立し、牛の飼育が盛んになった。19世紀後半に冷凍技術が発達すると、牛肉を冷凍船に積んでヨーロッパなどの遠い消費地に輸出できるようになった。\n\n②はメリノ種の羊と羊毛輸出の組み合わせからオーストラリア。③は夏に山地で放牧し、冬にふもとの畜舎で飼う乳牛の移牧からスイス。④は牛や水牛の役畜利用と乳生産の増加からインドに当たる。インドでは集乳や流通を整えて乳の生産を増やした動きが「白い革命」と呼ばれる。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ff6cd35e85b567e9c9e32c51",
+      "source_page": "46",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "10",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "text": "① 19世紀後半の冷凍技術の発達により遠隔の大消費地へ牛肉の輸出が可能となり，平坦で肥沃な土地に広がる大牧場での牛の飼育が盛んになった。\n② 乾燥した地域が広く分布することから，スペインを原産地とするメリノ種が多く飼育され，世界最大の羊毛の輸出国となっている。\n③ 乳牛を，夏には山地で放牧し，冬には麓の牛舎で飼育する移牧が行われ，バターやチーズなどの乳製品を生産している。\n④ 牛や水牛の飼育頭数が多く，役畜として利用されてきたほか，近年は流通網の整備や品種改良などにより乳の生産量が増加し，「白い革命」とよばれる。"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E11",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "灌漑面積の割合と穀物生産\n\n次の図は，いくつかの地域における耕作地に占める灌漑面積の割合と，1 ha当たりの穀物収量を示したものであり，①～④は，アフリカ，中央・西アジア，東アジア，ヨーロッパのいずれかである。東アジアに該当するものを，図中の①～④のうちから一つ選べ。",
+      "answer": "③",
+      "explanation": "まず軸を確認する。横軸は耕作地に占める灌漑面積の割合、縦軸は1 ha当たりの穀物収量である。右側の点ほど灌漑の割合が高く、上側の点ほど同じ面積から多く収穫できる。③は灌漑の割合が約5割で、穀物収量は約6 tと4点の中で最も高い。\n\n東アジアではモンスーンの降水を利用し、水路などで水田に必要な水を供給する。水の管理や労働を集中的に行う稲作が広いため、灌漑の割合と面積当たりの収量がともに高い③と合う。\n\n④は灌漑割合が高くても収量が低い、乾燥地の多い中央・西アジア。②は灌漑割合が低くても収量が比較的高いヨーロッパ。①は両指標が低く、干ばつが生産の制約となる地域を含むアフリカに当たる。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ff6cd35e85b567e9c9e32c51",
+      "source_page": "46",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "11",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a4b982e757e8c5471d2c.jpeg",
+        "alt": "原本 p.46 の図表・選択肢",
+        "crops": [
+          {
+            "x": 31,
+            "y": 76,
+            "width": 17,
+            "height": 19,
+            "aspect": 1.1526
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E12",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "三大穀物の輸出状況\n\n次の表は，三大穀物の輸出状況について示したものであり，ア～ウは，小麦，米，トウモロコシのいずれかである。作物名とア～ウとの正しい組合せを，後の①～⑥のうちから一つ選べ。",
+      "answer": "②",
+      "explanation": "表の左の百分率は世界の生産量のうち輸出された割合、右の百分率は世界全体の輸出量のうち主な輸出元地域が占める割合である。ウは、輸出元としてアジアの割合が78.2％と大きい。生産量に対する輸出の割合は5.7％にとどまり、国内での消費が多い米の特徴と一致する。\n\nアはヨーロッパが世界の輸出量の57.9％を占める。ロシアを含むヨーロッパは、比較的冷涼な地域でも栽培できる小麦の大きな生産・輸出地域である。アを小麦とすると、中央・南アメリカを主要輸出元とするイがトウモロコシに当たる。\n\nつまり小麦・米・トウモロコシの順はア・ウ・イである。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ff6cd35e85b567e9c9e32c51",
+      "source_page": "47",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "12",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a4b982e757e8c5471d2c.jpeg",
+        "alt": "原本 p.47 の図表・選択肢",
+        "crops": [
+          {
+            "x": 50,
+            "y": 10,
+            "width": 27,
+            "height": 17,
+            "aspect": 2.0459
+          }
+        ],
+        "text": "小麦・米・トウモロコシの順\n① ア・イ・ウ\n② ア・ウ・イ\n③ イ・ア・ウ\n④ イ・ウ・ア\n⑤ ウ・ア・イ\n⑥ ウ・イ・ア"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E13",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "農産物の輸出\n\n次の表中のア～ウは，それぞれアメリカ合衆国，デンマーク，スペインの農産物輸出上位5品目を示したものであり，右の図はその3か国における国土面積に占める耕地面積の割合と，国内総生産（GDP）に占める農林水産業の割合を示したものである。ア～ウとA～Cとの正しい組合せを，後の①～⑥のうちから一つ選べ。",
+      "answer": "⑤",
+      "explanation": "表のアとイは、どちらも豚肉が輸出品目の1位なので、2位以下を見る。アはチーズが上位で、酪農が盛んなデンマークに当たる。イはオリーブ油、ワイン、柑橘類が並ぶので地中海式農業が盛んなスペイン。ウは大豆・トウモロコシ・牛肉・小麦が上位のアメリカ合衆国である。\n\n散布図の横軸は「耕地面積そのもの」ではなく国土に占める割合である。国土の広いアメリカ合衆国は耕地面積の割合が約16％でBに当たる。デンマークは耕地の割合が3か国の中で最も高いのでC。農林水産業のGDP比率が3点の中で最も高いAがスペインとなる。\n\n表のア・イ・ウに対応する点はC・A・Bである。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ff6cd35e85b567e9c9e32c51",
+      "source_page": "47",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "13",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a4b982e757e8c5471d2c.jpeg",
+        "alt": "原本 p.47 の図表・選択肢",
+        "crops": [
+          {
+            "x": 51,
+            "y": 38,
+            "width": 25,
+            "height": 13,
+            "aspect": 2.4772
+          },
+          {
+            "x": 78,
+            "y": 26,
+            "width": 20,
+            "height": 21,
+            "aspect": 1.2268
+          }
+        ],
+        "text": "林・水産物を除く。\n＊調整食料品とは複数の原料を混合した食品のこと。\n＊＊粗製生産品とは精製されていない生産品のこと。\n＊＊＊ペストリーとは小麦粉を練ってパイ状に焼いた料理の総称。\n\nア・イ・ウの順\n① A・B・C\n② A・C・B\n③ B・A・C\n④ B・C・A\n⑤ C・A・B\n⑥ C・B・A"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E14",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "商業的な農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "食料の輸出入\n\n次の図は，いくつかの品目について，世界における2019年の2国・地域間の輸出入量の上位9件を示したものであり，カ～クは，果実類，牛肉，穀物のいずれかである。品目名とカ～クとの正しい組合せを，後の①～⑥のうちから一つ選べ。",
+      "answer": "⑥",
+      "explanation": "凡例を見て、矢印が輸出元から輸出先へ向いていることと、太い矢印ほど上位の取引を示すことを確認する。カではアメリカ合衆国から日本・メキシコへ、黒海周辺からエジプトへ向かう流れが目立つ。アメリカ合衆国やロシア、ウクライナは小麦やトウモロコシなどの主要な産地なので、カは穀物と判断できる。\n\nキはブラジルやアルゼンチン、オーストラリアからアジアへの流れが目立つ。ブラジルやオーストラリアは牛肉の主な輸出国で、オーストラリアから日本へ向かう矢印も手がかりになる。\n\nクにはアメリカ合衆国の周辺からアメリカ合衆国に入る流れがある。中南米産のバナナやメロンなどの輸入に対応し、果実類と判断できる。果実類・牛肉・穀物の順に並べるとク・キ・カである。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-ff6cd35e85b567e9c9e32c51",
+      "source_page": "47",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "14",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a4b982e757e8c5471d2c.jpeg",
+        "alt": "原本 p.47 の図表・選択肢",
+        "crops": [
+          {
+            "x": 51,
+            "y": 61,
+            "width": 47,
+            "height": 15,
+            "aspect": 4.0363
+          },
+          {
+            "x": 51,
+            "y": 75,
+            "width": 24,
+            "height": 17,
+            "aspect": 1.8186
+          },
+          {
+            "x": 80,
+            "y": 75,
+            "width": 11,
+            "height": 8,
+            "aspect": 1.7712
+          }
+        ],
+        "text": "果実類・牛肉・穀物の順\n① カ・キ・ク\n② カ・ク・キ\n③ キ・カ・ク\n④ キ・ク・カ\n⑤ ク・カ・キ\n⑥ ク・キ・カ"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E15",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "食料生産の推移\n\n次の図は，アジア，アフリカ，北アメリカ，ヨーロッパのいずれかにおける人口1人当たりの食料生産の水準を，2004～2006年の平均を100とする指数で示したものである。アジアに該当するものを，図中の①～④のうちから一つ選べ。",
+      "answer": "①",
+      "explanation": "縦軸は、2004〜2006年の平均を100とした「人口1人当たり」の食料生産指数である。たとえば1965年に50なら、その地域の1人当たり生産水準が基準時期のおよそ半分だったことを表す。各地域の生産量の大小を直接比べるグラフではない。\n\n①は1960年代に50台と低く、その後は基準年を越えて上昇する。アジアでは緑の革命で高収量品種が広がったほか、中国で生産責任制の導入後に生産が伸びた。人口が増える中でも1人当たりの生産が長く伸びる曲線が①に当たる。\n\n③は1960年代以降に低下する時期があり、人口増加に生産が追いつきにくかったアフリカ。④は1980年代までは伸び、その後は生産過剰への対策などで伸びが止まったヨーロッパ。②は北アメリカに当たる。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-6370acef9f15f42623fa1582",
+      "source_page": "48",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "15",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a3a0e3c00d035f7a7600.jpeg",
+        "alt": "原本 p.48 の図表・選択肢",
+        "crops": [
+          {
+            "x": 28,
+            "y": 3,
+            "width": 21.5,
+            "height": 21,
+            "aspect": 1.3598
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E16",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "各国群の農業の特徴\n\n次の図中の国群A～Cは，アメリカ合衆国とカナダ，スリランカとフィリピン，ドイツとフランスのいずれかである。また，後の文ア～ウは，A～Cのいずれかにおける農業の特徴について述べたものである。A～Cとア～ウとの組合せとして最も適当なものを，後の①～⑥のうちから一つ選べ。",
+      "answer": "②",
+      "explanation": "まず説明文から国を対応づける。アの広い耕地と輸出向け穀物はアメリカ合衆国・カナダの企業的農業、イの水田と多くの労働力はスリランカ・フィリピンの集約的な稲作、ウの地力を維持する輪作はドイツ・フランスの畑作に当たる。\n\nグラフの横軸は耕地1 ha当たり、縦軸は農民1人当たりの穀物生産額である。Aは縦軸が最も高く、機械で広い耕地を少人数で耕すアに対応する。Cは横軸が高い一方、縦軸が低い。面積当たりの収穫を上げるために多くの人手を投入するイに対応する。\n\n残るBがウで、A・B・Cに対応する説明はア・ウ・イとなる。\n\n解説の出典　解答冊子 p.13",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-6370acef9f15f42623fa1582",
+      "source_page": "48",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "16",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "text": "ア　この2か国では，広大な土地をいかして，輸出向けの穀物などを生産する企業的農業が普及している。\nイ　この2か国では，農地の多くを水田が占め，多くの労働力を投入する稲作農業が普及している。\nウ　この2か国では，農地の地力を維持するため，多様な作物を組み合わせた輪作による畑作農業が普及している。\n\nA・B・Cの順\n① ア・イ・ウ\n② ア・ウ・イ\n③ イ・ア・ウ\n④ イ・ウ・ア\n⑤ ウ・ア・イ\n⑥ ウ・イ・ア",
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a3a0e3c00d035f7a7600.jpeg",
+        "alt": "原本 p.48 の図表・選択肢",
+        "crops": [
+          {
+            "x": 34,
+            "y": 29,
+            "width": 15.5,
+            "height": 22,
+            "aspect": 0.9357
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E17",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "穀物消費の用途\n\n次の図は，いくつかの国における穀物消費量の用途別割合を示したものである。図中のAとBはトウモロコシと麦類＊のいずれか，ア～ウはアメリカ合衆国，ナイジェリア，フランスのいずれかである。麦類とアメリカ合衆国との正しい組合せを，後の①～⑥のうちから一つ選べ。\n＊小麦，大麦，エン麦の合計。",
+      "answer": "⑥",
+      "explanation": "100％積み上げ棒グラフの白い部分は「燃料用・その他」、灰色は飼料用、黒は食用を示す。Aのウでは白い部分が棒の半分以上を占める。燃料のバイオエタノールに利用される穀物はトウモロコシなので、Aはトウモロコシ、Bは小麦・大麦・エン麦を含む麦類に当たる。\n\nトウモロコシの燃料向け利用がとくに多いウがアメリカ合衆国である。食用の割合が高いアがナイジェリア、トウモロコシは飼料用の割合が高いイがフランスと判断できる。問われている組み合わせは麦類B・アメリカ合衆国ウとなる。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-6370acef9f15f42623fa1582",
+      "source_page": "48",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "17",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a3a0e3c00d035f7a7600.jpeg",
+        "alt": "原本 p.48 の図表・選択肢",
+        "crops": [
+          {
+            "x": 6,
+            "y": 59,
+            "width": 27,
+            "height": 12,
+            "aspect": 2.9883
+          }
+        ],
+        "text": "麦類・アメリカ合衆国の順\n① A・ア\n② A・イ\n③ A・ウ\n④ B・ア\n⑤ B・イ\n⑥ B・ウ"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E18",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "地域別の穀物輸出入\n\n次の図は，世界における穀物の輸出入量を地域別に集計＊したものであり，アとイは輸出量と輸入量のいずれか，AとBは北アメリカとヨーロッパのいずれかである。輸入量と北アメリカとの正しい組合せを，後の①～④のうちから一つ選べ。\n＊同一地域内の各国間の輸出入量も含まれる。",
+      "answer": "②",
+      "explanation": "アとイのどちらが輸入かを、アフリカの棒で判定する。アフリカは需要を補う穀物の輸入が多く、棒が長いアが輸入量に当たる。アジアも米や小麦を多く生産する一方、人口が多く国内需要が大きいので、図ではアの棒が長い。\n\n次にAとBを比べる。Aは輸出量のイも大きく、輸入量のアもBより大きい。図は同じ地域内の貿易も含むため、ロシア・フランス・ウクライナなどの輸出を含むヨーロッパと判断できる。Bは輸入が少なく輸出が多い。穀物を大量に生産・輸出するアメリカ合衆国とカナダを含む北アメリカに当たる。\n\nしたがって、輸入量はア、北アメリカはBである。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-6370acef9f15f42623fa1582",
+      "source_page": "49",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "18",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a3a0e3c00d035f7a7600.jpeg",
+        "alt": "原本 p.49 の図表・選択肢",
+        "crops": [
+          {
+            "x": 23,
+            "y": 71,
+            "width": 26,
+            "height": 24,
+            "aspect": 1.4388
+          }
+        ],
+        "text": "輸入量・北アメリカの順\n① ア・A\n② ア・B\n③ イ・A\n④ イ・B"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E19",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "企業的農業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "ラテンアメリカの作付面積の推移\n\n次の図1中のAとBは，南アメリカにおけるコーヒー豆と大豆のいずれかの作付面積の推移について，2000年の値を100とした指数で示したものである。また，後の図2中のアとイは，南アメリカにおけるコーヒー豆と大豆のいずれかの国別生産量について，上位3か国の割合を示したものである。コーヒー豆に該当する記号の正しい組合せを，後の①～④のうちから一つ選べ。",
+      "answer": "④",
+      "explanation": "図1は作付面積の推移を指数で示す。Aは2000年前後から急増する。南アメリカでは、輸出需要に応じてブラジルやアルゼンチンで大豆の作付けが拡大した。増加が急なAが大豆で、もう一方のBがコーヒー豆となる。\n\n図2は2023年の国別生産割合である。アとイではどちらもブラジルが最大なので、ブラジルだけでは判別できない。アではアルゼンチンとパラグアイが続くので大豆。イではコロンビアとペルーが続くのでコーヒー豆である。\n\nコーヒー豆は図1のBと図2のイを組み合わせる。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-6370acef9f15f42623fa1582",
+      "source_page": "49",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "19",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "text": "① A—ア　② A—イ　③ B—ア　④ B—イ",
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a3a0e3c00d035f7a7600.jpeg",
+        "alt": "原本 p.49 の図表・選択肢",
+        "crops": [
+          {
+            "x": 51,
+            "y": 13,
+            "width": 22,
+            "height": 17,
+            "aspect": 1.7188
+          },
+          {
+            "x": 74,
+            "y": 13,
+            "width": 22,
+            "height": 15,
+            "aspect": 1.948
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E20",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "熱帯の農業・食料問題\n\n熱帯域における農業問題や食料問題，およびそれらの解決策についてまとめた文として最も適当なものを，次の①～④のうちから一つ選べ。",
+      "answer": "③",
+      "explanation": "一つの作物が輸出の大半を占める国では、その作物が不作になったり、国際価格が下がったりすると、国が得る外貨や農家の収入が大幅に減る。複数の作物を作ると価格や収穫の変動を分散できる。自給作物を増やせば、食料供給も輸入や輸出作物の収入に頼りすぎずに済む。これが③の理由である。\n\n①では干ばつへの備えが示されていない。従来の農法を進めるだけで安定した食料供給が得られるとは限らない。②のように焼畑の休耕期間を縮めると、植生と地力が回復する前に再び耕すことになり、土地の生産力が落ちやすい。④は子どもの労働を増やす案で、教育機会を失い、長期的な貧困の解決には結びつきにくい。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-6370acef9f15f42623fa1582",
+      "source_page": "49",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "20",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "text": "① 干ばつなどの自然災害が原因で起こる飢饉に対応するためには，その地域で古くから行われている農業を推進していくことが重要となる。\n② 持続的に食料供給量を確保するためには，焼畑農業で土地の利用サイクルを早めることで生産性を高めていく必要がある。\n③ 単一作物を栽培し輸出している国は，国際価格の変動の影響を受けやすいため，生産品目の多角化や自給作物の生産を進めることが重要である。\n④ 慢性的な貧困による飢餓を解消するためには，子どもも積極的に農業に参加させることで労働力を確保し，世帯収入を増やしていく必要がある。"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E21",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "遺伝子組み換え作物の展開\n\n次の図は，世界における遺伝子組み換え作物の栽培状況と栽培面積の上位5か国を示したものである。図に関することがらについて述べた文章中の下線部①～④のうちから最も適当なものを一つ選べ。",
+      "answer": "④",
+      "explanation": "図の記号は栽培作物、網掛けは2019年に遺伝子組換え作物の栽培面積が上位5か国に入る国を示す。利用の程度や制度は国によって異なり、食用作物への利用を制限したり、栽培自体を認めなかったりする国もある。④はこの違いを述べている。\n\n①は害虫への耐性を持つ品種などがあっても、すべての農薬を使わずに済むとした点が誤りである。②のようにOECD加盟国が中心と考えると、図に示されているアフリカやアジアの栽培国を見落とす。③は上位国を一律に大規模企業経営とみなしている。上位5か国に含まれるインドでは、小規模農家による栽培も広くみられる。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-6370acef9f15f42623fa1582",
+      "source_page": "49",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "21",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "text": "遺伝子組み換え作物を導入することで，①農薬の使用をなくし，単位面積当たりの収量を向上させることができるため，その栽培面積は拡大している。②栽培国数の内訳をみると，発展途上国よりもOECD加盟国の方が多い。遺伝子組み換え作物の栽培拡大の背景には，多国籍アグリビジネスの存在がある。③栽培面積の上位5か国は，国土面積が広く，いずれの国でも企業的な大規模農業が中心に行われている。また，世界では，④遺伝子組み換え作物の栽培を食用の作物以外に限定したり，栽培自体を行わない国がみられる。",
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/a3a0e3c00d035f7a7600.jpeg",
+        "alt": "原本 p.49 の図表・選択肢",
+        "crops": [
+          {
+            "x": 53,
+            "y": 59,
+            "width": 43,
+            "height": 23,
+            "aspect": 2.4831
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E22",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "農業をめぐる動き",
+      "batch": "Winning COM.-PASS",
+      "prompt": "日本の肉類輸入先の変遷\n\n次の図は，日本における牛肉と鶏肉の国別輸入量の推移を示したものであり，A～Cは，アメリカ合衆国，オーストラリア，中国＊のいずれかである。図中のA～Cと国名との正しい組合せを，①～⑥のうちから一つ選べ。\n＊台湾，ホンコン，マカオを含まない。",
+      "answer": "③",
+      "explanation": "上段の牛肉と下段の鶏肉を分けて読む。牛肉のBは2000年に大きな割合を占めるが、2005年の棒からは消えている。この時期に注目すると、2003年にアメリカ合衆国でBSE感染牛が確認され、日本が同国産牛肉の輸入を停止したことに対応する。Bがアメリカ合衆国で、2005年も日本が牛肉を多く輸入したAはオーストラリアとなる。\n\n次に鶏肉を見る。Cは2000年まで目立つものの、2005年に大きく落ち込んでいる。中国などで鳥インフルエンザが流行した時期と重なり、Cが中国に当たると判断できる。\n\nA・B・Cの順はオーストラリア・アメリカ合衆国・中国である。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-50963846debb8395f94b4362",
+      "source_page": "50",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "22",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/1332467ae086abfe263d.jpeg",
+        "alt": "原本 p.50 の図表・選択肢",
+        "crops": [
+          {
+            "x": 8,
+            "y": 12,
+            "width": 19,
+            "height": 15,
+            "aspect": 1.7277
+          }
+        ],
+        "text": "A・B・Cの順\n① アメリカ合衆国・オーストラリア・中国\n② アメリカ合衆国・中国・オーストラリア\n③ オーストラリア・アメリカ合衆国・中国\n④ オーストラリア・中国・アメリカ合衆国\n⑤ 中国・アメリカ合衆国・オーストラリア\n⑥ 中国・オーストラリア・アメリカ合衆国"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E23",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "森林減少\n\n世界には，人間活動により自然環境が大きく変化した地域がみられる。次の図は，2000年から2022年にかけて森林が減少した地域を示したものである。図に関することがらについて述べた文として下線部が適当でないものを，後の①～④のうちから一つ選べ。",
+      "answer": "②",
+      "explanation": "この問は「適当でないもの」を選ぶ。地図の濃い部分は、2000年から2022年に森林が減少した場所を示す。地図だけで原因までは特定できないため、地域ごとに土地の使われ方を考える。\n\n②の東南アジア沿岸では、塩分を含む海水と川の水が混じる浅い場所にマングローブが生える。こうした沿岸の森林が失われた要因の一つは、輸出用のエビなどを育てる養殖池への転換である。この地域のマングローブ減少をコーヒー農地の造成で説明する②は適当でない。\n\nシベリアの針葉樹林では木材生産や火災、西アフリカの熱帯林では農地拡大や薪炭材の伐採、南アメリカでは牧場や大豆畑の造成が図の地域と対応する。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-50963846debb8395f94b4362",
+      "source_page": "50",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "23",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "text": "① シベリアの針葉樹林は，主に輸出用木材生産のための伐採や森林火災によって減少した。\n② 東南アジア沿海部のマングローブは，主にコーヒーの輸出拡大を目的とした農地の造成によって減少した。\n③ 西アフリカ沿海部の熱帯林は，主に急激な人口増加に伴う農地の拡大や薪炭材を得るための伐採によって減少した。\n④ 南アメリカのサバナと熱帯林は，主に大規模な牧場や大豆畑などの農地の造成によって減少した。",
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/1332467ae086abfe263d.jpeg",
+        "alt": "原本 p.50 の図表・選択肢",
+        "crops": [
+          {
+            "x": 29,
+            "y": 34,
+            "width": 20,
+            "height": 14,
+            "aspect": 1.9485
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E24",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "木材伐採量\n\n次の表は，アメリカ合衆国，インド，カナダ，ブラジルのいずれかの用材の生産量，薪炭材の生産量，および木材伐採量に占める針葉樹の割合を示したものである。アメリカ合衆国に該当するものを，表中の①～④のうちから一つ選べ。",
+      "answer": "①",
+      "explanation": "表は、建築などに使う用材と燃料に使う薪炭材を、いずれも百万m³で示す。針葉樹の欄だけは量ではなく全伐採量に占める割合である。①は用材が346百万m³で最も多く、針葉樹も73.9％を占める。用材生産が大きいアメリカ合衆国に当たる。\n\n②は針葉樹が80.6％と最も高く、薪炭材はわずか1百万m³なので、針葉樹林の広いカナダ。③は針葉樹の割合が低く、用材も薪炭材も多いブラジル。④は薪炭材が298百万m³と突出し、針葉樹の割合が2.7％と最も低いインドである。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-50963846debb8395f94b4362",
+      "source_page": "50",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "24",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/1332467ae086abfe263d.jpeg",
+        "alt": "原本 p.50 の図表・選択肢",
+        "crops": [
+          {
+            "x": 26,
+            "y": 48,
+            "width": 23,
+            "height": 13,
+            "aspect": 2.4132
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E25",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "林業（伐採・輸出・輸入量）\n\n次の図A～Cは，木材の伐採量＊，輸出量＊＊，輸入量＊＊のいずれかの指標について，世界全体に占める割合の上位10か国を示したものである。図A～Cと指標との正しい組合せを，下の①～⑥のうちから一つ選べ。\n＊用材のほかに燃料用を含む。　＊＊丸太と製材を含み，合板，木質パルプを含まない。",
+      "answer": "②",
+      "explanation": "各地図は、伐採量・輸出量・輸入量のいずれかについて、円の大きさで世界に占める割合を示す。Aにはカナダやロシアなどの亜寒帯林だけでなく、ブラジルやアフリカの熱帯林がある国にも円がある。燃料向けも含めて実際に木を切り出した伐採量の図と考えられる。\n\nBは中国の円が大きく、日本やアメリカ合衆国、ヨーロッパにも目立つ円がある。国内での需要を外国産の木材で補う国を含むので、輸入量に当たる。Cはカナダやロシア、北欧など森林資源に恵まれた国で割合が高く、輸出量を示す。\n\n薪炭材として国内で使う分も伐採量には入る。そのため、伐採量が多い国が常に輸出上位になるわけではない。組み合わせはAが伐採、Bが輸入、Cが輸出となる。\n\n解説の出典　解答冊子 p.14",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-50963846debb8395f94b4362",
+      "source_page": "51",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "25",
+      "source_fidelity": "adapted",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/1332467ae086abfe263d.jpeg",
+        "alt": "原本 p.51 の図表・選択肢",
+        "crops": [
+          {
+            "x": 5,
+            "y": 67,
+            "width": 21,
+            "height": 15,
+            "aspect": 1.9095
+          },
+          {
+            "x": 26,
+            "y": 67,
+            "width": 23.5,
+            "height": 16,
+            "aspect": 2.0033
+          },
+          {
+            "x": 4,
+            "y": 82,
+            "width": 22,
+            "height": 15,
+            "aspect": 2.0005
+          }
+        ],
+        "text": "A・B・Cの順\n① 伐採量・輸出量・輸入量\n② 伐採量・輸入量・輸出量\n③ 輸出量・伐採量・輸入量\n④ 輸出量・輸入量・伐採量\n⑤ 輸入量・伐採量・輸出量\n⑥ 輸入量・輸出量・伐採量"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E26",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "林業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "森林資源\n\nリナさんたちは，環境への負荷の軽減に寄与する森林資源に注目し，資源とその利用についてまとめた。次の図は，いくつかの国における森林面積の減少率，木材輸出額，木材伐採量を示したものであり，A～Cはエチオピア，ブラジル，ロシアのいずれか，凡例アとイは薪炭材と用材＊のいずれかである。ブラジルと薪炭材との正しい組合せを，後の①～⑥のうちから一つ選べ。\n＊製材・ベニヤ材やパルプ材などの産業用の木材。",
+      "answer": "③",
+      "explanation": "図の横方向は森林面積の減少率、斜めの方向は木材輸出額、高さは伐採量である。Aは輸出額が3か国で最も大きい。広大なタイガの針葉樹を用材として切り出し、木材を輸出するロシアに当たる。\n\nBは森林面積の減少率が最も大きく、用材と燃料用の両方が使われている。農地や牧草地を広げるための森林伐採も進むブラジルに対応する。Cは輸出額が小さく、伐採した木の多くが国内で燃料になるエチオピアに当たる。\n\nCの棒をほぼ全部占める黒い部分の凡例はアである。したがってブラジルはB、燃料用の薪炭材はアとなる。\n\n解説の出典　解答冊子 p.14–15",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-50963846debb8395f94b4362",
+      "source_page": "51",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "26",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/1332467ae086abfe263d.jpeg",
+        "alt": "原本 p.51 の図表・選択肢",
+        "crops": [
+          {
+            "x": 75,
+            "y": 5,
+            "width": 23,
+            "height": 24,
+            "aspect": 1.3071
+          }
+        ],
+        "text": "ブラジル・薪炭材の順\n① A・ア\n② A・イ\n③ B・ア\n④ B・イ\n⑤ C・ア\n⑥ C・イ"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E27",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "海域別水産業の特徴\n\n以下のア～ウの文は，次の図中のa～cのいずれかの海域について述べたものである。ア～ウとa～cとの正しい組合せを，①～⑥のうちから一つ選べ。",
+      "answer": "⑤",
+      "explanation": "アは暖流と寒流が出合い、暖かい海を好むカツオなどと冷たい海を好むサケなどが同じ海域で見られる。日本の三陸沖では南から黒潮（日本海流）、北から親潮（千島海流）の影響を受けるので、地図のcが当てはまる。\n\nイは寒流が南へ流れ、イワシなどが多い。北西アフリカ沖のaにはカナリア海流が流れ、魚が集まる漁場が発達している。遠洋漁業の拠点となる港があるという記述もこの海域に対応する。\n\nウにあるバンクは海底が浅く盛り上がった場所を指す。北海周辺のbは浅い大陸棚とバンクが広がり、タラやニシンをとる漁場として古くから利用されてきた。ア・イ・ウはc・a・bの順になる。\n\n解説の出典　解答冊子 p.15",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-50963846debb8395f94b4362",
+      "source_page": "51",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "27",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "text": "ア　寒流と暖流が出合う海域である。暖流性のカツオやサバと，寒流性のサンマやサケなど魚種が豊富である。\nイ　寒流が南下する海域である。主にイワシなどの好漁場であり，海域内の漁港は遠洋漁業の拠点ともなっている。\nウ　主に暖流が流入する海域で，大陸棚やバンク（浅堆）がみられる。タラやニシンを中心とした好漁場であり，漁場開発の歴史は古い。\n\nア・イ・ウの順\n① a・b・c\n② a・c・b\n③ b・a・c\n④ b・c・a\n⑤ c・a・b\n⑥ c・b・a",
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/1332467ae086abfe263d.jpeg",
+        "alt": "原本 p.51 の図表・選択肢",
+        "crops": [
+          {
+            "x": 71,
+            "y": 30,
+            "width": 26,
+            "height": 19,
+            "aspect": 1.8665
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E28",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "高緯度地域の水産業\n\n北半球の高緯度地域には，漁業が盛んな国々があり，沿岸海域をはじめ，各地の漁場で漁船が操業している。次の表1は，水産物に関する統計を示したものであり，ア～ウは，カナダ，ノルウェー，ロシアのいずれかである。ア～ウと国名との正しい組合せを，下の①～⑥のうちから一つ選べ。",
+      "answer": "⑥",
+      "explanation": "表の生産量は千トン、輸出入は百万ドルで、種類の違う指標である。まず生産量を比べると、アは海面漁業が4,725千トン、内水面漁業も267千トンと3か国の中で最も多い。長い海岸線を持ち、河川や湖も多いロシアに当たる。\n\nイは表の内水面漁業の値が0で、海面の生産が2,613千トンある。北大西洋に面し、フィヨルドの海岸を持つノルウェーに当たる。輸出額の13,886百万ドルは表の中で最も高く、輸入額との差も大きいので、輸出向けの水産業が盛んなことが分かる。\n\nウはカナダである。ノルウェーに比べて輸出額が小さく、輸入額は3か国で最も大きい。表のア・イ・ウはロシア・ノルウェー・カナダの順になる。\n\n解説の出典　解答冊子 p.15",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-50963846debb8395f94b4362",
+      "source_page": "51",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "28",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 6,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/1332467ae086abfe263d.jpeg",
+        "alt": "原本 p.51 の図表・選択肢",
+        "crops": [
+          {
+            "x": 51,
+            "y": 63,
+            "width": 26,
+            "height": 17,
+            "aspect": 2.0861
+          }
+        ],
+        "text": "ア・イ・ウの順\n① カナダ・ノルウェー・ロシア\n② カナダ・ロシア・ノルウェー\n③ ノルウェー・カナダ・ロシア\n④ ノルウェー・ロシア・カナダ\n⑤ ロシア・カナダ・ノルウェー\n⑥ ロシア・ノルウェー・カナダ"
+      }
+    },
+    {
+      "id": "GEO-WINNING-20261206-E29",
+      "version": 5,
+      "subject": "地理",
+      "course": "地理総合",
+      "unit": "水産業",
+      "batch": "Winning COM.-PASS",
+      "prompt": "漁獲量の変化\n\n次の図中の①～④は，1970年から2022年までのカナダ，中国＊，チリ，日本のいずれかの国における年間漁獲量（内水面漁獲量を含む）の推移を示したものである。日本に該当するものを，図中の①～④のうちから一つ選べ。\n＊台湾，ホンコン，マカオを含まない。",
+      "answer": "②",
+      "explanation": "縦軸は百万トン単位の年間漁獲量で、内水面漁獲量も含む。グラフの②は1970年代から1980年代にかけて4か国の中で最も高い水準で、1980年代半ばには1,000万トンを超えている。その後は大きく減り、2022年には約300万トンの水準になる。この推移が日本に対応する。\n\n①は1990年代にはっきり増えて日本を追い越すので中国。③は東南太平洋に面し、水産業が盛んなチリに当たる。④は他の曲線より低い水準で推移するカナダである。\n\nこの問では、最後の年の順位だけでなく、1980年代に最も高かった線とその後の変化をセットで見ると日本を判別できる。\n\n解説の出典　解答冊子 p.15",
+      "max_points": 1,
+      "minutes": 2,
+      "kind": "review",
+      "status": "verified",
+      "source_id": "DOC-50963846debb8395f94b4362",
+      "source_page": "51",
+      "source_label": "Winning COM.-PASS 農林水産業",
+      "source_question": "29",
+      "source_fidelity": "exact",
+      "analysis_id": "",
+      "weakness_id": "",
+      "parent_id": null,
+      "answer_format": "short",
+      "choices": [],
+      "blanks": [],
+      "shared_context": {
+        "option_count": 4,
+        "figure": "study/worksheets/geo-winning-compass-memory-20261206/1332467ae086abfe263d.jpeg",
+        "alt": "原本 p.51 の図表・選択肢",
+        "crops": [
+          {
+            "x": 73,
+            "y": 80,
+            "width": 24,
+            "height": 19,
+            "aspect": 1.7229
+          }
+        ]
+      }
+    }
+  ]
+}

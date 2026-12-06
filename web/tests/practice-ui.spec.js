@@ -3,6 +3,85 @@ import { samples } from "../src/sample.js";
 import { navigate } from "./navigation.js";
 
 for (const width of [1440, 390]) {
+  test(`Winning COM.-PASS renders selectable text and table blanks at ${width}px`, async ({
+    page,
+  }, testInfo) => {
+    const id = "GEO-WINNING-COMPASS-MEMORY-20261206";
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/?worksheet=${id}`);
+    await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await expect(page.getByLabel("暗記ワークシート")).toHaveValue(id);
+    const table = page.locator(".recall-table").first();
+    await expect(table.getByRole("columnheader").first()).toBeVisible();
+    await expect(table.locator("strong").first()).toBeVisible();
+    const blank = table.locator('[data-number="1"]');
+    await expect(blank).toHaveAttribute("aria-expanded", "false");
+    await blank.click();
+    await expect(blank).toHaveAttribute("aria-expanded", "true");
+    await expect(blank.locator(".recall-slot")).toContainText("250");
+    await page.getByRole("button", { name: "間違えた ＋1" }).click();
+    await expect(blank.locator(".memory-count")).toHaveText("1");
+    await page.evaluate((sheetId) => {
+      const key = Object.keys(localStorage).find((k) => k.endsWith(":demo"));
+      const data = JSON.parse(localStorage.getItem(key));
+      const record = data.study_records.find(
+        (row) => row.record_key === sheetId,
+      );
+      record.payload.catalogVersion = 5;
+      localStorage.setItem(key, JSON.stringify(data));
+    }, id);
+    await page.reload();
+    await page.getByRole("button", { name: "サンプルで試す" }).click();
+    await page.getByRole("button", { name: "間違えた箇所のある範囲" }).click();
+    await expect(blank.locator(".memory-count")).toHaveText("1");
+    await expect(table.getByRole("columnheader").first()).toBeVisible();
+    await page.getByRole("button", { name: "シート全体" }).click();
+    await page.getByText("解答一覧", { exact: true }).click();
+    await expect(page.locator(".recall-answer-key li").first()).toContainText(
+      "250",
+    );
+    await page.screenshot({
+      path: testInfo.outputPath(`winning-recall-${width}.png`),
+      fullPage: true,
+    });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > innerWidth,
+      ),
+    ).toBe(false);
+    expect(
+      await table.evaluate(
+        (el) => el.offsetWidth > el.parentElement.clientWidth + 1,
+      ),
+    ).toBe(false);
+    await page.getByRole("button", { name: /この単元の演習を解く/ }).click();
+    await expect(
+      page.getByRole("heading", { name: "問題を解く" }),
+    ).toBeVisible();
+  });
+}
+
+test("a wide recall table keeps its scroll position when a blank is opened", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/?worksheet=GEO-WINNING-COMPASS-MEMORY-20261206");
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  await page.locator("#memory-jump").selectOption({ label: "水産業" });
+  const scroller = page.locator(".recall-table-scroll").first();
+  const blank = scroller.locator('[data-number="55"]');
+  await blank.scrollIntoViewIfNeeded();
+  const position = await scroller.evaluate((el) => el.scrollLeft);
+  expect(position).toBeGreaterThan(0);
+  await blank.click();
+  await expect(blank).toHaveAttribute("aria-expanded", "true");
+  expect(await scroller.evaluate((el) => el.scrollLeft)).toBeCloseTo(
+    position,
+    0,
+  );
+});
+
+for (const width of [1440, 390]) {
   test(`dedicated practice, four choices and repeatable per-blank recall at ${width}px`, async ({
     page,
   }, testInfo) => {

@@ -21,6 +21,42 @@ const layouts = JSON.parse(
   ),
 );
 
+test("Winning version 6 keeps questions and connects each blank to its original unit", () => {
+  const nextPack = JSON.parse(
+    readFileSync(
+      new URL(
+        `../public/study/worksheets/${id.toLowerCase()}-6.json`,
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const layout = JSON.parse(
+    readFileSync(
+      new URL("../src/winning-recall-layout.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  expect(nextPack.questions).toEqual(pack.questions);
+  expect(layout.version).toBe(6);
+  expect(layout.units.map((unit) => unit.drills)).toEqual(
+    layouts[id].units.map((unit) => unit.drills),
+  );
+  for (const unit of layout.units) {
+    const expected = unit.sections.flatMap((index) =>
+      nextPack.sheet.sections[index].items.map((item) => item.number),
+    );
+    const references = unit.blocks
+      .flatMap((block) =>
+        block.rows
+          ? block.rows.flatMap((row) => row.flatMap((cell) => cell.parts))
+          : (block.parts ?? []),
+      )
+      .filter((part) => typeof part === "number");
+    expect(new Set(references)).toEqual(new Set(expected));
+  }
+});
+
 test("Winning worksheet contains every verified blank and readable exercise", () => {
   const items = pack.sheet.sections.flatMap((section) => section.items);
   expect(items.map((item) => item.number).sort((a, b) => a - b)).toEqual(
@@ -136,31 +172,26 @@ for (const width of [390, 1440]) {
     await expect(first).toHaveCount(1);
     await first.click();
     await expect(first).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByText(/年降水量が/).first()).toBeVisible();
+    await expect(page.getByRole("cell", { name: /農耕不適/ })).toBeVisible();
     await page.getByRole("button", { name: "間違えた ＋1" }).click();
     await page.getByRole("button", { name: "間違えた箇所のある範囲" }).click();
     const climate = page
       .locator(".recall-block")
-      .filter({ has: page.getByRole("heading", { name: "気温・降水量" }) });
-    await expect(climate).toContainText("耕地の限界はおよそ最暖月");
-    await expect(climate.locator(".sticky-answer")).toHaveCount(3);
+      .filter({ has: page.getByRole("columnheader", { name: "条件" }) });
+    await expect(climate).toContainText("耕地の限界はほぼ");
+    await expect(climate.locator(".sticky-answer")).toHaveCount(7);
     await expect(climate.locator(".memory-count")).toHaveText("1");
-    await expect(page.getByRole("heading", { name: "地形と技術" })).toHaveCount(
-      0,
-    );
     await page.getByRole("button", { name: "付箋をすべてはがす" }).click();
     await expect(
       climate.locator('.sticky-answer[aria-expanded="true"]'),
-    ).toHaveCount(3);
+    ).toHaveCount(7);
     await page.getByRole("button", { name: "付箋をすべて戻す" }).click();
     await expect(
       climate.locator('.sticky-answer[aria-expanded="false"]'),
-    ).toHaveCount(3);
-    const second = climate.locator('[data-number="2"]');
-    await second.click();
+    ).toHaveCount(7);
+    await climate.locator('[data-number="2"]').click();
     await page.getByRole("button", { name: "間違えた ＋1" }).click();
     await expect(climate.locator(".memory-count")).toHaveCount(2);
-
     await page
       .getByRole("button", { name: "紙の結果を記録", exact: true })
       .click();
@@ -170,19 +201,16 @@ for (const width of [390, 1440]) {
       .getByRole("dialog")
       .getByRole("button", { name: "閉じる" })
       .click();
-    const intensity = page
-      .locator(".recall-block")
-      .filter({ has: page.getByRole("heading", { name: "集約度" }) });
-    await expect(intensity.locator("img")).toBeVisible();
-    await expect
-      .poll(() => intensity.locator("img").evaluate((img) => img.naturalWidth))
-      .toBeGreaterThan(0);
-    const zoom = intensity.getByRole("link", { name: "図を拡大" });
-    const zoomHref = await zoom.getAttribute("href");
-    expect(zoomHref).toMatch(/\.jpeg$/);
-    await expect(intensity.locator("img")).toHaveAttribute("src", zoomHref);
-    await expect(intensity.locator(".sticky-answer")).toHaveCount(2);
-
+    await expect(climate.locator(".memory-count")).toHaveCount(3);
+    const productivity = page.getByRole("img", {
+      name: "各国の労働生産性と土地生産性",
+    });
+    await expect(productivity).toBeVisible();
+    const zoom = page.getByRole("link", { name: "図を拡大", exact: true });
+    await expect(productivity).toHaveAttribute(
+      "src",
+      await zoom.getAttribute("href"),
+    );
     await page.getByRole("button", { name: "復習を終える" }).click();
     await page.getByRole("button", { name: "新しい復習を始める" }).click();
     await climate.locator('[data-number="1"]').click();
@@ -193,13 +221,8 @@ for (const width of [390, 1440]) {
     const minimum = page.getByRole("spinbutton", { name: "間違い回数" });
     await minimum.fill("2");
     await page.getByRole("button", { name: "絞り込む" }).click();
-    await expect(minimum).toHaveValue("2");
-    await expect(intensity).toHaveCount(0);
-    await expect(climate.locator(".sticky-answer")).toHaveCount(3);
-    await page.getByRole("button", { name: "付箋をすべてはがす" }).click();
-    await expect(
-      climate.locator('.sticky-answer[aria-expanded="true"]'),
-    ).toHaveCount(3);
+    await expect(climate.locator(".sticky-answer")).toHaveCount(7);
+    await expect(productivity).toHaveCount(0);
     await minimum.fill("3");
     await minimum.press("Enter");
     await expect(
@@ -210,7 +233,7 @@ for (const width of [390, 1440]) {
     ).toBeDisabled();
     await minimum.fill("1");
     await minimum.press("Enter");
-    await expect(intensity.locator("img")).toBeVisible();
+    await expect(productivity).toBeVisible();
     await page.getByRole("button", { name: "シート全体" }).click();
     await page.getByRole("button", { name: /この単元の演習を解く/ }).click();
     await expect(
@@ -419,4 +442,44 @@ test("Winning exercises show complete original dialogue and underlined text at p
       () => document.documentElement.scrollWidth > innerWidth,
     ),
   ).toBe(false);
+});
+
+test("underlines survive a newer question version in answers and results", async ({
+  page,
+}) => {
+  const original = pack.questions.find((q) => q.id.endsWith("-E04"));
+  const question = { ...original, version: 6 };
+  await page.addInitScript(
+    ({ question }) => {
+      const prefix = "four-study:v1:local:00000000-0000-4000-8000-000000000000";
+      const key = `${question.id}@${question.version}`;
+      localStorage.setItem(
+        `${prefix}:demo`,
+        JSON.stringify({ questions: [question], attempts: [] }),
+      );
+      localStorage.setItem(
+        `${prefix}:practice`,
+        JSON.stringify({
+          key,
+          from: "subjects",
+          queue: [key],
+          drafts: [],
+          results: [],
+          last: null,
+        }),
+      );
+    },
+    { question },
+  );
+  await page.goto("/?view=practice");
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  await expect(page.locator(".shared-context u")).toHaveCount(4);
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "回答する" }).click();
+  await expect(page.locator(".shared-context u")).toHaveCount(4);
+  await page.getByRole("button", { name: "演習結果へ" }).click();
+  await page.locator(".practice-feedback > summary").first().click();
+  await expect(
+    page.locator(".practice-feedback .shared-context u"),
+  ).toHaveCount(4);
 });
