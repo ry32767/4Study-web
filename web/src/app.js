@@ -147,6 +147,11 @@ const publicSheets = publicLibrary(
   "memory",
 );
 const examScopes = worksheetCatalog.filter(({ examScope }) => examScope);
+const additionalTables = {
+  subjects: ["recall_events"],
+  memory: ["recall_events"],
+  history: ["activities"],
+};
 // Keep private filters, worksheet positions and practice sessions in memory. Only
 // the public page name, planning period and public worksheet ID enter the URL.
 const routeSnapshots = new Map();
@@ -374,7 +379,10 @@ async function enter(user = null, local = false) {
   const store = new Store(user, client, local);
   app.innerHTML =
     '<main id="main" class="panel" aria-busy="true">学習記録を読み込んでいます…</main>';
-  await store.load();
+  const { tab } = readRoute();
+  await store.loadInitial(
+    additionalTables[tab === "practice" ? "subjects" : tab],
+  );
   if (generation !== state.generation) return;
   state.store = store;
   state.planView = "today";
@@ -670,7 +678,18 @@ function settings() {
   return `${head("設定とデータ", "学習の記録を手元に残し、問題を少しずつ追加しましょう。")}<div class="grid"><section class="panel"><h2>問題を追加する</h2><details><summary>Luna等で問題を作る</summary><p>利用するチャットでモデルを選び、この依頼文と対象資料を指定してください。作成後は原本・解答を照合してJSONを取り込みます。</p><label>問題作成の依頼文<textarea readonly rows="10">${esc(authoringBrief)}</textarea></label><button data-action="authoring-brief">依頼文を保存</button></details><p class="muted">確認済みの問題JSONを選び、内容を確認して取り込みます。既存の問題を直すときは版を増やしてください。</p><div class="callout">${state.store.onDevice ? "このブラウザに保存します。" : "取り込みを実行すると、選んだ問題文・解答・出典IDをSupabaseの本人用領域へ送信します。"}原本ファイルや氏名などの個人情報は含めず、照合済みの問題・解答を使ってください。</div><label>問題JSON<input class="file-input" id="question-file" type="file" accept="application/json,.json"></label><div id="import-preview"></div><div class="actions"><button data-action="sample-json">サンプルJSONを書き出す</button></div></section><div><section class="panel"><h2>テスト記録を追加する</h2><p>確認済み成績のJSONを読み込みます。受験日不明は空欄のまま保存し、分析では「全期間」のみに含めます。</p><label>テスト記録JSON<input id="test-record-file" type="file" accept="application/json,.json"></label><div id="test-import-preview"></div></section><section class="panel"><h2>学習データの保存</h2><p class="muted">問題・解答・学習活動・日次プランをJSONで書き出せます。Vaultへの取り込みにはPythonの import-study コマンドを使います。</p><button class="primary" data-action="export">全記録を書き出す</button><p class="chart-legend" style="margin-top:16px">未同期の記録も含みます。ファイルは個人用の場所に保管してください。書き出しだけでは独立バックアップの検証完了になりません。</p></section><section class="panel"><h2>一日の目安時間</h2><form id="budget-form"><label>目標（分）<input name="budget" type="number" min="1" max="120" value="${state.budget}" required></label><button type="submit" style="margin-top:12px">保存</button></form><p class="chart-legend" style="margin-top:12px">今日のプランは固定です。変更は次の日の作成に使われます。この端末で保持します。</p></section></div></div>`;
 }
 async function render(focus = false) {
-  if (!state.store) return login();
+  const { store, tab } = state;
+  if (!store) return login();
+  const loading = store.ensure(additionalTables[tab] ?? []);
+  let loadError = "";
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      loadError = error.message;
+    }
+    if (state.store !== store || state.tab !== tab) return;
+  }
   const oldSheet = app.querySelector("[data-worksheet]");
   const openDetails = [
     ...(oldSheet?.querySelectorAll("[data-disclosure][open]") ?? []),
@@ -681,7 +700,7 @@ async function render(focus = false) {
     el.dataset.picture,
     { scroll: el.scrollLeft, zoom: el.classList.contains("is-zoomed") },
   ]);
-  const content = {
+  const view = {
     dashboard: () => dashboardView(state, { esc, head }),
     today,
     inbox: () => inboxView(state, { esc, head }),
@@ -694,7 +713,10 @@ async function render(focus = false) {
     history,
     test_records,
     settings,
-  }[state.tab]();
+  }[tab];
+  const content = loadError
+    ? `${head(titles[tab], "")}<section class="panel"><p class="error" role="alert">${esc(loadError)}</p><button data-action="retry-data">読み込みを再試行</button></section>`
+    : view();
   recordRoute();
   const status = `<div class="status"><span class="badge ${state.store.pending.length ? "warn" : ""}">${state.store.demo ? "サンプル" : state.store.local ? "端末に保存" : state.store.pending.length ? `未同期 ${state.store.pending.length}件` : "同期済み"}</span>
     ${!state.store.onDevice ? '<button data-action="sync">同期</button>' : ""}<button data-action="logout">${state.store.onDevice ? "入口へ戻る" : "ログアウト"}</button></div>`;
@@ -1574,10 +1596,11 @@ document.addEventListener("click", async (event) => {
       revealAttempt(form);
       rememberDraft();
       form.elements.score.focus();
-    } else if (action === "sync") {
+    } else if (action === "retry-data") await render(true);
+    else if (action === "sync") {
       try {
         await state.store.flush();
-        await state.store.load();
+        await state.store.refresh();
       } catch (error) {
         rememberDraft();
         await render();
@@ -1604,9 +1627,11 @@ document.addEventListener("click", async (event) => {
       state.historyId = g.evidence.map((a) => a.question_id).join("|");
       state.tab = "history";
       await render(true);
-    } else if (action === "export")
-      download(state.store.export(), `4Study-${jstDay()}.json`);
-    else if (action === "sample-json")
+    } else if (action === "export") {
+      const store = state.store;
+      const exported = await store.export();
+      if (state.store === store) download(exported, `4Study-${jstDay()}.json`);
+    } else if (action === "sample-json")
       download(
         { schema_version: 1, questions: samples },
         "4Study-sample-questions.json",

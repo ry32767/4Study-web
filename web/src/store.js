@@ -1,6 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 import { samples } from "./sample.js";
-import { SCHEMA_VERSION, selectDaily, validateQuestions } from "./core.js";
+import {
+  keyOf,
+  SCHEMA_VERSION,
+  selectDaily,
+  validateQuestions,
+} from "./core.js";
 import { latestRecords } from "./planner.js";
 import { validateTest } from "./school.js";
 
@@ -32,6 +37,7 @@ const tables = [
   "study_records",
 ];
 const empty = () => Object.fromEntries(tables.map((table) => [table, []]));
+const firstLoad = ["questions", "attempts", "test_results", "study_records"];
 function read(key, fallback) {
   const text = localStorage.getItem(key);
   if (text === null) return fallback;
@@ -51,6 +57,8 @@ export class Store {
     this.owner = user?.id || (local ? LOCAL_USER : DEMO_USER);
     this.prefix = `four-study:v1:${connection ? new URL(connection.supabaseUrl).hostname : "local"}:${this.owner}`;
     this.data = empty();
+    this.loaded = new Set();
+    this.loading = new Map();
   }
   get demo() {
     return !this.user && !this.local;
@@ -78,7 +86,7 @@ export class Store {
       );
     return navigator.locks.request(this.prefix, task);
   }
-  async load() {
+  async load(selected = tables) {
     if (this.onDevice) {
       this.data = {
         ...empty(),
@@ -87,41 +95,61 @@ export class Store {
       };
       return;
     }
-    // No cloud data cache: a signed-out/shared browser must not display previous user's data.
-    const rows = await Promise.all(
-      tables.map(async (table) => {
-        let all = [],
-          from = 0;
-        for (;;) {
-          let query = this.connection
-            .from(table)
-            .select("*")
-            .eq("user_id", this.owner)
-            .order(
-              table === "questions"
-                ? "id"
-                : table === "daily_sets"
-                  ? "day"
-                  : "id",
-            );
-          if (table === "questions") query = query.order("version");
-          const { data, error } = await query.range(from, from + 999);
-          if (error)
-            throw new Error(
-              "記録を取得できません。接続とDB設定を確認してください。",
-            );
-          all.push(...data);
-          if (data.length < 1000) break;
-          from += 1000;
-        }
-        return all;
-      }),
-    );
-    tables.forEach((t, i) => {
-      this.data[t] = rows[i];
-    });
-    for (const item of this.pending)
-      for (const row of item.rows ?? [item.row]) this.merge(item.table, row);
+    await Promise.all(selected.map((table) => this.loadTable(table)));
+  }
+  loadInitial(extra = []) {
+    return this.load([...firstLoad, ...extra]);
+  }
+  ensure(selected = tables) {
+    if (this.onDevice) return;
+    const missing = selected.filter((table) => !this.loaded.has(table));
+    if (missing.length) return this.load(missing);
+  }
+  refresh() {
+    return this.load([...this.loaded]);
+  }
+  loadTable(table) {
+    if (this.loading.has(table)) return this.loading.get(table);
+    // Keep fetched data in this signed-in Store only.
+    const previous = new Set(this.data[table]);
+    const request = this.fetchRows(table)
+      .then((rows) => {
+        const key =
+          table === "questions"
+            ? keyOf
+            : table === "daily_sets"
+              ? (row) => row.day
+              : (row) => row.id;
+        const byKey = new Map(rows.map((row) => [key(row), row]));
+        const added = this.data[table].filter((row) => !previous.has(row));
+        for (const item of this.pending)
+          if (item.table === table) added.push(...(item.rows ?? [item.row]));
+        for (const row of added)
+          if (!byKey.has(key(row))) byKey.set(key(row), row);
+        this.data[table] = [...byKey.values()];
+        this.loaded.add(table);
+      })
+      .finally(() => this.loading.delete(table));
+    this.loading.set(table, request);
+    return request;
+  }
+  async fetchRows(table) {
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      let query = this.connection
+        .from(table)
+        .select("*")
+        .eq("user_id", this.owner)
+        .order(table === "daily_sets" ? "day" : "id");
+      if (table === "questions") query = query.order("version");
+      const { data, error } = await query.range(from, from + 999);
+      if (error)
+        throw new Error(
+          "記録を取得できません。接続とDB設定を確認してください。",
+        );
+      rows.push(...data);
+      if (data.length < 1000) return rows;
+    }
   }
   merge(table, row) {
     if (!this.data[table].some((r) => r.id === row.id))
@@ -193,7 +221,7 @@ export class Store {
   }
   async flush() {
     if (this.onDevice) return;
-    let conflict = false;
+    const conflicts = new Set();
     await this.lock(async () => {
       for (const item of this.pending) {
         const rows = item.rows ?? [item.row];
@@ -224,7 +252,7 @@ export class Store {
             (r) => !ids.has(r.id),
           );
           remove();
-          conflict = true;
+          conflicts.add(item.table);
           continue;
         }
         if (error)
@@ -234,8 +262,8 @@ export class Store {
         remove();
       }
     });
-    if (conflict) {
-      await this.load();
+    if (conflicts.size) {
+      await this.load([...conflicts]);
       throw new Error(
         "別端末の更新を取り込みました。変更案を見直してください。競合した入力は設定から書き出せます。",
       );
@@ -360,7 +388,7 @@ export class Store {
         throw new Error(
           "取り込みに失敗しました。既存版の変更や入力形式を確認してください。",
         );
-      await this.load();
+      await this.load(["questions"]);
     }
     return rows.length;
   }
@@ -430,7 +458,8 @@ export class Store {
       this.data = restored;
     });
   }
-  export() {
+  async export() {
+    await this.ensure();
     return {
       schema_version: SCHEMA_VERSION,
       exported_at: new Date().toISOString(),
