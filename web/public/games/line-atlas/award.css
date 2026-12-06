@@ -174,9 +174,7 @@
 #award-stars {
   display: block;
   color: var(--medal);
-  font:
-    900 15px/1 Arial,
-    sans-serif;
+  font: 900 15px/1 var(--display);
   letter-spacing: 4px;
   padding-left: 4px;
   animation: rank-stamp 0.5s 0.12s backwards;
@@ -196,16 +194,11 @@
   align-items: baseline;
   gap: 3px;
   color: var(--medal);
-  font:
-    italic 900 31px/1.05 Arial,
-    sans-serif;
+  font: italic 700 31px/1.05 var(--display);
 }
 .award-score strong {
-  font:
-    italic 950 70px/0.99 "Arial Black",
-    Arial,
-    sans-serif;
-  letter-spacing: -6px;
+  font: italic 700 70px/0.99 var(--display);
+  letter-spacing: -0.04em;
   min-width: 1.1em;
 }
 #award-comment {

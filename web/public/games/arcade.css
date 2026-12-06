@@ -1,11 +1,26 @@
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("fonts/chakra-petch-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("fonts/chakra-petch-bold-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
 * {
   box-sizing: border-box;
 }
 :root {
-  --paper: #f5f4ee;
+  --paper: #edf1f8;
+  --display: "Chakra Petch", system-ui, sans-serif;
   --ink: #202132;
   --muted: #555865;
-  --rule: #cfcec7;
+  --rule: #c7cfdd;
   --blue: #322aa0;
   --night: #252155;
   --acid: #e5ff76;
@@ -77,12 +92,11 @@ a:hover {
 }
 .brand {
   gap: 8px;
-  font:
-    850 23px/1 Arial,
-    sans-serif;
+  font: 700 23px/1 var(--display);
   letter-spacing: -1.3px;
 }
 .brand-tail {
+  font-family: system-ui, sans-serif;
   font-weight: 500;
   letter-spacing: -1px;
 }
@@ -186,11 +200,8 @@ i[data-icon] {
 .banner h1,
 .cover-name {
   margin: 0;
-  font:
-    italic 950 clamp(50px, 6vw, 88px)/0.99 "Arial Black",
-    Arial,
-    sans-serif;
-  letter-spacing: -0.07em;
+  font: italic 700 clamp(50px, 6vw, 88px)/0.99 var(--display);
+  letter-spacing: -0.035em;
 }
 .banner h1 span,
 .cover-name span {
