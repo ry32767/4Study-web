@@ -7,7 +7,7 @@ const id = "GEO-WINNING-COMPASS-MEMORY-20261206";
 const pack = JSON.parse(
   readFileSync(
     new URL(
-      `../public/study/worksheets/${id.toLowerCase()}-3.json`,
+      `../public/study/worksheets/${id.toLowerCase()}-4.json`,
       import.meta.url,
     ),
     "utf8",
@@ -25,7 +25,7 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
   expect(items.map((item) => item.number).sort((a, b) => a - b)).toEqual(
     Array.from({ length: 60 }, (_, i) => i + 1),
   );
-  expect(layouts[id].version).toBe(3);
+  expect(layouts[id].version).toBe(4);
   expect(layouts[id].units).toHaveLength(8);
   expect(layouts[id].units.flatMap((unit) => unit.lines)).not.toHaveLength(0);
   expect(
@@ -43,7 +43,7 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
     6, 6, 6, 4,
   ]);
   for (const q of exercises) {
-    expect(q.version).toBe(3);
+    expect(q.version).toBe(4);
     expect(q.explanation).toContain("解説の出典");
     expect(q.explanation.split("\n")[0]).toContain("。");
     expect(q.choices).toHaveLength(0);
@@ -107,9 +107,7 @@ for (const width of [390, 1440]) {
       page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),
     ).toHaveCount(3);
     await expect(page.getByText(/作物の起源地と伝播/)).toBeVisible();
-    await expect(page.getByText(/斜線の範囲が作物の起源地を示す/)).toHaveCount(
-      0,
-    );
+    await expect(page.getByText(/地図の凡例を見ると/)).toHaveCount(0);
     await expect(page.locator(".shared-context .study-crop")).toHaveCount(2);
     const image = page.locator(".shared-context .study-crop img").first();
     await expect(image).toBeVisible();
@@ -127,9 +125,7 @@ for (const width of [390, 1440]) {
     );
     const previous = page.locator(".practice-feedback");
     await previous.locator(":scope > summary").click();
-    await expect(
-      previous.getByText(/斜線の範囲が作物の起源地を示す/),
-    ).toBeVisible();
+    await expect(previous.getByText(/地図の凡例を見ると/)).toBeVisible();
     await expect(previous.locator(".study-crop img")).toHaveCount(2);
     await expect(previous.locator(".study-crop img").first()).toBeVisible();
     await expect(previous.getByText("⑥", { exact: true }).last()).toBeVisible();
@@ -149,7 +145,9 @@ for (const width of [390, 1440]) {
     ).toBeVisible();
     const third = page.locator(".practice-feedback").nth(2);
     await third.locator(":scope > summary").click();
-    await expect(third.getByText(/鮮度が重視される野菜/)).toBeVisible();
+    await expect(
+      third.getByText(/青森のリンゴや山形のサクランボ/),
+    ).toBeVisible();
     await expect(third.locator(".study-crop img")).toHaveCount(2);
   });
 }

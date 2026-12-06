@@ -3294,8 +3294,8 @@
     ]
   },
   "GEO-WINNING-COMPASS-MEMORY-20261206": {
-    "version": 3,
-    "scopeNote": "原本 p.40〜43 の60空欄と、p.44〜51 の演習29問。演習の採点後に、図表の読み方と正解の理由を確認できます。",
+    "version": 4,
+    "scopeNote": "原本 p.40〜43 の60空欄と、p.44〜51 の演習29問。演習の採点後に、図表の読み取りから正解を選ぶまでの考え方を確認できます。",
     "units": [
       {
         "name": "立地条件と生産性",
@@ -3351,9 +3351,9 @@
         ],
         "reading": [],
         "drills": [
-          "GEO-WINNING-20261206-E01@3",
-          "GEO-WINNING-20261206-E02@3",
-          "GEO-WINNING-20261206-E03@3"
+          "GEO-WINNING-20261206-E01@4",
+          "GEO-WINNING-20261206-E02@4",
+          "GEO-WINNING-20261206-E03@4"
         ]
       },
       {
@@ -3409,10 +3409,10 @@
         ],
         "reading": [],
         "drills": [
-          "GEO-WINNING-20261206-E04@3",
-          "GEO-WINNING-20261206-E05@3",
-          "GEO-WINNING-20261206-E06@3",
-          "GEO-WINNING-20261206-E07@3"
+          "GEO-WINNING-20261206-E04@4",
+          "GEO-WINNING-20261206-E05@4",
+          "GEO-WINNING-20261206-E06@4",
+          "GEO-WINNING-20261206-E07@4"
         ]
       },
       {
@@ -3448,9 +3448,9 @@
         ],
         "reading": [],
         "drills": [
-          "GEO-WINNING-20261206-E08@3",
-          "GEO-WINNING-20261206-E09@3",
-          "GEO-WINNING-20261206-E10@3"
+          "GEO-WINNING-20261206-E08@4",
+          "GEO-WINNING-20261206-E09@4",
+          "GEO-WINNING-20261206-E10@4"
         ]
       },
       {
@@ -3488,10 +3488,10 @@
         ],
         "reading": [],
         "drills": [
-          "GEO-WINNING-20261206-E11@3",
-          "GEO-WINNING-20261206-E12@3",
-          "GEO-WINNING-20261206-E13@3",
-          "GEO-WINNING-20261206-E14@3"
+          "GEO-WINNING-20261206-E11@4",
+          "GEO-WINNING-20261206-E12@4",
+          "GEO-WINNING-20261206-E13@4",
+          "GEO-WINNING-20261206-E14@4"
         ]
       },
       {
@@ -3541,11 +3541,11 @@
         ],
         "reading": [],
         "drills": [
-          "GEO-WINNING-20261206-E15@3",
-          "GEO-WINNING-20261206-E16@3",
-          "GEO-WINNING-20261206-E17@3",
-          "GEO-WINNING-20261206-E18@3",
-          "GEO-WINNING-20261206-E19@3"
+          "GEO-WINNING-20261206-E15@4",
+          "GEO-WINNING-20261206-E16@4",
+          "GEO-WINNING-20261206-E17@4",
+          "GEO-WINNING-20261206-E18@4",
+          "GEO-WINNING-20261206-E19@4"
         ]
       },
       {
@@ -3581,9 +3581,9 @@
         ],
         "reading": [],
         "drills": [
-          "GEO-WINNING-20261206-E20@3",
-          "GEO-WINNING-20261206-E21@3",
-          "GEO-WINNING-20261206-E22@3"
+          "GEO-WINNING-20261206-E20@4",
+          "GEO-WINNING-20261206-E21@4",
+          "GEO-WINNING-20261206-E22@4"
         ]
       },
       {
@@ -3614,10 +3614,10 @@
         ],
         "reading": [],
         "drills": [
-          "GEO-WINNING-20261206-E23@3",
-          "GEO-WINNING-20261206-E24@3",
-          "GEO-WINNING-20261206-E25@3",
-          "GEO-WINNING-20261206-E26@3"
+          "GEO-WINNING-20261206-E23@4",
+          "GEO-WINNING-20261206-E24@4",
+          "GEO-WINNING-20261206-E25@4",
+          "GEO-WINNING-20261206-E26@4"
         ]
       },
       {
@@ -3673,9 +3673,9 @@
         ],
         "reading": [],
         "drills": [
-          "GEO-WINNING-20261206-E27@3",
-          "GEO-WINNING-20261206-E28@3",
-          "GEO-WINNING-20261206-E29@3"
+          "GEO-WINNING-20261206-E27@4",
+          "GEO-WINNING-20261206-E28@4",
+          "GEO-WINNING-20261206-E29@4"
         ]
       }
     ]
