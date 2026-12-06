@@ -120,26 +120,29 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole("radio")).toHaveCount(6);
     await page.getByRole("radio").nth(5).check();
     await page.getByRole("button", { name: "回答する" }).click();
-    await expect(page.locator(".practice-feedback summary")).toContainText(
-      "正解",
-    );
-    const previous = page.locator(".practice-feedback");
-    await previous.locator(":scope > summary").click();
-    await expect(previous.getByText(/地図の凡例を見ると/)).toBeVisible();
-    await expect(previous.locator(".study-crop img")).toHaveCount(2);
-    await expect(previous.locator(".study-crop img").first()).toBeVisible();
-    await expect(previous.getByText("⑥", { exact: true }).last()).toBeVisible();
+    await expect(page.locator(".practice-verdict")).toContainText("正解");
+    await expect(page.getByText(/地図の凡例を見ると/)).toBeVisible();
+    const context = page.locator(".practice-feedback");
+    await context.locator(":scope > summary").click();
+    await expect(context.locator(".study-crop img")).toHaveCount(2);
+    await expect(context.locator(".study-crop img").first()).toBeVisible();
+    await expect(
+      page.locator(".answer-pair").getByText("⑥", { exact: true }).last(),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "次の問題へ" }).click();
     await expect(page.getByRole("radio")).toHaveCount(4);
     await page.getByRole("radio").first().check();
     await page.getByRole("button", { name: "回答する" }).click();
-    await expect(page.locator(".practice-feedback summary")).toContainText(
-      "不正解",
-    );
-    await previous.locator(":scope > summary").click();
-    await expect(previous.getByText(/雨季に入る前に収穫する/)).toBeVisible();
+    await expect(page.locator(".practice-verdict")).toContainText("不正解");
+    await expect(page.getByText(/雨季に入る前に収穫する/)).toBeVisible();
+    await page.getByRole("button", { name: "次の問題へ" }).click();
     await expect(page.getByRole("radio")).toHaveCount(9);
     await page.getByRole("radio").nth(5).check();
     await page.getByRole("button", { name: "回答する" }).click();
+    await expect(
+      page.getByText(/青森のリンゴや山形のサクランボ/),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "演習結果へ" }).click();
     await expect(
       page.getByRole("heading", { name: "今回の結果" }),
     ).toBeVisible();
@@ -204,9 +207,7 @@ test("a resumed version 3 exercise keeps its answer and displays the expanded ex
   await page.getByRole("button", { name: "サンプルで試す" }).click();
   await expect(page.getByText(/2 \/ 29問/)).toBeVisible();
   await expect(page.getByRole("button", { name: "1 記録済み" })).toBeVisible();
-  await expect(page.getByText(/第3版/)).toBeVisible();
-  const feedback = page.locator(".practice-feedback");
-  await feedback.locator(":scope > summary").click();
-  await expect(feedback.getByText(/地図の凡例を見ると/)).toBeVisible();
-  await expect(feedback.getByText(/チャパティ/)).toBeVisible();
+  await page.getByRole("button", { name: "1 記録済み" }).click();
+  await expect(page.getByText(/地図の凡例を見ると/)).toBeVisible();
+  await expect(page.getByText(/チャパティ/)).toBeVisible();
 });

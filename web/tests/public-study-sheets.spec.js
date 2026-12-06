@@ -60,10 +60,9 @@ test("public worksheets open their own unit exercises", async ({
   await navigation.getByRole("button", { name: "1", exact: true }).click();
   await page.getByRole("radio", { name: /残存性/ }).check();
   await page.getByRole("button", { name: "回答する" }).click();
+  await expect(page.locator(".practice-verdict")).toContainText("正解 · 1/1点");
+  await page.getByRole("button", { name: "次の問題へ" }).click();
   await expect(navigation.locator('[aria-current="step"]')).toHaveText("2");
-  await expect(page.locator(".practice-feedback summary")).toContainText(
-    "正解 · 1/1点",
-  );
   await page.getByRole("button", { name: "一覧に戻る" }).click();
   await expect(
     page.getByRole("heading", { name: "情報Ⅰの暗記シート" }),
@@ -112,10 +111,9 @@ test("public worksheets open their own unit exercises", async ({
   );
   await page.getByLabel("答え", { exact: true }).fill("It");
   await page.getByLabel("答え", { exact: true }).press("Enter");
+  await expect(page.locator(".practice-verdict")).toContainText("正解 · 1/1点");
+  await page.getByRole("button", { name: "次の問題へ" }).click();
   await expect(navigation.locator('[aria-current="step"]')).toHaveText("2");
-  await expect(page.locator(".practice-feedback summary")).toContainText(
-    "正解 · 1/1点",
-  );
   if (activeWriting.version >= 2) {
     await navigation
       .getByRole("button", {
@@ -139,10 +137,9 @@ test("public worksheets open their own unit exercises", async ({
     .getByLabel("答え", { exact: true })
     .fill("Music brings people together.");
   await page.getByRole("button", { name: "回答する" }).click();
+  await expect(page.locator(".practice-verdict")).toContainText("正解 · 1/1点");
+  await page.getByRole("button", { name: "次の問題へ" }).click();
   await expect(navigation.locator('[aria-current="step"]')).toHaveText("4");
-  await expect(page.locator(".practice-feedback summary")).toContainText(
-    "正解 · 1/1点",
-  );
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(391);

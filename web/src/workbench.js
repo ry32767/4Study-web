@@ -36,6 +36,8 @@ import {
 } from "./planning-view.js";
 import "./planning.css";
 import { googleCalendarBusy } from "./google-calendar-ui.js";
+import catalog from "./worksheet-catalog.json";
+import layouts from "./worksheet-layouts.json";
 
 const states = {
   todo: "未着手",
@@ -424,8 +426,37 @@ function goalOptions(goals, selected, esc) {
 
 function preparationList(goals, rows, esc, activeGoal) {
   const byId = new Map(goals.map((row) => [row.record_key, row.payload]));
-  return `<section class="panel"><h2>テスト対策のToDo</h2><p class="meta">${rows.filter(({ complete }) => complete).length} / ${rows.length}件完了</p>
-    ${rows.map(({ record_key, payload, complete }) => `<form class="prep-todo" id="prep-${esc(record_key)}" data-work="prep-toggle" data-key="${esc(record_key)}"><button type="submit" class="prep-check" role="checkbox" aria-checked="${complete}" aria-label="${esc(payload.title)}"><span aria-hidden="true">${complete ? "✓" : ""}</span></button><div><strong>${esc(payload.title)}</strong><p class="meta">${prepLabels[payload.preparation]}${payload.due ? ` · 期限 ${dateText(payload.due)}` : ""}${payload.minutes ? ` · ${esc(payload.minutes)}分` : ""}${byId.has(payload.goal) ? ` · 目標 ${esc(byId.get(payload.goal).title)}` : ""}</p>${payload.range ? `<p>${esc(payload.range)}</p>` : ""}<p class="error" role="alert"></p></div></form>`).join("") || '<p class="empty">対策に必要な課題や暗記する内容を追加できます。</p>'}
+  const count = (items) =>
+    `${items.filter(({ complete }) => complete).length} / ${items.length}`;
+  const category = ({ payload }, field, fallback) =>
+    payload[field] || byId.get(payload.goal)?.[field] || fallback;
+  const todo = ({ record_key, payload, complete }) =>
+    `<form class="prep-todo" id="prep-${esc(record_key)}" data-work="prep-toggle" data-key="${esc(record_key)}"><button type="submit" class="prep-check" role="checkbox" aria-checked="${complete}" aria-label="${esc(payload.title)}"><span aria-hidden="true">${complete ? "✓" : ""}</span></button><div><strong>${esc(payload.title)}</strong><p class="meta">${[payload.pages, payload.due && dateText(payload.due), payload.minutes && `${payload.minutes}分`].filter(Boolean).map(esc).join(" · ")}</p>${payload.range ? `<details><summary>進め方</summary><p>${esc(payload.range)}</p></details>` : ""}<p class="error" role="alert"></p></div></form>`;
+  const grouped = [
+    ...Map.groupBy(rows, (row) => category(row, "subject", "教科未設定")),
+  ]
+    .map(
+      (
+        [subject, items],
+        index,
+      ) => `<details class="prep-subject" data-prep-group="${esc(subject)}" ${index === 0 ? "open" : ""}><summary><strong>${esc(subject)}</strong><small>${count(items)} 件</small></summary>
+      ${[
+        ...Map.groupBy(items, (row) => category(row, "material", "教材未設定")),
+      ]
+        .map(
+          ([
+            material,
+            tasks,
+          ]) => `<details class="prep-material" data-prep-group="${esc(JSON.stringify([subject, material]))}" ${items.length === tasks.length ? "open" : ""}><summary>${esc(material)}<small>${count(tasks)} 件</small></summary>
+        ${[...Map.groupBy(tasks, (row) => category(row, "unit", "分野未設定"))].map(([unit, group]) => `<section class="prep-unit"><h3>${esc(unit)}</h3>${group.map(todo).join("")}</section>`).join("")}
+      </details>`,
+        )
+        .join("")}</details>`,
+    )
+    .join("");
+  const inherited = byId.get(activeGoal) ?? {};
+  return `<section class="panel prep-section" id="preparation"><div class="section-title"><h2>テスト対策のToDo</h2><span class="meta">${count(rows)}件完了</span></div>
+    ${grouped || '<p class="empty">ToDoはまだありません。</p>'}
     <details ${activeGoal ? "open" : ""}><summary>ToDoを追加</summary><form id="prep-form" class="stack" data-work="prep-add">
       <label>内容<input name="title" maxlength="200" required></label><div class="form-grid"><label>種類<select name="preparation">${Object.entries(
         prepLabels,
@@ -433,8 +464,17 @@ function preparationList(goals, rows, esc, activeGoal) {
         .map(([key, label]) => option(key, label, "assignment", esc))
         .join(
           "",
-        )}</select></label><label>関連する目標<select name="goal">${goalOptions(goals, activeGoal, esc)}</select></label><label>期限<input name="due" type="date"></label><label>目安（分）<input name="minutes" type="number" min="1" max="1440"></label></div><label>教材・範囲<input name="range" maxlength="200"></label><button type="submit">ToDoを保存</button><p class="error" role="alert"></p>
+        )}</select></label><label>関連する目標<select name="goal">${goalOptions(goals, activeGoal, esc)}</select></label><label>期限<input name="due" type="date"></label><label>目安（分）<input name="minutes" type="number" min="1" max="1440"></label></div>${materialFields(inherited, esc)}<label>進め方・メモ<input name="range" maxlength="200"></label><button type="submit">ToDoを保存</button><p class="error" role="alert"></p>
     </form></details></section>`;
+}
+
+function materialFields(p, esc) {
+  return `<div class="form-grid"><label>教科<input name="subject" maxlength="100" value="${esc(p.subject)}"></label><label>教材名<input name="material" maxlength="200" value="${esc(p.material)}"></label><label>分野・単元<input name="unit" maxlength="200" value="${esc(p.unit)}"></label><label>ページ・問題番号<input name="pages" maxlength="200" value="${esc(p.pages)}" placeholder="例 p.40〜45、問1〜7"></label></div>`;
+}
+
+function examFields(p, esc) {
+  return `<details class="goal-exam" ${p.examDate || p.targetScore != null || p.targetDeviation != null ? "open" : ""}><summary>テストの範囲・目標値</summary><div class="form-grid"><label>考査日<input name="examDate" type="date" value="${esc(p.examDate)}"></label><label>おすすめに出す教材<select id="goal-exam-material" name="examMaterial">${option("", "選択なし", p.examMaterial || "", esc)}${catalog.map(({ id, title }) => option(id, title, p.examMaterial, esc)).join("")}</select></label><label>目標点<input name="targetScore" type="number" min="0" max="10000" step="0.1" value="${esc(p.targetScore)}"></label><label>満点<input name="targetMax" type="number" min="1" max="10000" step="0.1" value="${esc(p.targetMax)}"></label><label>目標偏差値<input name="targetDeviation" type="number" min="0" max="100" step="0.1" value="${esc(p.targetDeviation)}"></label></div>
+    ${catalog.map(({ id }) => `<fieldset class="goal-exam-units" data-exam-material="${esc(id)}" ${id === p.examMaterial ? "" : "hidden disabled"}><legend>範囲の単元</legend>${(layouts[id]?.units ?? []).map(({ name }) => `<label class="check"><input type="checkbox" name="examUnits" value="${esc(name)}" ${p.examMaterial === id && p.examUnits?.includes(name) ? "checked" : ""}>${esc(name)}</label>`).join("")}</fieldset>`).join("")}</details>`;
 }
 
 export function goalsView(state, { esc, head }) {
@@ -469,31 +509,41 @@ export function goalsView(state, { esc, head }) {
   )}</select></label></div>
   <label>目標・到達点<input name="title" maxlength="200" required value="${esc(g.title)}"></label><label>期限<input name="due" required type="date" value="${esc(g.due ?? nextMilestone(parent?.due))}"></label>
   <label>達成の確認方法<input name="measure" maxlength="500" required value="${esc(g.measure)}"></label>
-  <div class="form-grid"><label>優先度（1〜5）<input name="priority" type="number" min="1" max="5" required value="${esc(g.priority ?? 3)}"></label><label>科目・単元<input name="unit" maxlength="200" value="${esc(g.unit)}"></label><label>教材・範囲<input name="range" maxlength="200" value="${esc(g.range)}"></label><label>残りページ・問題数<input name="remaining" type="number" min="1" max="10000" value="${esc(g.remaining)}"></label><label>範囲全体の目安（分）<input name="minutes" type="number" min="1" max="10000" value="${esc(g.minutes)}"></label></div><button type="submit">目標を保存</button><p role="alert" class="error"></p></form></details>`;
-  return `${head("目標", "長期・中期・短期の目標とテスト対策")}
-  <section class="panel dashboard-week"><h2>目標のタイムライン</h2>${goalTimeline(goals, { esc, dateText, today: jstDay() })}</section>
-  <div class="desk-columns"><section class="panel goal-board">${Object.entries(
+  ${materialFields(g, esc)}${examFields(g, esc)}
+  <details><summary>計画に使う設定</summary><div class="form-grid"><label>優先度（1〜5）<input name="priority" type="number" min="1" max="5" required value="${esc(g.priority ?? 3)}"></label><label>範囲の補足<input name="range" maxlength="200" value="${esc(g.range)}"></label><label>残りページ・問題数<input name="remaining" type="number" min="1" max="10000" value="${esc(g.remaining)}"></label><label>範囲全体の目安（分）<input name="minutes" type="number" min="1" max="10000" value="${esc(g.minutes)}"></label></div></details><button class="primary" type="submit">目標を保存</button><p role="alert" class="error"></p></form></details>`;
+  return `${head("目標", "")}
+  <section class="panel goal-board"><div class="goal-levels">${Object.entries(
     goalLabels,
   )
     .map(([level, label]) => {
       const rows = goals
         .filter(({ payload }) => goalLevel(payload) === level)
         .sort((a, b) => a.payload.due.localeCompare(b.payload.due));
-      return `<section><h2>${label}目標</h2>${
+      return `<section class="goal-level" data-level="${level}"><h2>${label}目標</h2>${
         rows
           .map(({ record_key, payload: p }) => {
             const related = prep.filter(
               ({ payload }) => payload.goal === record_key,
             );
             const parent = byId.get(p.parent)?.payload;
-            return `<details class="goal-row"><summary><strong>${esc(p.title)}</strong> <small>${dateText(p.due)}</small></summary><p>${esc(p.measure)}</p><p class="meta">${[p.unit, p.range, parent?.title && `親目標 ${parent.title}`, p.due > parent?.due && "親目標の期限を超過", related.length && `ToDo ${related.filter(({ complete }) => complete).length} / ${related.length}件完了`].filter(Boolean).map(esc).join(" · ")}</p><div class="actions">${actionButton("goal-edit", "編集", `class="link" data-id="${esc(record_key)}"`)}${level !== "short" ? actionButton("goal-child", "到達点を追加", `class="link" data-id="${esc(record_key)}"`) : ""}${actionButton("goal-prep", "ToDoを追加", `class="link" data-id="${esc(record_key)}"`)}</div></details>`;
+            const targets = [
+              p.targetScore != null &&
+                `目標 ${p.targetScore}${p.targetMax ? ` / ${p.targetMax}` : ""}点`,
+              p.targetDeviation != null && `偏差値 ${p.targetDeviation}`,
+            ].filter(Boolean);
+            const overview = [p.material, p.pages, ...targets]
+              .filter(Boolean)
+              .map(esc)
+              .join(" · ");
+            return `<details class="goal-row"><summary><strong>${esc(p.title)}</strong><small>${dateText(p.due)}</small>${overview ? `<span class="goal-overview">${overview}</span>` : ""}</summary><p>${esc(p.measure)}</p><p class="meta">${[p.unit, p.range, parent?.title && `親目標 ${parent.title}`, p.due > parent?.due && "親目標の期限を超過", related.length && `ToDo ${related.filter(({ complete }) => complete).length} / ${related.length}件完了`].filter(Boolean).map(esc).join(" · ")}</p><div class="actions">${actionButton("goal-edit", "編集", `class="link" data-id="${esc(record_key)}"`)}${level !== "short" ? actionButton("goal-child", "到達点を追加", `class="link" data-id="${esc(record_key)}"`) : ""}${actionButton("goal-prep", "ToDoを追加", `class="link" data-id="${esc(record_key)}"`)}</div></details>`;
           })
-          .join("") || '<p class="empty">登録された目標はありません。</p>'
+          .join("") || '<p class="meta">目標はまだありません。</p>'
       }</section>`;
     })
     .join(
       "",
-    )}${goalEditor}</section>${preparationList(goals, prep, esc, state.prepGoal)}</div>`;
+    )}</div>${goalEditor}</section>${preparationList(goals, prep, esc, state.prepGoal)}
+    <section class="panel dashboard-week"><h2>目標のタイムライン</h2>${goalTimeline(goals, { esc, dateText, today: jstDay() })}</section>`;
 }
 
 export function paperView(state, { esc, head }) {
@@ -755,8 +805,27 @@ export async function applyWorkbench(
       const level = str("level");
       const parentGoal = find(store, "goal", parent)?.payload;
       const old = find(store, "goal", key);
+      const examDate = str("examDate");
+      const examMaterial = str("examMaterial");
+      const examUnits = data.getAll("examUnits");
+      const targetScore = number(data, "targetScore");
+      const targetMax = number(data, "targetMax");
+      const targetDeviation = number(data, "targetDeviation");
       if (!str("title") || !str("measure"))
         throw new Error("目標と確認方法を入力してください。");
+      if (
+        examMaterial &&
+        (!examDate ||
+          !examUnits.length ||
+          !layouts[examMaterial]?.units ||
+          examUnits.some(
+            (name) =>
+              !layouts[examMaterial].units.some((unit) => unit.name === name),
+          ))
+      )
+        throw new Error("おすすめに出す教材の考査日と単元を確認してください。");
+      if (targetMax != null && targetScore != null && targetScore > targetMax)
+        throw new Error("目標点は満点以下にしてください。");
       if (
         !Object.hasOwn(goalLabels, level) ||
         (parent &&
@@ -776,6 +845,18 @@ export async function applyWorkbench(
         due,
         title: str("title"),
         measure: str("measure"),
+        subject: str("subject"),
+        material:
+          str("material") ||
+          catalog.find(({ id }) => id === examMaterial)?.title ||
+          "",
+        pages: str("pages"),
+        examDate,
+        examMaterial,
+        examUnits,
+        targetScore,
+        targetMax,
+        targetDeviation,
         unit: str("unit"),
         range: str("range"),
         priority: number(data, "priority"),
@@ -798,6 +879,10 @@ export async function applyWorkbench(
         preparation,
         goal,
         due: due || find(store, "goal", goal)?.payload.due || "",
+        subject: str("subject"),
+        material: str("material"),
+        unit: str("unit"),
+        pages: str("pages"),
         range: str("range"),
         minutes: number(data, "minutes"),
       });

@@ -209,9 +209,8 @@ export function sheetData(data, state) {
           const q = verified.get(item.question);
           const b = q && recallBlanks(q).find((b) => b.id === item.blank);
           if (!b) return [];
-          if (!coveredBlanks.has(item.question))
-            coveredBlanks.set(item.question, new Set());
-          coveredBlanks.get(item.question).add(b.id);
+          if (!coveredBlanks.has(q.id)) coveredBlanks.set(q.id, new Set());
+          coveredBlanks.get(q.id).add(b.id);
           const coordinate = (v) =>
             Number.isFinite(v) && v >= 0 && v <= 100 ? v : null;
           return [
@@ -235,8 +234,9 @@ export function sheetData(data, state) {
         numeric: true,
       }),
   )) {
-    const key = `source:${q.source_id}`;
-    const covered = coveredBlanks.get(keyOf(q));
+    const { materials, materialLabel } = libraryItem(q);
+    const key = `source:${materials}`;
+    const covered = coveredBlanks.get(q.id);
     let number = sourceCounts.get(key) ?? 0;
     const items = recallBlanks(q)
       .map((b) => ({ number: ++number, q, b }))
@@ -245,7 +245,7 @@ export function sheetData(data, state) {
     if (!items.length) continue;
     if (!available.has(key))
       available.set(key, {
-        label: q.source_label,
+        label: materialLabel,
         version: null,
         sections: [],
       });

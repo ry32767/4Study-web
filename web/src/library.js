@@ -1,4 +1,5 @@
 import { keyOf } from "./core.js";
+import { latestRecords } from "./planner.js";
 import { schoolGroup } from "./school.js";
 
 const filterGroups = [
@@ -19,6 +20,12 @@ const agricultureSources = [
 ];
 
 const knownMaterials = [
+  {
+    id: "GEO-WINNING-COMPASS-MEMORY-20261206",
+    title: "Winning COM.-PASS 農林水産業",
+    subject: "地理",
+    source: /^winning com\.-pass 農林水産業$/i,
+  },
   {
     id: "GEO-AGRI-MEMORY-20261205",
     title: "農業",
@@ -59,8 +66,8 @@ const subjectName = (subject, course) =>
 
 export function libraryItem(q, material = q.source_id, label = q.source_label) {
   const subject = subjectName(q.subject, q.course);
-  const unit = normalized(q.unit);
-  const source = normalized(q.source_label ?? label);
+  const unit = normalized(q.unit ?? "");
+  const source = normalized(q.source_label ?? label ?? "");
   const known = knownMaterials.find(
     (entry) =>
       entry.subject === subject &&
@@ -73,7 +80,9 @@ export function libraryItem(q, material = q.source_id, label = q.source_label) {
   return {
     subjects: subject,
     fields: JSON.stringify(
-      chapter ? [subject, known.id, Number(chapter)] : [subject, unit],
+      chapter
+        ? [subject, known.id, Number(chapter)]
+        : [subject, known?.id ?? material, unit],
     ),
     fieldLabel: q.unit,
     materials: known?.id ?? material,
@@ -161,12 +170,48 @@ export function updateLibrarySelection(
   }
 }
 
+export function upcomingScopes(records, entries, today) {
+  return latestRecords(records, "goal")
+    .flatMap(({ record_key, payload }) => {
+      const { examDate, examMaterial, examUnits } = payload;
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(examDate ?? "") ||
+        examDate < today ||
+        !examMaterial ||
+        !Array.isArray(examUnits) ||
+        !examUnits.length
+      )
+        return [];
+      const matches = entries.filter(
+        (item) =>
+          item.materials === examMaterial &&
+          examUnits.some(
+            (name) => normalized(name) === normalized(item.fieldLabel),
+          ),
+      );
+      if (!matches.length) return [];
+      const units = [...new Set(matches.map((item) => item.fieldLabel))];
+      return [
+        {
+          key: record_key,
+          examDate,
+          material: examMaterial,
+          title: matches[0].materialLabel,
+          range: payload.pages || payload.range,
+          units,
+        },
+      ];
+    })
+    .sort((a, b) => a.examDate.localeCompare(b.examDate))
+    .slice(0, 3);
+}
+
 export function chooseExamScope(entries, scope) {
   const selection = librarySelection();
   for (const item of entries.filter(
     (item) =>
-      item.materials === scope.id &&
-      scope.examScope.units.includes(item.fieldLabel),
+      item.materials === scope.material &&
+      scope.units.includes(item.fieldLabel),
   )) {
     selection.subjects.add(item.subjects);
     selection.fields.add(item.fields);
@@ -175,13 +220,17 @@ export function chooseExamScope(entries, scope) {
   return selection;
 }
 
-export function libraryFilters(entries, selection, { esc, open, scopes }) {
+export function libraryFilters(
+  entries,
+  selection,
+  { esc, open, scopes, mode },
+) {
   const anySelected = filterGroups.some(([group]) => selection[group].size);
-  return `<section class="library-filters" aria-label="教材の絞り込み">
+  return `${scopes.length ? `<section class="panel exam-recommendations"><h2>次のテストに向けて</h2><ul>${scopes.map((scope) => `<li><div><small>${esc(scope.examDate.slice(5).replace("-", "/"))}の考査</small><strong>${esc(scope.title)}</strong>${scope.range ? `<span>${esc(scope.range)}</span>` : ""}</div><button type="button" data-action="library-scope" data-scope="${esc(scope.key)}">${mode === "memory" ? "範囲を覚える" : "範囲を絞り込む"}</button></li>`).join("")}</ul></section>` : ""}
+    <section class="library-filters" aria-label="教材の絞り込み">
     <details data-library-group="filters" ${open.has("filters") ? "open" : ""}>
     <summary>絞り込み${anySelected ? " <small>選択あり</small>" : ""}</summary>
     ${anySelected ? '<button type="button" class="link library-clear" data-action="library-clear">絞り込みを解除</button>' : ""}
-    ${scopes.length ? `<div class="library-exam-scopes"><span>確認済みの考査範囲</span>${scopes.map((scope) => `<button type="button" data-action="library-scope" data-scope="${esc(scope.id)}">${esc(scope.examScope.title)}</button>`).join("")}</div>` : ""}
     <div class="library-filter-groups">${[...groupOptions(entries, selection)]
       .map(({ group, title, values }) => {
         const count = selection[group].size;

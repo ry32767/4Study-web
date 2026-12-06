@@ -44,10 +44,16 @@ for (const width of [1440, 390]) {
     await page.getByLabel("受験者数（任意）").fill("40");
     await page.getByRole("button", { name: "テスト結果を保存" }).click();
     await expect(page.getByText("60 / 100", { exact: true })).toBeVisible();
+    await page.locator(".exam-subject > summary").click();
     await page.getByRole("button", { name: "テスト記録を訂正" }).click();
     await page.getByLabel("得点（空欄は未採点）").fill("70");
     await page.getByRole("button", { name: "訂正したテストを保存" }).click();
-    await expect(page.getByText("訂正前", { exact: true })).toBeVisible();
+    await expect(page.getByText("70 / 100", { exact: true })).toBeVisible();
+    await page.locator(".exam-subject > summary").click();
+    await page.getByText("訂正履歴（1件）", { exact: true }).click();
+    await expect(
+      page.getByText("訂正前 · 60 / 100", { exact: true }),
+    ).toBeVisible();
     await navigate(page, "学習の見取り図");
     await page.locator("#analysis-source").selectOption("tests");
     await page.locator("#days").selectOption("0");

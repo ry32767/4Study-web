@@ -24,6 +24,7 @@ import {
   matchesLibrary,
   publicLibrary,
   questionLibrary,
+  upcomingScopes,
   updateLibrarySelection,
 } from "./library.js";
 import {
@@ -45,7 +46,6 @@ import {
   objectiveAnswer,
   practiceChoices,
   mistakeCount,
-  practiceMistakes,
   originalLabels,
   activeSessionEvent,
   paperNumbers,
@@ -104,6 +104,10 @@ const state = {
   schoolGroup: "数II",
   schoolCourse: "",
   analysisSource: "practice",
+  radarMode: "all",
+  deviationReport: "",
+  testKind: "",
+  testLimit: 12,
   testOld: null,
   subject: "",
   kind: "",
@@ -146,11 +150,10 @@ const publicSheets = publicLibrary(
   worksheetLayouts,
   "memory",
 );
-const examScopes = worksheetCatalog.filter(({ examScope }) => examScope);
+const examScopes = (entries) =>
+  upcomingScopes(state.store.data.study_records, entries, jstDay());
 const additionalTables = {
-  subjects: ["recall_events"],
   memory: ["recall_events"],
-  history: ["activities"],
 };
 // Keep private filters, worksheet positions and practice sessions in memory. Only
 // the public page name, planning period and public worksheet ID enter the URL.
@@ -223,6 +226,10 @@ function recordRoute() {
     "schoolGroup",
     "schoolCourse",
     "analysisSource",
+    "radarMode",
+    "deviationReport",
+    "testKind",
+    "testLimit",
     "days",
     "originalResult",
   ];
@@ -413,15 +420,25 @@ function doneToday(q) {
 }
 function row(q, reason = "") {
   const done = doneToday(q);
-  return `<article class="question-row"><div><span class="badge">${esc(schoolGroup(q.subject, q.course) || q.subject)}</span> <small>${esc(q.course)} / ${esc(q.unit)}</small><h3>${esc(q.prompt.length > 60 ? q.prompt.slice(0, 60) + "…" : q.prompt)}</h3><p class="meta">${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分${reason ? ` ・ ${esc(reason)}` : ""}<br>${q.source_fidelity === "exact" ? "原文照合済み" : q.source_fidelity === "adapted" ? "復習用に編集" : "原文一致は未確認"} ・ ${esc(originalLabels[q.original_result ?? "unknown"])} ・ 演習の誤答 ${practiceMistakes(state.store.data.attempts, q)}回 ・ 暗記の印 ${mistakeCount(state.store.data.recall_events, q)}回</p></div><div class="actions"><button ${done ? "" : 'class="primary"'} data-action="solve" data-key="${esc(keyOf(q))}">${done ? "もう一度" : "解く"}</button><button data-action="memorize" data-key="${esc(keyOf(q))}">暗記シートで復習</button></div></article>`;
+  const context = [q.course, q.unit, reason]
+    .filter(Boolean)
+    .map(esc)
+    .join(" · ");
+  return `<article class="question-row"><div><p class="meta">${context}</p><h3>${esc(q.prompt.length > 72 ? q.prompt.slice(0, 72) + "…" : q.prompt)}</h3></div><div class="actions"><button data-action="solve" data-key="${esc(keyOf(q))}">${done ? "もう一度" : "解く"}</button></div></article>`;
 }
-function chart(groups) {
+function chart(groups, { max = 100, unit = "%", reference } = {}) {
+  const label = groups
+    .map(
+      (g) =>
+        `${g.label} ${g.rate === null ? "未評価" : Math.round(g.rate * 10) / 10 + (unit ? "パーセント" : "")}`,
+    )
+    .join("、");
   if (groups.length < 3)
-    return `<div class="bars">${groups.map((g) => `<div><div class="bar-label"><span>${esc(g.label)}</span><strong>${g.rate === null ? "未評価" : `${g.rate.toFixed(0)}%`}</strong></div><div class="bar-track"><span style="width:${g.rate ?? 0}%"></span></div></div>`).join("")}</div>`;
+    return `<div class="bars" role="img" aria-label="${esc(label)}">${groups.map((g) => `<div><div class="bar-label"><span>${esc(g.label)}</span><strong>${g.rate === null ? "未評価" : `${Number(g.rate.toFixed(1))}${unit}`}</strong></div><div class="bar-track"><span style="width:${((g.rate ?? 0) / max) * 100}%"></span></div></div>`).join("")}</div>`;
   const n = groups.length,
     cx = 180,
     cy = 160,
-    radius = 106;
+    radius = 90;
   const pt = (i, ratio) => {
     const angle = (i * 2 * Math.PI) / n - Math.PI / 2;
     return [
@@ -431,7 +448,7 @@ function chart(groups) {
   };
   const points = (ratio) =>
     groups.map((g, i) => pt(i, ratio).join(",")).join(" ");
-  return `<svg class="chart" viewBox="0 0 360 330" role="img" aria-label="${esc(groups.map((g) => `${g.label} ${g.rate === null ? "未評価" : Math.round(g.rate) + "パーセント"}`).join("、"))}">${[0.25, 0.5, 0.75, 1].map((r) => `<polygon class="ring" points="${points(r)}"/>`).join("")}${groups
+  return `<svg class="chart" viewBox="0 0 360 320" role="img" aria-label="${esc(label)}">${[0.25, 0.5, 0.75, 1].map((r) => `<polygon class="ring" points="${points(r)}"/>`).join("")}${groups
     .map((g, i) => {
       const [x, y] = pt(i, 1),
         [tx, ty] = pt(i, 1.28);
@@ -439,10 +456,10 @@ function chart(groups) {
     })
     .join(
       "",
-    )}${groups.every((g) => g.rate !== null) ? `<polygon class="area" points="${groups.map((g, i) => pt(i, g.rate / 100).join(",")).join(" ")}"/>` : ""}${groups
+    )}${groups.every((g) => g.rate !== null) ? `<polygon class="area" points="${groups.map((g, i) => pt(i, g.rate / max).join(",")).join(" ")}"/>` : ""}${reference != null ? `<polygon class="radar-reference" points="${points(reference / max)}"/>` : ""}${groups
     .map((g, i) => {
       if (g.rate === null) return "";
-      const [x, y] = pt(i, g.rate / 100);
+      const [x, y] = pt(i, g.rate / max);
       return `<circle class="dot" cx="${x}" cy="${y}" r="4"/>`;
     })
     .join("")}</svg>`;
@@ -559,7 +576,7 @@ function exercises() {
   }
   const previous = state.store.privateValue("practice", null);
   return `${head("教科別の演習", "")}
-    ${libraryFilters(entries, state.exerciseFilters, { esc, open: state.libraryOpen.exercise, scopes: examScopes })}
+    ${libraryFilters(entries, state.exerciseFilters, { esc, open: state.libraryOpen.exercise, scopes: examScopes(entries), mode: "exercise" })}
     ${exerciseFilters()}
     <section class="panel"><div class="section-title"><h2>演習問題</h2><p class="muted">${count}問${pending ? ` · 要確認 ${pending}件` : ""}</p></div>
       <div class="actions">${count ? '<button class="primary" data-action="library-solve">このセットを解く</button>' : ""}${previous?.key ? '<button data-action="resume-practice">途中の演習を再開</button>' : ""}</div>
@@ -589,7 +606,7 @@ function memory() {
     catalog: worksheetCatalog.filter(({ id }) => filtered.has(id)),
   });
   return `${head("暗記シート", "")}
-    ${libraryFilters(entries, state.memoryFilters, { esc, open: state.libraryOpen.memory, scopes: examScopes })}
+    ${libraryFilters(entries, state.memoryFilters, { esc, open: state.libraryOpen.memory, scopes: examScopes(entries), mode: "memory" })}
     <div class="recall-content">${sheet}</div>`;
 }
 function trend() {
@@ -629,7 +646,7 @@ function analysis() {
       ? `<section class="panel"><h2>4週間の変化</h2>${trend()}</section>
         <section class="panel"><h2>紙の演習</h2><p>採点済み大問 ${paper.reduce((n, g) => n + g.count, 0)}件</p>
         ${paper.map((g) => `<p>${esc(g.material)} · p.${g.page} 大問${esc(g.number)} · ${g.score == null ? (g.count ? "配点なし" : "未回答・未集計") : `${g.score}/${g.max}点`}</p>`).join("")}</section>`
-      : testTrend(state.store.data, state, esc))
+      : `<details class="analysis-method"><summary>教科別の得点推移</summary>${testTrend(state.store.data, state, esc)}</details>`)
   );
 }
 function test_records() {
@@ -637,42 +654,46 @@ function test_records() {
 }
 
 function history() {
-  const qs = new Map(state.store.data.questions.map((q) => [keyOf(q), q]));
-  const effective = new Set(
-    activeAttempts(state.store.data.attempts).map((a) => a.id),
+  const questions = new Map(
+    state.store.data.questions.map((q) => [keyOf(q), q]),
   );
-  const attempts = state.store.data.attempts
-    .slice()
-    .sort((a, b) => b.attempted_at.localeCompare(a.attempted_at))
-    .filter(
-      (a) =>
-        (!state.historyId ||
-          state.historyId.split("|").includes(a.question_id)) &&
+  const evidence = new Set(state.historyId.split("|").filter(Boolean));
+  const attempts = activeAttempts(state.store.data.attempts)
+    .filter((a) => {
+      const q = questions.get(`${a.question_id}@${a.question_version}`);
+      return (
+        (!evidence.size || evidence.has(a.question_id)) &&
         (!state.subject ||
-          schoolGroup(
-            qs.get(`${a.question_id}@${a.question_version}`)?.subject || "",
-            qs.get(`${a.question_id}@${a.question_version}`)?.course || "",
-          ) === state.subject),
+          (q &&
+            (schoolGroup(q.subject, q.course) || q.subject) === state.subject))
+      );
+    })
+    .sort((a, b) => b.attempted_at.localeCompare(a.attempted_at));
+  const byQuestion = [...Map.groupBy(attempts, (a) => a.question_id).values()];
+  const mistakes = byQuestion
+    .flatMap((rows) => {
+      const missed = rows.filter(
+        (a) => a.score !== null && a.score < a.max_points,
+      );
+      return missed.length
+        ? [{ attempt: missed[0], misses: missed.length }]
+        : [];
+    })
+    .sort(
+      (a, b) =>
+        b.misses - a.misses ||
+        b.attempt.attempted_at.localeCompare(a.attempt.attempted_at),
     );
-  return `${head("学習の記録", "一度の結果で決めつけず、解き直しの変化を残していきます。")}<div class="filters">${subjectFilter()}${state.historyId ? '<button data-action="clear-history">問題の絞り込みを解除</button>' : ""}<button data-action="activity">読んだ・覚えたを記録</button></div><section class="panel"><h2>解答の履歴 <small>${attempts.length}件</small></h2>${
-    attempts
-      .map((a) => {
-        const q = qs.get(`${a.question_id}@${a.question_version}`);
-        return `<article class="history-item"><small>${esc(dateLabel(a.attempted_at))} ・ ${esc(q?.subject)} / ${esc(q?.unit)} ・ 第${a.question_version}版</small><p><strong>${esc(q?.prompt || a.question_id)}</strong></p><span class="score">${a.score === null ? "未採点" : `${a.score} / ${a.max_points}`}</span> <span class="badge">${{ school: "学校採点", self: "自己採点", auto: "自動採点" }[a.grading] ?? "未採点"}</span> ${!effective.has(a.id) ? '<span class="badge warn">訂正前</span>' : ""}<p class="prose">${esc(a.response || "回答メモなし")}</p><small>自信: ${{ sure: "あり", unsure: "不安", unknown: "未回答" }[a.confidence]} ・ ヒント${a.hint ? "あり" : "なし"} ・ ${a.seconds}秒${a.supersedes ? " ・ 採点訂正" : ""}</small><div class="source">出典 ${esc(q?.source_label)} / ページ ${esc(q?.source_page)}<br>原本ID ${esc(q?.source_id)} ・ 分析ID ${esc(q?.analysis_id)} ・ 弱点ID ${esc(q?.weakness_id)}${q?.parent_id ? `<br>親問題ID ${esc(q.parent_id)}` : ""}</div><div class="actions"><button data-action="solve" data-key="${esc(keyOf(q || { id: a.question_id, version: a.question_version }))}">解き直す</button>${effective.has(a.id) ? `<button class="quiet" data-action="correct" data-id="${a.id}">採点を訂正</button>` : ""}</div></article>`;
-      })
-      .join("") ||
-    '<p class="empty">まだ記録がありません。最初の一問から始めましょう。</p>'
-  }</section><section class="panel"><h2>解説・暗記などの学習</h2>${
-    state.store.data.activities
-      .slice()
-      .reverse()
-      .filter((a) => !state.subject || a.subject === state.subject)
-      .map(
-        (a) =>
-          `<p>${esc(dateLabel(a.occurred_at))} ・ ${esc(a.subject)} / ${esc(a.unit)} ・ ${{ reading: "解説読了", memorization: "暗記", paper: "紙の演習", other: "その他" }[a.kind]} ・ ${a.minutes}分 <small>${esc(a.source_id)}</small></p>`,
-      )
-      .join("") || '<p class="muted">解答以外の学習もここに残せます。</p>'
-  }</section>`;
+  const answerRow = ({ attempt: a, misses }) => {
+    const key = `${a.question_id}@${a.question_version}`;
+    const q = questions.get(key);
+    return `<details class="review-entry"><summary><span class="review-question"><small>${esc(q?.unit || q?.subject || "演習")} · ${esc(dateLabel(a.attempted_at))}</small><strong>${esc(q?.prompt || "問題文を取得できません")}</strong></span><span class="review-mark">${misses ? `誤答・部分点 ${misses}回` : esc(practiceResultLabel(a))}</span></summary><div class="review-body"><p class="meta">${esc(practiceResultLabel(a))}${q?.source_label ? ` · ${esc(q.source_label)} p.${esc(q.source_page)}` : ""}</p>${a.response ? `<p class="prose">${esc(a.response)}</p>` : ""}<div class="actions">${q?.status === "verified" ? `<button data-action="solve" data-key="${esc(key)}">解き直す</button>` : ""}${q ? `<button class="quiet" data-action="correct" data-id="${esc(a.id)}">採点を訂正</button>` : ""}</div></div></details>`;
+  };
+  const recent = attempts.slice(0, 8).map((attempt) => answerRow({ attempt }));
+  return `${head("学習の記録", "")}<div class="filters">${subjectFilter()}${evidence.size ? '<button data-action="clear-history">問題の絞り込みを解除</button>' : ""}</div>
+    <section class="panel"><div class="section-title"><h2>${evidence.size ? "分野の解答記録" : "解き直し候補"}</h2>${!evidence.size && mistakes.length ? "<small>間違えた回数が多い順</small>" : ""}</div>
+    ${evidence.size ? recent.join("") || '<p class="meta">該当する記録はありません。</p>' : mistakes.slice(0, 6).map(answerRow).join("") || '<p class="meta">この教科の誤答・部分点の記録はありません。</p>'}
+    </section>${!evidence.size && recent.length ? `<section class="panel"><details class="review-recent"><summary>最近の解答（${recent.length}件）</summary>${recent.join("")}</details></section>` : ""}`;
 }
 function settings() {
   return `${head("設定とデータ", "学習の記録を手元に残し、問題を少しずつ追加しましょう。")}<div class="grid"><section class="panel"><h2>問題を追加する</h2><details><summary>Luna等で問題を作る</summary><p>利用するチャットでモデルを選び、この依頼文と対象資料を指定してください。作成後は原本・解答を照合してJSONを取り込みます。</p><label>問題作成の依頼文<textarea readonly rows="10">${esc(authoringBrief)}</textarea></label><button data-action="authoring-brief">依頼文を保存</button></details><p class="muted">確認済みの問題JSONを選び、内容を確認して取り込みます。既存の問題を直すときは版を増やしてください。</p><div class="callout">${state.store.onDevice ? "このブラウザに保存します。" : "取り込みを実行すると、選んだ問題文・解答・出典IDをSupabaseの本人用領域へ送信します。"}原本ファイルや氏名などの個人情報は含めず、照合済みの問題・解答を使ってください。</div><label>問題JSON<input class="file-input" id="question-file" type="file" accept="application/json,.json"></label><div id="import-preview"></div><div class="actions"><button data-action="sample-json">サンプルJSONを書き出す</button></div></section><div><section class="panel"><h2>テスト記録を追加する</h2><p>確認済み成績のJSONを読み込みます。受験日不明は空欄のまま保存し、分析では「全期間」のみに含めます。</p><label>テスト記録JSON<input id="test-record-file" type="file" accept="application/json,.json"></label><div id="test-import-preview"></div></section><section class="panel"><h2>学習データの保存</h2><p class="muted">問題・解答・学習活動・日次プランをJSONで書き出せます。Vaultへの取り込みにはPythonの import-study コマンドを使います。</p><button class="primary" data-action="export">全記録を書き出す</button><p class="chart-legend" style="margin-top:16px">未同期の記録も含みます。ファイルは個人用の場所に保管してください。書き出しだけでは独立バックアップの検証完了になりません。</p></section><section class="panel"><h2>一日の目安時間</h2><form id="budget-form"><label>目標（分）<input name="budget" type="number" min="1" max="120" value="${state.budget}" required></label><button type="submit" style="margin-top:12px">保存</button></form><p class="chart-legend" style="margin-top:12px">今日のプランは固定です。変更は次の日の作成に使われます。この端末で保持します。</p></section></div></div>`;
@@ -690,6 +711,14 @@ async function render(focus = false) {
     }
     if (state.store !== store || state.tab !== tab) return;
   }
+  const leavingPractice =
+    state.tab !== "practice" && !!app.querySelector(".practice-workspace");
+  const prepGroups = new Map(
+    [...app.querySelectorAll("[data-prep-group]")].map((el) => [
+      el.dataset.prepGroup,
+      el.open,
+    ]),
+  );
   const oldSheet = app.querySelector("[data-worksheet]");
   const openDetails = [
     ...(oldSheet?.querySelectorAll("[data-disclosure][open]") ?? []),
@@ -727,6 +756,9 @@ async function render(focus = false) {
     ${state.tab === "settings" && state.store.local ? '<section class="panel"><h2>端末内に記録を復元</h2><form id="restore-device" class="stack"><label>4Studyの書き出しJSON<input type="file" name="backup" accept="application/json,.json" required></label><label class="check"><input type="checkbox" required>空の端末内領域にこのファイルを復元する</label><button class="primary" type="submit">端末内に復元する</button><p role="alert" class="error"></p></form></section>' : ""}</main></div></div>`;
   document.title = `4Study — ${titles[state.tab] || "問題を解く"}`;
   bindWeekCalendar(app, state);
+  for (const el of app.querySelectorAll("[data-prep-group]"))
+    if (prepGroups.has(el.dataset.prepGroup))
+      el.open = prepGroups.get(el.dataset.prepGroup);
   const currentSheet = app.querySelector("[data-worksheet]");
   if (
     currentSheet &&
@@ -746,6 +778,7 @@ async function render(focus = false) {
     document.querySelector("#page-title")?.focus();
     window.scrollTo(0, 0);
   }
+  if (leavingPractice) syncPractice(state.store);
 }
 function consultation(title, text) {
   modal(
@@ -754,9 +787,7 @@ function consultation(title, text) {
 }
 
 function persistPractice(p) {
-  const key = p.results.has(keyOf(p.q))
-    ? p.queue.find((key) => !p.results.has(key))
-    : keyOf(p.q);
+  const key = p.summary ? null : keyOf(p.q);
   state.store.write(
     "practice",
     key
@@ -770,6 +801,55 @@ function persistPractice(p) {
         }
       : null,
   );
+}
+
+const practiceSyncs = new WeakMap();
+function syncPractice(store) {
+  if (store.onDevice || !store.pending.length || practiceSyncs.has(store))
+    return;
+  const sync = store
+    .flush()
+    .catch((error) => {
+      if (state.store === store) notice(error.message);
+    })
+    .finally(() => {
+      practiceSyncs.delete(store);
+      if (state.store !== store) return;
+      const status = app.querySelector(".status .badge");
+      if (!status) return;
+      const pending = store.pending.length;
+      status.classList.toggle("warn", !!pending);
+      status.textContent = pending ? `未同期 ${pending}件` : "同期済み";
+    });
+  practiceSyncs.set(store, sync);
+}
+
+let feedbackAudio;
+function playFeedback(correct) {
+  try {
+    feedbackAudio ??= new AudioContext();
+    const audio = feedbackAudio;
+    const play = () => {
+      const start = audio.currentTime;
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.frequency.setValueAtTime(correct ? 523 : 330, start);
+      oscillator.frequency.setValueAtTime(correct ? 784 : 247, start + 0.08);
+      gain.gain.setValueAtTime(0.07, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.19);
+      oscillator.start(start);
+      oscillator.stop(start + 0.2);
+    };
+    if (audio.state === "running") play();
+    else
+      void audio
+        .resume()
+        .then(play)
+        .catch(() => {});
+  } catch {
+    // The textual and visual result is also available on browsers without audio.
+  }
 }
 
 function rememberDraft() {
@@ -879,7 +959,9 @@ async function solve(key, old = null, unitQueue = null) {
               ? (planContext(state).saved?.payload.items ?? [])
                   .map((i) => i.question)
                   .filter(Boolean)
-              : exerciseContext().rows.map(({ q }) => keyOf(q))));
+              : from === "history"
+                ? [key]
+                : exerciseContext().rows.map(({ q }) => keyOf(q))));
     const completed =
       !continuing && !previous && from === "today"
         ? new Set(
@@ -912,16 +994,12 @@ async function solve(key, old = null, unitQueue = null) {
         last = draftKey;
       }
     }
-    const next =
-      previous && results.has(key)
-        ? queue.find((queued) => !results.has(queued))
-        : null;
-    const current = next ?? key;
+    const current = key;
     const draft = drafts.get(current);
     state.practiceDrafts = drafts;
     state.resumePractice = false;
     state.practice = {
-      q: next ? state.store.data.questions.find((q) => keyOf(q) === next) : q,
+      q,
       started: draft?.started ?? Date.now(),
       attemptId: draft?.attemptId ?? crypto.randomUUID(),
       from,
@@ -929,7 +1007,7 @@ async function solve(key, old = null, unitQueue = null) {
       drafts,
       results,
       last,
-      summary: !!previous && [...available].every((key) => results.has(key)),
+      summary: false,
     };
     state.tab = "practice";
     await render(true);
@@ -980,14 +1058,14 @@ function attemptForm(q, old = null) {
       ? `<label>答え<input name="response" maxlength="200" required></label>`
       : `<label>自分の回答・途中式<textarea name="response" maxlength="20000" placeholder="紙で解いた場合はメモだけでも構いません。">${esc(old?.response || "")}</textarea></label>`;
   const controls = automatic
-    ? `<details class="practice-options"><summary>自信・ヒントを記録</summary><div class="stack">${attemptContextFields()}</div></details><button class="primary" type="submit">回答する</button>`
+    ? '<button class="primary" type="submit">回答する</button>'
     : `<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden>${practiceExplanation(q)}<div class="stack">${gradeFields(q, old)}<button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div>`;
-  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2><small>${q.kind === "variant" ? "類題" : "復習"} ・ ${q.minutes}分 ・ 第${q.version}版${old ? " ・ 採点訂正" : ""} ・ ${esc(originalLabels[q.original_result ?? "unknown"])}</small><p class="problem prose">${esc(q.prompt)}</p>${practiceContext(q)}<form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
+  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2>${old ? '<p class="meta">採点訂正</p>' : ""}<p class="problem prose">${esc(q.prompt)}</p>${practiceContext(q)}<form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
 }
 
 function practiceExplanation(q, attempt = null) {
   const answer = objectiveAnswer(q)?.label ?? q.answer;
-  return `<div class="answer-block">${attempt ? `<h3>自分の回答</h3><p class="prose">${esc(attempt.response || "回答メモなし")}</p>` : ""}<h3>解答</h3><p class="answer prose">${esc(answer)}</p><h3>解答解説・考え方</h3><p class="prose">${esc(practiceExplanationText(q) || "解説は未登録です。")}</p><p class="source">出典 ${esc(q.source_label)} / ${esc(q.source_page)}ページ / 問${esc(q.source_question || "未登録")}<br>原本ID ${esc(q.source_id)} ・ 分析ID ${esc(q.analysis_id)} ・ 弱点ID ${esc(q.weakness_id)}</p></div>`;
+  return `<div class="answer-block"><dl class="answer-pair">${attempt?.response ? `<div><dt>あなたの回答</dt><dd>${esc(attempt.response)}</dd></div>` : ""}<div><dt>正答</dt><dd class="answer">${esc(answer)}</dd></div></dl><h3>解説</h3><p class="prose">${esc(practiceExplanationText(q) || "解説は未登録です。")}</p><p class="meta">${esc(q.source_label)} · p.${esc(q.source_page)}${q.source_question ? ` · 問${esc(q.source_question)}` : ""}</p></div>`;
 }
 
 function practiceResultLabel(a) {
@@ -1001,6 +1079,13 @@ function practiceResultDetails(q, attempt, label) {
   return `<details class="practice-feedback"><summary>${label} · ${practiceResultLabel(attempt)}<span>解説</span></summary><p class="problem prose">${esc(q.prompt)}</p>${practiceContext(q, true)}${practiceExplanation(q, attempt)}</details>`;
 }
 
+function nextPracticeKey(p) {
+  const next = p.queue.indexOf(keyOf(p.q)) + 1;
+  return [...p.queue.slice(next), ...p.queue.slice(0, next)].find(
+    (key) => !p.results.has(key),
+  );
+}
+
 function practiceScreen() {
   const p = state.practice;
   const current = keyOf(p.q);
@@ -1012,15 +1097,6 @@ function practiceScreen() {
   const resultFor = (key) => attempts.get(p.results.get(key));
   const nav = `<nav class="question-navigator" aria-label="問題番号">${p.queue.map((key, i) => `<button data-action="solve" data-key="${esc(key)}" ${key === current && !p.summary ? 'aria-current="step"' : ""} ${p.results.has(key) ? 'class="is-recorded"' : ""}>${i + 1}${p.results.has(key) ? '<span class="sr-text"> 記録済み</span>' : ""}</button>`).join("")}</nav>`;
   const result = resultFor(current);
-  const previous =
-    p.last !== current && questions.has(p.last) && resultFor(p.last);
-  const previousDetails = previous
-    ? practiceResultDetails(
-        questions.get(p.last),
-        previous,
-        `前の問題（問${p.queue.indexOf(p.last) + 1}）`,
-      )
-    : "";
   const title = p.summary ? "演習結果" : "問題を解く";
   const progress = p.summary
     ? `${p.results.size} / ${p.queue.length}問を記録`
@@ -1040,11 +1116,20 @@ function practiceScreen() {
     ).length;
     content = `<h2>今回の結果</h2><p>正解 ${correct} / ${results.length - ungraded}問${ungraded ? ` ・ 未採点 ${ungraded}問` : ""}</p>${results.map(({ attempt, q, number }) => practiceResultDetails(q, attempt, `問${number}`)).join("")}`;
   } else if (result) {
-    content = `<h2>${practiceResultLabel(result)}</h2><p class="problem prose">${esc(p.q.prompt)}</p>${practiceExplanation(p.q, result)}<div class="actions"><button data-action="practice-retry">この問題をもう一度</button><button data-action="memorize" data-key="${esc(current)}">この問題を覚える</button>${p.queue.every((key) => p.results.has(key)) ? '<button data-action="practice-summary">演習結果へ</button>' : ""}</div>`;
+    const outcome =
+      result.score === null
+        ? "ungraded"
+        : result.score === result.max_points
+          ? "correct"
+          : result.score === 0
+            ? "incorrect"
+            : "partial";
+    const next = nextPracticeKey(p);
+    content = `<div class="practice-verdict" data-outcome="${outcome}"><h2 id="practice-verdict" tabindex="-1">${practiceResultLabel(result)}</h2><button class="primary" data-action="${next ? "practice-next" : "practice-summary"}">${next ? "次の問題へ" : "演習結果へ"}</button></div>${practiceExplanation(p.q, result)}<details class="practice-feedback"><summary>問題・図表を見る</summary><p class="problem prose">${esc(p.q.prompt)}</p>${practiceContext(p.q, true)}</details><div class="actions"><button data-action="practice-retry">この問題をもう一度</button><button data-action="memorize" data-key="${esc(current)}">この問題を覚える</button></div>`;
   } else {
-    content = previousDetails + attemptForm(p.q);
+    content = attemptForm(p.q);
   }
-  return `${head(title, progress)}<div class="practice-workspace"><div class="practice-toolbar"><button data-action="practice-back">一覧に戻る</button>${nav}</div><section class="panel practice-sheet">${content}</section></div>`;
+  return `${head(title, progress)}<div class="practice-workspace"><div class="practice-toolbar"><button data-action="practice-back">一覧に戻る</button>${nav}<label class="practice-sound"><input id="practice-sound" type="checkbox" ${state.store.privateValue("feedback-sound", true) ? "checked" : ""}>効果音</label></div><section class="panel practice-sheet">${content}</section></div>`;
 }
 function download(value, filename) {
   const url = URL.createObjectURL(
@@ -1258,7 +1343,24 @@ document.addEventListener("click", async (event) => {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } else if (action === "demo") await enter();
     else if (action === "local") await enter(null, true);
-    else if (action === "tab") {
+    else if (action === "open-todos") {
+      state.tab = "goals";
+      await render(true);
+      const target = document.querySelector("#preparation");
+      target.tabIndex = -1;
+      target.focus();
+    } else if (action === "radar-mode") {
+      state.radarMode = button.dataset.mode;
+      await render();
+      document.querySelector(`[data-mode="${state.radarMode}"]`)?.focus();
+    } else if (action === "more-tests") {
+      state.testLimit += 12;
+      await render();
+      document
+        .querySelectorAll(".exam-group")
+        [state.testLimit - 12]?.querySelector("summary")
+        ?.focus();
+    } else if (action === "tab") {
       rememberDraft();
       if (button.dataset.tab === "today") state.planView = "today";
       if (button.dataset.tab === "inbox") await refreshClassroom();
@@ -1371,6 +1473,9 @@ document.addEventListener("click", async (event) => {
       notice("暗記シートを登録しました。");
     } else if (action === "library-solve") {
       await startLibraryExercise(button.dataset.material);
+    } else if (action === "worksheet-update") {
+      await selectCatalogWorksheet(button.dataset.key);
+      await render();
     } else if (action === "library-all") {
       const { group } = button.dataset;
       changeLibrarySelection((entries, selection) => {
@@ -1381,7 +1486,15 @@ document.addEventListener("click", async (event) => {
         `[data-library-facet="${group}"] [data-action="library-all"]`,
       );
     } else if (action === "library-clear" || action === "library-scope") {
-      const scope = examScopes.find(({ id }) => id === button.dataset.scope);
+      const scope = examScopes(
+        state.tab === "memory" ? memoryItems() : exerciseItems(),
+      ).find(({ key }) => key === button.dataset.scope);
+      if (
+        scope &&
+        state.tab === "memory" &&
+        worksheetCatalog.some(({ id }) => id === scope.material)
+      )
+        await selectCatalogWorksheet(scope.material);
       changeLibrarySelection((entries) =>
         scope ? chooseExamScope(entries, scope) : librarySelection(),
       );
@@ -1392,7 +1505,7 @@ document.addEventListener("click", async (event) => {
       }
       await renderLibraryFocus(
         scope
-          ? `[data-scope="${CSS.escape(scope.id)}"]`
+          ? `[data-scope="${CSS.escape(scope.key)}"]`
           : '[data-library-group="filters"] > summary',
       );
     } else if (action === "resume-practice") {
@@ -1454,9 +1567,14 @@ document.addEventListener("click", async (event) => {
       const key = keyOf(state.practice.q);
       state.practice.results.delete(key);
       await solve(key);
+    } else if (action === "practice-next") {
+      const next = nextPracticeKey(state.practice);
+      if (next) await solve(next);
     } else if (action === "practice-summary") {
       state.practice.summary = true;
+      persistPractice(state.practice);
       await render(true);
+      syncPractice(state.store);
     } else if (action === "practice-back") {
       rememberDraft();
       state.tab = state.practice.from;
@@ -1658,10 +1776,7 @@ document.addEventListener("click", async (event) => {
       notice(
         `${count}問を取り込みました。今日のセットは固定のため、教科別の演習から解けます。`,
       );
-    } else if (action === "activity")
-      modal(
-        `<h2 style="margin-top:20px">解答以外の学習を記録</h2><form id="activity-form" class="stack"><label>教科<select name="subject" required>${options(subjects(), state.subject, "選択してください")}</select></label><label>単元<input name="unit" maxlength="100"></label><label>種類<select name="kind"><option value="reading">解説を読んだ</option><option value="memorization">暗記</option><option value="paper">紙で演習した</option><option value="other">その他</option></select></label><label>学習時間（分）<input type="number" name="minutes" min="1" max="1440" required></label><label>出典ID（任意）<input name="source_id" maxlength="200"></label><button class="primary" type="submit">学習を記録する</button><p role="alert" class="error" id="activity-error"></p></form>`,
-      );
+    }
   } catch (error) {
     notice(error.message);
   } finally {
@@ -1684,6 +1799,25 @@ document.addEventListener(
 );
 document.addEventListener("change", async (event) => {
   const el = event.target;
+  if (el.id === "practice-sound") {
+    state.store.write("feedback-sound", el.checked);
+    return;
+  }
+  if (el.id === "goal-exam-material") {
+    for (const group of el.form.querySelectorAll("[data-exam-material]"))
+      group.hidden = group.disabled = group.dataset.examMaterial !== el.value;
+    return;
+  }
+  if (el.id === "deviation-report" || el.id === "test-kind") {
+    if (el.id === "deviation-report") state.deviationReport = el.value;
+    else {
+      state.testKind = el.value;
+      state.testLimit = 12;
+    }
+    await render();
+    document.getElementById(el.id)?.focus();
+    return;
+  }
   if (el.id === "availability-day") {
     state.availabilityDay = el.value;
     fillAvailabilityForm(el.form, el.value, state);
@@ -1980,7 +2114,7 @@ document.addEventListener("submit", async (event) => {
           : score === null
             ? "ungraded"
             : data.get("grading"),
-        confidence: data.get("confidence"),
+        confidence: data.get("confidence") ?? "unknown",
         hint: data.has("hint"),
         seconds:
           old?.seconds ??
@@ -1992,7 +2126,7 @@ document.addEventListener("submit", async (event) => {
       };
       let syncError;
       try {
-        await store.record("attempts", row);
+        await store.record("attempts", row, { defer: !!practice });
       } catch (e) {
         if (!store.data.attempts.some((a) => a.id === row.id)) throw e;
         syncError = e.message;
@@ -2006,52 +2140,35 @@ document.addEventListener("submit", async (event) => {
         practice.results.set(key, row.id);
         practice.drafts.delete(key);
         practice.last = key;
-        const pos = practice.queue.indexOf(key);
-        const next = [
-          ...practice.queue.slice(pos + 1),
-          ...practice.queue.slice(0, pos),
-        ].find((entry) => !practice.results.has(entry));
         persistPractice(practice);
         if (practice.from === "today" && (!store.demo || state.usePlanner)) {
           try {
-            await store.saveStudy("progress", "review:" + key, {
-              status: "done",
-              day: jstDay(new Date(row.attempted_at)),
-              finished: q.source_question,
-            });
+            await store.saveStudy(
+              "progress",
+              "review:" + key,
+              {
+                status: "done",
+                day: jstDay(new Date(row.attempted_at)),
+                finished: q.source_question,
+              },
+              undefined,
+              { defer: true },
+            );
           } catch (error) {
             syncError ||= error.message;
           }
         }
         if (state.store !== store) return;
-        if (next) await solve(next);
-        else {
-          practice.summary = true;
-          await render(true);
-        }
+        if (automatic && store.privateValue("feedback-sound", true))
+          playFeedback(score === q.max_points);
+        await render(true);
+        document.querySelector("#practice-verdict")?.focus();
+        if (
+          store.pending.filter((item) => item.table === "attempts").length >= 20
+        )
+          syncPractice(store);
         if (syncError) notice(syncError);
       }
-    }
-    if (form.id === "activity-form") {
-      const row = {
-        id: crypto.randomUUID(),
-        occurred_at: new Date().toISOString(),
-        subject: data.get("subject"),
-        unit: data.get("unit"),
-        kind: data.get("kind"),
-        minutes: Number(data.get("minutes")),
-        source_id: data.get("source_id"),
-      };
-      let syncError;
-      try {
-        await state.store.record("activities", row);
-      } catch (e) {
-        if (!state.store.data.activities.some((a) => a.id === row.id)) throw e;
-        syncError = e.message;
-      }
-      form.closest("dialog").close();
-      await render();
-      notice(syncError || "学習活動を記録しました。");
     }
     if (form.id === "test-form") {
       const numeric = (name) =>

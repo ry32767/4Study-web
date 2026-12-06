@@ -45,6 +45,12 @@ function minutesOf(items) {
   return items.reduce((sum, item) => sum + (Number(item.minutes) || 0), 0);
 }
 
+function duration(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return `${hours}時間${rest ? `${rest}分` : ""}`;
+}
+
 export function dailyChart(items, budget, occupied, esc) {
   const used = minutesOf(items);
   const busy = Math.min(
@@ -79,8 +85,15 @@ export function dailyChart(items, budget, occupied, esc) {
     })
     .join("");
   return `<div class="daily-distribution"><div class="daily-pie" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--border)" stroke-width="20"></circle>${ring}</svg><span><strong>24</strong>時間</span></div><div>
-    <p class="meta">学習 ${used}分 / 学習枠 ${budget}分</p>
-    <div class="daily-breakdown">${segments.map(({ key, label, color, value, group }) => (group.length ? `<details name="daily-distribution"><summary id="daily-chart-${key}" style="--slice:${color}">${label} <strong>${value}分</strong> <small>${((value / minutesPerDay) * 100).toLocaleString("ja-JP", { maximumFractionDigits: 1 })}%</small></summary><ul>${group.map((item) => `<li>${esc(item.title)} · ${esc(item.minutes)}分</li>`).join("")}</ul></details>` : `<p style="--slice:${color}">${label} <strong>${value}分</strong> <small>${((value / minutesPerDay) * 100).toLocaleString("ja-JP", { maximumFractionDigits: 1 })}%</small></p>`)).join("")}</div>${items.length ? "" : '<p class="empty">今日の予定はまだありません。</p>'}
+    <p class="meta">学習 <strong>${duration(used)}</strong> / 学習枠 ${duration(budget)}</p>
+    <div class="daily-breakdown">${segments
+      .map(({ key, label, color, value, group }) => {
+        const row = `<span class="daily-key" style="--slice:${color}"></span>${label} <strong>${duration(value)}</strong>`;
+        return group.length
+          ? `<details name="daily-distribution"><summary id="daily-chart-${key}">${row}</summary><ul>${group.map((item) => `<li>${esc(item.title)} · ${duration(item.minutes)}</li>`).join("")}</ul></details>`
+          : `<p>${row}</p>`;
+      })
+      .join("")}</div>
   </div></div>`;
 }
 
@@ -169,23 +182,23 @@ export function dashboard(state, { esc, head, dateText, today, week }) {
   const link = (tab, label) =>
     `<button class="link" data-action="tab" data-tab="${tab}">${label}</button>`;
   return `${head("ダッシュボード", dateText(today.start))}
-  <div class="dashboard-grid"><section class="panel"><div class="section-title"><div><h2>今日の計画</h2><p class="meta">${today.saved ? `確定 · 第${esc(today.saved.revision)}版` : "計画案"}</p></div><button data-action="plan-view" data-view="today" class="primary">今日の計画を開く</button></div>
-    ${dailyChart(daily.items, today.budgets[today.start], today.occupied[today.start], esc)}
-    <button class="link" data-action="plan-view" data-view="tomorrow">明日の計画を見る</button>
-  </section>
-  <section class="panel"><div class="section-title"><h2>目標のタイムライン</h2>${link("goals", "目標を開く")}</div>${goalTimeline(goals, { esc, dateText, today: today.start })}</section></div>
-  <section class="panel dashboard-week"><div class="section-title"><div><h2>週間時間割</h2><p class="meta">${dateText(week.start)} – ${dateText(weekly.end)} · ${week.saved ? "確定" : "計画案"}</p></div><button data-action="plan-view" data-view="week" data-week-offset="${week.offset}">週間計画を開く</button></div><p class="meta">時刻は使える時間帯と登録した予定から計算した目安です。</p>${weeklyTimetable(weekly, week, state, { esc, dateText })}</section>
-  <div class="dashboard-grid"><section class="panel"><div class="section-title"><h2>テスト対策のToDo</h2>${link("goals", "ToDoを開く")}</div><p>${prep.length ? `${prep.length - remaining} / ${prep.length}件完了` : "課題や暗記項目を目標と結び付けて管理できます。"}</p>${
+  <div class="dashboard-grid dashboard-priorities"><section class="panel dashboard-prep"><div class="section-title"><h2>テスト対策のToDo</h2><button class="link" data-action="open-todos">ToDoを開く</button></div><p>${prep.length ? `${prep.length - remaining} / ${prep.length}件完了` : "ToDoはまだありません。"}</p>${
     remaining
       ? `<ul class="dashboard-todos">${prep
           .filter((row) => !row.complete)
           .slice(0, 3)
           .map(
             ({ payload }) =>
-              `<li><span>${esc(payload.title)}</span><small>${prepLabels[payload.preparation]}${payload.due ? ` · ${dateText(payload.due)}` : ""}</small></li>`,
+              `<li><span>${esc(payload.title)}</span><small>${[payload.pages, payload.due && dateText(payload.due)].filter(Boolean).map(esc).join(" · ")}</small></li>`,
           )
           .join("")}</ul>`
       : ""
   }</section>
+  <section class="panel"><div class="section-title"><div><h2>今日の計画</h2><p class="meta">${today.saved ? "確定" : "計画案"}</p></div><button data-action="plan-view" data-view="today" class="primary">今日の計画を開く</button></div>
+    ${dailyChart(daily.items, today.budgets[today.start], today.occupied[today.start], esc)}
+    <button class="link" data-action="plan-view" data-view="tomorrow">明日の計画を見る</button>
+  </section></div>
+  <section class="panel dashboard-week"><div class="section-title"><div><h2>週間時間割</h2><p class="meta">${dateText(week.start)} – ${dateText(weekly.end)} · ${week.saved ? "確定" : "計画案"}</p></div><button data-action="plan-view" data-view="week" data-week-offset="${week.offset}">週間計画を開く</button></div>${weeklyTimetable(weekly, week, state, { esc, dateText })}</section>
+  <div class="dashboard-grid"><section class="panel"><div class="section-title"><h2>目標のタイムライン</h2>${link("goals", "目標を開く")}</div>${goalTimeline(goals, { esc, dateText, today: today.start })}</section>
   <section class="panel"><div class="section-title"><h2>学習記録</h2>${link("analysis", "分析を見る")}</div><ul class="metric-list"><li><span>演習の記録</span><strong>${attempts}回</strong></li><li><span>テストの記録</span><strong>${tests.length}件</strong></li></ul>${tests[0]?.taken_on ? `<p class="meta">最近のテスト ${dateText(tests[0].taken_on)} · ${esc(tests[0].course || tests[0].subject)}</p>` : ""}<div class="actions">${link("subjects", "問題を解く")}${link("memory", "暗記シート")}${link("test_records", "テストの記録")}</div></section></div>`;
 }

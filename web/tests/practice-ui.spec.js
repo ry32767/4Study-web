@@ -33,11 +33,15 @@ for (const width of [1440, 390]) {
       fullPage: true,
     });
     await page.getByRole("button", { name: "結果を記録する" }).click();
+    await expect(page.locator(".practice-verdict")).toContainText(
+      "正解 · 10/10点",
+    );
+    await expect(
+      page.getByText(samples[0].explanation, { exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "次の問題へ" }).click();
     await expect(page.locator(".practice-sheet .problem").last()).toHaveText(
       samples[1].prompt,
-    );
-    await expect(page.locator(".practice-feedback summary")).toContainText(
-      "正解 · 10/10点",
     );
     await navigate(page, "教科別の演習");
     await page.getByRole("checkbox", { name: "数II", exact: true }).uncheck();
@@ -49,14 +53,18 @@ for (const width of [1440, 390]) {
     await expect(page.getByRole("radio")).toHaveCount(4);
     await page.getByRole("radio").nth(1).check();
     await page.getByRole("button", { name: "回答する" }).click();
-    await expect(page.getByRole("heading", { name: "演習結果" })).toBeVisible();
-    await expect(page.locator(".practice-feedback summary")).toContainText(
+    await expect(page.locator(".practice-verdict")).toContainText(
       "不正解 · 0/10点",
     );
-    await page.locator(".practice-feedback summary").click();
     await expect(
       page.getByText(samples[4].explanation, { exact: true }),
     ).toBeVisible();
+    await page.screenshot({
+      path: testInfo.outputPath(`feedback-${width}.png`),
+      fullPage: true,
+    });
+    await page.getByRole("button", { name: "演習結果へ" }).click();
+    await expect(page.getByRole("heading", { name: "演習結果" })).toBeVisible();
     await page.getByRole("button", { name: "1 記録済み", exact: true }).click();
     await page.getByRole("button", { name: "この問題を覚える" }).click();
     const card = page.locator(".memory-card").first();
@@ -145,14 +153,19 @@ for (const width of [1440, 390]) {
     await expect(page.getByLabel("獲得点")).toHaveValue("2");
     await expect(page.locator("#grading")).toBeVisible();
     await page.getByRole("button", { name: "結果を記録する" }).click();
-    await expect(nav.locator('[aria-current="step"]')).toHaveText("2");
+    await expect(nav.locator('[aria-current="step"]')).toHaveText("1 記録済み");
+    await expect(page.locator(".practice-verdict")).toContainText(
+      "部分点 · 2/10点",
+    );
     await page.reload();
     await page.getByRole("button", { name: "サンプルで試す" }).click();
-    await expect(nav.locator('[aria-current="step"]')).toHaveText("2");
+    await expect(page.locator(".practice-verdict")).toContainText(
+      "部分点 · 2/10点",
+    );
     await page.getByRole("button", { name: "一覧に戻る" }).click();
     await page.getByRole("button", { name: "途中の演習を再開" }).click();
-    await expect(nav.locator('[aria-current="step"]')).toHaveText("2");
-    await expect(page.locator(".practice-feedback summary")).toContainText(
+    await expect(nav.locator('[aria-current="step"]')).toHaveText("1 記録済み");
+    await expect(page.locator(".practice-verdict")).toContainText(
       "部分点 · 2/10点",
     );
     await nav.getByRole("button", { name: "1 記録済み", exact: true }).click();

@@ -73,62 +73,99 @@ export function testTrend(data, state, esc) {
     ${summary ? `<div class="table-wrap"><table class="chart-table"><thead><tr><th>受験日</th><th>テスト</th><th>得点 / 満点</th><th>得点率</th><th>偏差値と出典</th></tr></thead><tbody>${summary}</tbody></table></div>` : '<p class="empty">この教科に日付の分かる記録がありません。</p>'}
     <button data-action="test-new">テストを登録</button></section>`;
 }
-function deviationComparison(tests, days, esc) {
-  const today = jstDay();
-  const earliest = days ? jstDay(new Date(Date.now() - days * 86400000)) : "";
-  const batches = new Map();
-  for (const test of activeAttempts(tests)) {
-    if (!Number.isFinite(test.deviation) || !test.series?.trim()) continue;
-    if (test.taken_on && test.taken_on > today) continue;
-    if (earliest && (!test.taken_on || test.taken_on < earliest)) continue;
-    const source = test.grading_source_id || test.deviation_source;
-    if (!source) continue;
-    // A shared grading document can cover several subjects and exam dates.
-    const date = test.grading_source_id ? null : test.taken_on || test.id;
-    const key = JSON.stringify([
-      test.series,
-      test.exam_kind,
-      test.exam_title,
-      source,
-      date,
-    ]);
-    if (!batches.has(key)) batches.set(key, []);
-    batches.get(key).push(test);
-  }
-
-  const comparable = [...batches.values()].filter(
-    (tests) => new Set(tests.map((test) => test.course)).size > 1,
-  );
-  if (!comparable.length) {
-    return '<section class="panel"><h2>偏差値で科目を比較</h2><p class="empty">この期間に、同じ成績票または同一日の同じ考査で比較できる偏差値がありません。</p></section>';
-  }
-  const groups = comparable
-    .sort((a, b) =>
-      (b[0].created_at || "").localeCompare(a[0].created_at || ""),
-    )
-    .map((tests) => {
-      const first = tests[0];
-      tests.sort(
-        (a, b) =>
-          b.deviation - a.deviation || a.course.localeCompare(b.course, "ja"),
-      );
-      const sources = [
-        ...new Set(tests.map((test) => test.deviation_source).filter(Boolean)),
-      ];
-      const rows = tests
-        .map(
-          (test) =>
-            `<tr><th scope="row">${esc(test.course)}</th><td>${test.deviation.toFixed(1)}</td></tr>`,
-        )
-        .join("");
-      return `<h3>${esc(first.series)}</h3><div class="table-wrap">
-        <table class="chart-table"><thead><tr><th scope="col">科目</th><th scope="col">偏差値</th></tr></thead><tbody>${rows}</tbody></table>
-        </div><p class="chart-legend">出典 ${sources.map(esc).join(" ・ ")}</p>`;
-    });
-  return `<section class="panel"><h2>偏差値で科目を比較</h2>${groups.join("")}</section>`;
+function examKey(test) {
+  return JSON.stringify([
+    test.exam_kind,
+    test.exam_title,
+    test.series ?? "",
+    test.grading_source_id ||
+      (test.taken_on ? [test.taken_on, test.deviation_source ?? ""] : test.id),
+  ]);
 }
 
-export function analysisView(data, state, { esc, chart, head, options }) {
+function examGroups(rows) {
+  return [...Map.groupBy(rows, examKey)]
+    .map(([key, tests]) => {
+      const dates = tests
+        .map((t) => t.taken_on)
+        .filter(Boolean)
+        .sort();
+      const label = dates.length
+        ? [dates[0], dates.at(-1)]
+            .filter((day, i, all) => all.indexOf(day) === i)
+            .join(" 〜 ")
+        : "受験日不明";
+      const latest = tests
+        .map((t) => t.created_at || "")
+        .sort()
+        .at(-1);
+      return { key, tests, label, day: dates.at(-1) || "", latest };
+    })
+    .sort(
+      (a, b) => b.day.localeCompare(a.day) || b.latest.localeCompare(a.latest),
+    );
+}
+
+function threeSubjects(rows, classify) {
+  const primary = [/英語|英コミ|EC|論理表現/i, /数学|^数/, /国語|古典/]
+    .map((pattern) => rows.find((row) => pattern.test(classify(row))))
+    .filter(Boolean);
+  return [...new Set([...primary, ...rows])].slice(0, 3);
+}
+
+function radarToggle(state) {
+  return `<div class="radar-switch" role="group" aria-label="レーダーの科目数"><button data-action="radar-mode" data-mode="three" aria-pressed="${state.radarMode === "three"}">3科目</button><button data-action="radar-mode" data-mode="all" aria-pressed="${state.radarMode !== "three"}">全科目</button></div>`;
+}
+
+function deviationComparison(tests, state, esc, chart) {
+  const today = jstDay();
+  const earliest = state.days
+    ? jstDay(new Date(Date.now() - state.days * 86400000))
+    : "";
+  const eligible = activeAttempts(tests).filter(
+    (test) =>
+      Number.isFinite(test.deviation) &&
+      test.series?.trim() &&
+      (test.grading_source_id || test.deviation_source) &&
+      (!test.taken_on || test.taken_on <= today) &&
+      (!earliest || (test.taken_on && test.taken_on >= earliest)),
+  );
+  const batches = examGroups(eligible).filter(
+    ({ tests }) => new Set(tests.map((test) => test.course)).size > 1,
+  );
+  const selected =
+    batches.find(({ key }) => key === state.deviationReport) ?? batches[0];
+  if (!selected) return "";
+  const ordered = [
+    ...new Map(
+      selected.tests
+        .toSorted((a, b) =>
+          (a.created_at || "").localeCompare(b.created_at || ""),
+        )
+        .map((test) => [test.course, test]),
+    ).values(),
+  ];
+  const displayed = (
+    state.radarMode === "three"
+      ? threeSubjects(ordered, (t) => t.course + " " + t.subject)
+      : ordered
+  ).sort(
+    (a, b) =>
+      b.deviation - a.deviation || a.course.localeCompare(b.course, "ja"),
+  );
+  const scale = Math.max(
+    100,
+    Math.ceil(Math.max(...ordered.map((t) => t.deviation)) / 50) * 50,
+  );
+  const data = displayed.map((t) => ({ label: t.course, rate: t.deviation }));
+  return `<section class="panel report-comparison"><div class="section-title"><h2>偏差値で科目を比較</h2>${radarToggle(state)}</div>
+    <label>成績票<select id="deviation-report">${batches.map(({ key, label, tests }) => `<option value="${esc(key)}" ${key === selected.key ? "selected" : ""}>${esc(tests[0].series)} · ${esc(label)}</option>`).join("")}</select></label>
+    <div class="report-chart">${chart(data, { max: scale, unit: "", reference: 50 })}
+    <div class="table-wrap"><table class="chart-table"><thead><tr><th scope="col">科目</th><th scope="col">偏差値</th></tr></thead><tbody>${displayed.map((test) => `<tr><th scope="row">${esc(test.course)}</th><td>${test.deviation.toFixed(1)}</td></tr>`).join("")}</tbody></table></div></div>
+    ${data.length >= 3 ? '<p class="meta">点線は偏差値50</p>' : ""}
+  </section>`;
+}
+export function analysisView(data, state, { esc, chart, head }) {
   const common = {
     source: state.analysisSource,
     days: state.days,
@@ -140,37 +177,85 @@ export function analysisView(data, state, { esc, chart, head, options }) {
     group: state.schoolGroup,
     course: state.schoolCourse,
   });
+  const tests = state.analysisSource === "tests";
+  const assessed = overall.filter((row) => row.rate !== null);
+  const shown =
+    state.radarMode === "three"
+      ? threeSubjects(assessed, (row) => row.label)
+      : assessed;
+  const comparison = tests
+    ? deviationComparison(data.test_results, state, esc, chart)
+    : "";
   const table = (rows, overallTable) =>
-    `<div class="table-wrap"><table class="chart-table"><thead><tr><th>分野</th><th>得点率 / ${state.analysisSource === "tests" ? "テスト数" : "問題数"}</th><th>確認</th></tr></thead><tbody>${rows.map((g) => `<tr><td>${esc(g.label)}</td><td>${g.rate === null ? "未評価" : `${g.rate.toFixed(1)}% / ${g.count}${state.analysisSource === "tests" ? "件" : "問"}`}<br><small>${g.count && g.count < 5 ? "データ少 ・ " : ""}${g.eventCount}回の採点${g.max ? " · " + g.score + "/" + g.max + "点" : ""}${g.last ? " · 最終 " + g.last.slice(0, 10) : ""}</small></td><td><button class="link" data-action="school-evidence" data-level="${overallTable ? "overall" : "detail"}" data-label="${esc(g.label)}">${overallTable ? "教科内を見る" : "記録へ"}</button></td></tr>`).join("")}</tbody></table></div>`;
-  return `${head("学習の見取り図", "授業ごとの教科から単元へ。テストと日々の演習を分けて振り返ります。")}<p class="callout">普通科・理系 / 物理選択・地理選択。歴史も基礎として学習中。保健体育・芸術・家庭科・公民・探究は今回の集計対象外です。</p><div class="filters"><label>記録の種類<select id="analysis-source"><option value="practice" ${state.analysisSource === "practice" ? "selected" : ""}>日々の演習</option><option value="tests" ${state.analysisSource === "tests" ? "selected" : ""}>学校テスト・模試</option></select></label>${state.analysisSource === "practice" ? `<label>演習の種類<select id="kind"><option value="" ${!state.kind ? "selected" : ""}>復習と類題</option><option value="review" ${state.kind === "review" ? "selected" : ""}>テストの復習</option><option value="variant" ${state.kind === "variant" ? "selected" : ""}>類題</option></select></label>` : ""}<label>集計期間<select id="days"><option value="30" ${state.days === 30 ? "selected" : ""}>直近30日</option><option value="0" ${state.days === 0 ? "selected" : ""}>全期間</option></select></label></div>${state.analysisSource === "tests" ? deviationComparison(data.test_results, state.days, esc) : ""}<div class="grid school-charts"><section class="panel"><h2>${state.analysisSource === "tests" ? "科目ごとの得点率" : "全教科のレーダーチャート"}</h2>${chart(overall)}<p class="chart-legend">未登録の教科も未評価で表示。受験日不明のテストは全期間のみ集計します。得点率は満点が分かる記録から計算します。</p>${table(overall, true)}</section><section class="panel"><h2>教科内のレーダーチャート</h2><div class="filters"><label>教科<select id="school-group">${overall.map((g) => `<option value="${esc(g.label)}" ${g.label === state.schoolGroup ? "selected" : ""}>${esc(g.label)}</option>`).join("")}</select></label></div><h3>${esc(state.schoolGroup)}${state.analysisSource === "tests" ? "のテスト別得点" : "の単元"}</h3>${chart(detail)}${detail.length < 3 ? '<p class="chart-legend">比較軸が2つ以下のため、棒グラフで表示します。</p>' : ""}${table(detail, false)}<p class="chart-legend">論理国語・古典探究、EC・論理表現、数II・数CIIIはそれぞれ独立した教科です。数CIIIの得点をCとIIIへ推定配分しません。既習の数学I・A・Bなどは記録がある場合に復習用の軸を追加します。</p>${state.analysisSource === "tests" ? '<p class="chart-legend">現在のテスト記録は科目合計です。単元内訳を推測で作りません。単元別の確認には日々の演習を使用します。</p>' : ""}</section></div><section class="panel"><h2>集計の根拠</h2><p class="muted">演習は各問題の最新の有効な採点、テストは訂正を反映した全受験結果から、得点合計 ÷ 満点合計で計算します。未採点・未学習は0点にしません。学習時間は得点に加算しません。</p></section>`;
+    rows.length
+      ? `<div class="table-wrap"><table class="chart-table"><thead><tr><th>${overallTable ? "科目" : tests ? "テスト" : "分野"}</th><th>得点率</th><th></th></tr></thead><tbody>${rows.map((g) => `<tr><td>${esc(g.label)}</td><td>${g.rate === null ? "未評価" : `${g.rate.toFixed(1)}% / ${g.count}${tests ? "件" : "問"}`}</td><td>${overallTable || g.evidence.length ? `<button class="link" data-action="school-evidence" data-level="${overallTable ? "overall" : "detail"}" data-label="${esc(g.label)}">${overallTable ? "詳細" : "記録へ"}</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`
+      : '<p class="meta">この期間の採点記録はありません。</p>';
+  return `${head("学習の見取り図", "")}<div class="filters"><label>記録<select id="analysis-source"><option value="practice" ${tests ? "" : "selected"}>日々の演習</option><option value="tests" ${tests ? "selected" : ""}>学校テスト・模試</option></select></label>${tests ? "" : `<label>演習の種類<select id="kind"><option value="" ${!state.kind ? "selected" : ""}>復習と類題</option><option value="review" ${state.kind === "review" ? "selected" : ""}>テストの復習</option><option value="variant" ${state.kind === "variant" ? "selected" : ""}>類題</option></select></label>`}<label>期間<select id="days"><option value="30" ${state.days === 30 ? "selected" : ""}>直近30日</option><option value="0" ${state.days === 0 ? "selected" : ""}>全期間</option></select></label></div>
+    ${comparison}<div class="grid school-charts"><section class="panel"><div class="section-title"><h2>${tests ? "科目ごとの得点率" : "全教科のレーダーチャート"}</h2>${comparison ? "" : radarToggle(state)}</div>${shown.length ? chart(shown) : ""}${table(shown, true)}</section>
+    <section class="panel"><h2>${tests ? "教科別のテスト" : "教科内のレーダーチャート"}</h2><div class="filters"><label>教科<select id="school-group">${overall.map((g) => `<option value="${esc(g.label)}" ${g.label === state.schoolGroup ? "selected" : ""}>${esc(g.label)}</option>`).join("")}</select></label></div>
+    ${detail.some(({ rate }) => rate != null) ? chart(detail.filter(({ rate }) => rate != null)) : ""}${table(detail, false)}</section></div>
+    <details class="analysis-method"><summary>集計方法</summary><p>得点率は演習では各問題の最新の採点、テストでは選んだ期間の得点合計 ÷ 満点合計です。受験日不明のテストは「全期間」に含めます。</p></details>`;
 }
 export function testsView(data, state, { esc, head }) {
-  const effective = new Set(activeAttempts(data.test_results).map((t) => t.id));
-  const rows = data.test_results
-    .slice()
-    .sort(
-      (a, b) =>
-        (b.taken_on || "").localeCompare(a.taken_on || "") ||
-        (b.created_at || "").localeCompare(a.created_at || ""),
-    );
-  return `${head("テストの記録", "定期考査・小テスト・模試を、学校の科目名とともに残します。")}<div class="actions" style="margin-bottom:24px"><button class="primary" data-action="test-new">テスト結果を記録する</button></div><section class="panel"><h2>これまでのテスト</h2>${
-    rows
-      .map(
-        (t) =>
-          `<article class="history-item"><small>${esc(t.taken_on || "受験日不明")} ・ ${testKinds[t.exam_kind]} ・ ${esc(t.subject)} / ${esc(t.course)}</small><h3>${esc(t.exam_title)}</h3><span class="score">${t.score === null ? "未採点" : `${t.score} / ${t.max_points ?? "満点不明"}`}</span> ${!effective.has(t.id) ? '<span class="badge warn">訂正前</span>' : ""}<p class="muted">平均点 ${t.average === null ? "未登録" : t.average} / 順位 ${t.rank ?? "未登録"}${t.participants ? ` / ${t.participants}人` : ""}</p><p class="prose">${esc(t.memo)}</p>${t.deviation == null ? "" : `<p>${esc(t.series)} · 偏差値 ${t.deviation} · 出典 ${esc(t.deviation_source)}</p>`}<p class="source">原本ID ${esc(t.source_id || "未登録")} ・ 分析ID ${esc(t.analysis_id || "未登録")}<br>記録ID ${esc(t.id)}${[
-            [t.answer_source_id, "答案"],
-            [t.solution_source_id, "学校解答"],
-            [t.grading_source_id, "採点票"],
-          ]
-            .filter(([id]) => id)
-            .map(([id, label]) => `<br>${label} ${esc(id)}`)
-            .join(
-              "",
-            )}</p>${effective.has(t.id) ? `<button data-action="test-correct" data-id="${esc(t.id)}">テスト記録を訂正</button>` : ""}</article>`,
-      )
-      .join("") ||
-    '<p class="empty">テストの記録はまだありません。答案が返ってきたら、得点と出典を記録しましょう。</p>'
-  }</section>`;
+  const active = activeAttempts(data.test_results);
+  const prior = new Map(data.test_results.map((test) => [test.id, test]));
+  const kind = state.testKind || "";
+  const groups = examGroups(
+    active.filter((test) => !kind || test.exam_kind === kind),
+  );
+  const limit = state.testLimit ?? 12;
+  const points = (t) =>
+    t.score == null
+      ? "未採点"
+      : t.max_points == null
+        ? `${t.score}点`
+        : `${t.score} / ${t.max_points}`;
+  function subjectRow(t) {
+    const corrections = [];
+    const seen = new Set([t.id]);
+    for (
+      let old = prior.get(t.supersedes);
+      old && !seen.has(old.id);
+      old = prior.get(old.supersedes)
+    ) {
+      seen.add(old.id);
+      corrections.push(old);
+    }
+    const sources = [
+      [t.source_id, "原本"],
+      [t.answer_source_id, "答案"],
+      [t.solution_source_id, "学校解答"],
+      [t.grading_source_id, "成績票"],
+      [t.analysis_id, "分析"],
+    ].filter(([id]) => id);
+    const metadata = [
+      t.average != null && `平均 ${t.average}点`,
+      t.rank != null &&
+        `順位 ${t.rank}${t.participants ? ` / ${t.participants}人` : "位"}`,
+      t.deviation_source && `偏差値の出典 ${t.deviation_source}`,
+    ].filter(Boolean);
+    return `<details class="exam-subject"><summary><strong>${esc(t.course)}</strong><span>${points(t)}</span>${t.deviation == null ? "" : `<small>偏差値 ${t.deviation}</small>`}</summary><div class="review-body">${metadata.length ? `<p class="meta">${metadata.map(esc).join(" · ")}</p>` : ""}${t.memo ? `<p class="prose">${esc(t.memo)}</p>` : ""}${sources.length ? `<details><summary>出典</summary><ul>${sources.map(([id, label]) => `<li>${label} ${esc(id)}</li>`).join("")}</ul></details>` : ""}${corrections.length ? `<details><summary>訂正履歴（${corrections.length}件）</summary><ul>${corrections.map((old) => `<li>訂正前 · ${points(old)}${old.deviation == null ? "" : ` · 偏差値 ${old.deviation}`}</li>`).join("")}</ul></details>` : ""}<button class="quiet" data-action="test-correct" data-id="${esc(t.id)}">テスト記録を訂正</button></div></details>`;
+  }
+  return `${head("テストの記録", "")}<div class="filters test-toolbar"><label>種類<select id="test-kind"><option value="">すべて</option>${Object.entries(
+    testKinds,
+  )
+    .map(
+      ([key, label]) =>
+        `<option value="${key}" ${key === kind ? "selected" : ""}>${label}</option>`,
+    )
+    .join(
+      "",
+    )}</select></label><button class="primary" data-action="test-new">テスト結果を記録する</button></div>
+    <section class="panel"><h2>これまでのテスト</h2>${
+      groups
+        .slice(0, limit)
+        .map(
+          ({ key, tests, label }, i) =>
+            `<details class="exam-group" data-exam-group="${esc(key)}" ${i === 0 ? "open" : ""}><summary><strong>${esc(tests[0].exam_title)}</strong><small>${esc(label)} · ${testKinds[tests[0].exam_kind]} · ${new Set(tests.map((t) => t.course)).size}科目</small></summary>${tests.map(subjectRow).join("")}</details>`,
+        )
+        .join("") || '<p class="meta">該当するテストはありません。</p>'
+    }
+    ${groups.length > limit ? '<button data-action="more-tests">前のテストをさらに表示</button>' : ""}</section>`;
 }
 export function testDialog(old, { esc }) {
   const group = old ? schoolGroup(old.subject, old.course) : "数II";

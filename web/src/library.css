@@ -36,19 +36,40 @@
   font-size: 0.875rem;
 }
 
-.library-exam-scopes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  margin-bottom: 12px;
-  color: var(--muted);
-  font-size: 0.875rem;
+.exam-recommendations {
+  margin-block: 16px;
+  background: #edf5f4;
+  border-color: #cddfdd;
 }
 
-.library-exam-scopes button {
-  padding-inline: 10px;
-  text-align: start;
+.exam-recommendations ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exam-recommendations li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 8px;
+}
+
+.exam-recommendations li + li {
+  border-block-start: 1px solid #cddfdd;
+}
+
+.exam-recommendations li > div {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.exam-recommendations small,
+.exam-recommendations li span {
+  color: #385c55;
 }
 
 .library-filter-groups {

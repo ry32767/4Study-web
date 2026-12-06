@@ -46,6 +46,66 @@
 .practice-toolbar > button {
   flex: none;
 }
+.practice-toolbar {
+  flex-wrap: wrap;
+}
+.practice-toolbar .question-navigator {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.practice-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+.practice-sound input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+.practice-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 16px;
+  border-radius: var(--small-radius);
+  background: var(--tint);
+}
+.practice-verdict h2 {
+  margin: 0;
+}
+.practice-verdict[data-outcome="correct"] {
+  background: #e3f4ea;
+  color: #195e3a;
+}
+.practice-verdict[data-outcome="incorrect"] {
+  background: #fbe9e7;
+  color: #882a23;
+}
+.practice-verdict[data-outcome="partial"] {
+  background: #fff1dd;
+  color: #794512;
+}
+.answer-pair {
+  margin: 0 0 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 12px;
+}
+.answer-pair dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.answer-pair dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
 .practice-feedback {
   margin-bottom: 12px;
   border: 1px solid var(--border);
@@ -90,6 +150,102 @@
 .choice input {
   width: auto;
   flex-shrink: 0;
+}
+
+.review-entry,
+.exam-group,
+.exam-subject {
+  border-block-start: 1px solid var(--border);
+}
+.review-entry summary,
+.review-recent summary,
+.exam-group > summary,
+.exam-subject > summary,
+.analysis-method summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  padding-block: 8px;
+}
+.review-entry > summary > span:first-child {
+  display: inline-grid;
+  max-width: calc(100% - 26px);
+  vertical-align: middle;
+}
+.review-question strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.review-entry[open] .review-question strong {
+  display: block;
+}
+.review-question small,
+.review-mark,
+.exam-group small,
+.exam-subject small {
+  color: var(--muted);
+}
+.review-mark {
+  display: block;
+  margin-inline-start: 20px;
+  font-size: 0.85rem;
+}
+.review-body {
+  padding: 0 0 12px 20px;
+  overflow-wrap: anywhere;
+}
+.exam-group > summary small {
+  display: block;
+  padding-inline-start: 20px;
+}
+.exam-subject {
+  margin-inline-start: 20px;
+}
+.exam-subject > summary > span,
+.exam-subject > summary > small {
+  display: inline-block;
+  margin-inline-start: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.radar-switch {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.radar-switch button {
+  white-space: nowrap;
+  padding-inline: 12px;
+}
+.report-comparison .section-title,
+.school-charts .section-title {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.radar-switch button[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+.radar-reference {
+  fill: none;
+  stroke: var(--muted);
+  stroke-dasharray: 4 3;
+}
+.report-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: center;
+  gap: 12px;
+  margin-block-start: 12px;
+}
+.report-chart .chart {
+  max-width: 350px;
+  margin-inline: auto;
+}
+.analysis-method {
+  margin-block: 12px;
 }
 .memory-filter {
   margin: 16px 0;

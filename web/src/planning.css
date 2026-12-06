@@ -74,9 +74,17 @@
 
 .daily-breakdown summary,
 .daily-breakdown > p {
-  border-inline-start: 0.3rem solid var(--slice);
-  padding: 5px 8px;
-  margin: 5px 0;
+  padding-block: 5px;
+  margin: 0;
+}
+
+.daily-key {
+  display: inline-block;
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  margin-inline-end: 0.45rem;
+  border-radius: 2px;
+  background: var(--slice);
 }
 
 .daily-breakdown strong {
@@ -353,7 +361,6 @@
 }
 
 .timeline-month,
-.goal-board > section + section,
 .goal-entry {
   padding-block: 9px;
   border-block-start: 1px solid var(--border);
@@ -390,6 +397,125 @@
 .goal-row summary small {
   color: var(--muted);
   margin-inline-start: 4px;
+}
+
+.goal-levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.goal-level {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border-radius: var(--small-radius);
+  background: var(--goal-surface);
+  color: var(--goal-ink);
+  overflow-wrap: anywhere;
+}
+
+.goal-level[data-level="long"] {
+  --goal-surface: #eaf0ff;
+  --goal-ink: #28457e;
+}
+
+.goal-level[data-level="mid"] {
+  --goal-surface: #e5f2ef;
+  --goal-ink: #225c50;
+}
+
+.goal-level[data-level="short"] {
+  --goal-surface: #fbefdf;
+  --goal-ink: #74421b;
+}
+
+.goal-level h2 {
+  margin: 0 0 6px;
+}
+
+.goal-level .goal-row {
+  border-block-start: 1px solid
+    color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.goal-row summary {
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+
+.goal-overview {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.goal-exam-units {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+}
+
+.prep-section {
+  margin-block-start: 18px;
+}
+
+.prep-section summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.prep-subject {
+  border-block-start: 1px solid var(--border);
+}
+
+.prep-subject > summary {
+  font-size: 1.05rem;
+  padding-inline: 10px;
+}
+
+.prep-subject[open] > summary {
+  background: var(--tint);
+}
+
+.prep-material {
+  margin-inline: 14px 0;
+}
+
+.prep-material > summary {
+  font-weight: 650;
+}
+
+.prep-subject > summary > small,
+.prep-material > summary > small {
+  margin-inline-start: 8px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.prep-unit h3 {
+  margin: 8px 0 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.prep-todo [role="alert"]:empty {
+  display: none;
+}
+
+.prep-todo:has([aria-checked="true"]) strong {
+  color: var(--muted);
+}
+
+.prep-todo details summary {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 880px) {
+  .goal-levels {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .prep-todo {

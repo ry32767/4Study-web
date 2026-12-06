@@ -158,10 +158,10 @@ export class Store {
   persistDemo() {
     this.write("demo", this.data);
   }
-  async record(table, row) {
-    return this.recordBatch(table, [row]);
+  async record(table, row, options) {
+    return this.recordBatch(table, [row], options);
   }
-  async recordBatch(table, rows) {
+  async recordBatch(table, rows, { defer = false } = {}) {
     if (!rows.length) return;
     const owned = rows.map((row) => ({ ...row, user_id: this.owner }));
     await this.lock(() => {
@@ -212,54 +212,44 @@ export class Store {
         this.data = next;
       } else {
         const queue = this.pending;
-        queue.push({ table, rows: owned });
+        if (
+          !queue.some(
+            (item) =>
+              item.table === table &&
+              owned.every((row) =>
+                (item.rows ?? [item.row]).some(
+                  (pending) => pending.id === row.id,
+                ),
+              ),
+          )
+        )
+          queue.push({ table, rows: owned });
         this.write("queue", queue);
         for (const row of owned) this.merge(table, row);
       }
     });
-    await this.flush();
+    if (!defer) await this.flush();
   }
   async flush() {
     if (this.onDevice) return;
     const conflicts = new Set();
-    await this.lock(async () => {
-      for (const item of this.pending) {
-        const rows = item.rows ?? [item.row];
-        const { error } = await this.connection
-          .from(item.table)
-          .upsert(rows.length === 1 ? rows[0] : rows, {
-            onConflict: "user_id,id",
-            ignoreDuplicates: true,
-          });
-        const ids = new Set(rows.map((row) => row.id));
-        const remove = () =>
-          this.write(
-            "queue",
-            this.pending.filter(
-              (p) =>
-                p.table !== item.table || !ids.has((p.rows ?? [p.row])[0].id),
-            ),
-          );
-        if (
-          error?.code === "23505" &&
-          ["study_records", "recall_events"].includes(item.table)
-        ) {
-          this.write("conflicts", [
-            ...this.conflicts,
-            { table: item.table, rows },
-          ]);
-          this.data[item.table] = this.data[item.table].filter(
-            (r) => !ids.has(r.id),
-          );
-          remove();
+    if (!this.pending.length) return;
+    await navigator.locks.request(`${this.prefix}:delivery`, async () => {
+      const pending = this.pending;
+      const attempts = pending
+        .filter((item) => item.table === "attempts")
+        .flatMap((item) => item.rows ?? [item.row]);
+      const answers = attempts.filter((row) => !row.supersedes);
+      for (let offset = 0; offset < answers.length; offset += 20)
+        await this.deliver("attempts", answers.slice(offset, offset + 20));
+      // A correction references an already delivered answer or correction.
+      for (const row of attempts.filter((row) => row.supersedes))
+        await this.deliver("attempts", [row], () => conflicts.add("attempts"));
+      for (const item of pending) {
+        if (item.table === "attempts") continue;
+        await this.deliver(item.table, item.rows ?? [item.row], () => {
           conflicts.add(item.table);
-          continue;
-        }
-        if (error)
-          throw new Error(
-            "端末には記録済みです。未同期のため、接続後に「同期」を押してください。",
-          );
-        remove();
+        });
       }
     });
     if (conflicts.size) {
@@ -269,7 +259,45 @@ export class Store {
       );
     }
   }
-  async saveStudy(kind, record_key, payload, base) {
+  async deliver(table, rows, onConflict) {
+    const { error } = await this.connection
+      .from(table)
+      .upsert(rows.length === 1 ? rows[0] : rows, {
+        onConflict: "user_id,id",
+        ignoreDuplicates: true,
+      });
+    const ids = new Set(rows.map((row) => row.id));
+    await this.lock(() => {
+      const remove = () =>
+        this.write(
+          "queue",
+          this.pending.flatMap((item) => {
+            if (item.table !== table) return [item];
+            const remaining = (item.rows ?? [item.row]).filter(
+              (row) => !ids.has(row.id),
+            );
+            return remaining.length ? [{ table, rows: remaining }] : [];
+          }),
+        );
+      if (
+        error?.code === "23505" &&
+        onConflict &&
+        ["attempts", "study_records", "recall_events"].includes(table)
+      ) {
+        this.write("conflicts", [...this.conflicts, { table, rows }]);
+        this.data[table] = this.data[table].filter((r) => !ids.has(r.id));
+        remove();
+        onConflict();
+        return;
+      }
+      if (error)
+        throw new Error(
+          "端末には記録済みです。未同期のため、接続後に「同期」を押してください。",
+        );
+      remove();
+    });
+  }
+  async saveStudy(kind, record_key, payload, base, options) {
     const previous = latestRecords(this.data.study_records, kind).find(
       (r) => r.record_key === record_key,
     );
@@ -285,7 +313,7 @@ export class Store {
       created_at: new Date().toISOString(),
     };
     try {
-      await this.record("study_records", row);
+      await this.record("study_records", row, options);
     } catch (error) {
       if (
         !this.pending.some(

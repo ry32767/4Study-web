@@ -43,6 +43,32 @@ test("durable outbox survives failure, retries idempotently and is isolated by a
   assert.equal(committed.get("same-event").user_id, "owner-one");
 });
 
+test("practice saves locally per answer and uploads the batch only at sync", async () => {
+  useTestStorage();
+  const requests = [];
+  const connection = {
+    supabaseUrl: "https://test.supabase.co",
+    from: (table) => ({
+      upsert: async (data) => {
+        assert.equal(table, "attempts");
+        requests.push([data].flat().map(({ id }) => id));
+        return { error: null };
+      },
+    }),
+  };
+  const store = new Store({ id: "owner-one" }, connection);
+  const answers = Array.from({ length: 8 }, (_, i) => ({ id: `answer-${i}` }));
+  for (const row of answers)
+    await store.record("attempts", row, { defer: true });
+  assert.equal(store.data.attempts.length, 8);
+  assert.deepEqual(requests, []);
+  const reopened = new Store({ id: "owner-one" }, connection);
+  assert.equal(reopened.pending.length, 8);
+  await reopened.flush();
+  assert.deepEqual(requests, [answers.map(({ id }) => id)]);
+  assert.deepEqual(reopened.pending, []);
+});
+
 function testCloud(read) {
   return {
     supabaseUrl: "https://test.supabase.co",

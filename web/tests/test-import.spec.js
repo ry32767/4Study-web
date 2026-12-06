@@ -48,7 +48,7 @@ test("import unknown-date test, show all-time chart, and reimport without duplic
   await page.locator("#test-record-file").setInputFiles(file);
   await expect(page.locator("#test-import-preview")).toContainText("0件追加");
   await navigate(page, "テストの記録");
-  await expect(page.getByText("受験日不明 ・", { exact: false })).toBeVisible();
+  await expect(page.getByText("受験日不明 ·", { exact: false })).toBeVisible();
   await navigate(page, "学習の見取り図");
   await page.locator("#analysis-source").selectOption("tests");
   await page.locator("#days").selectOption("0");
@@ -87,6 +87,8 @@ for (const width of [1440, 390]) {
       const rows = [
         { course: "数学B", deviation: 48.4 },
         { course: "数学Ⅱ", deviation: 67.4 },
+        { subject: "英語", course: "英語", deviation: 59.1 },
+        { subject: "国語", course: "国語", deviation: 56.2 },
         {
           course: "数学Ⅲ",
           deviation: 85,
@@ -118,8 +120,26 @@ for (const width of [1440, 390]) {
         .last();
       await expect(panel.getByRole("table")).toHaveCount(0);
       await page.locator("#days").selectOption("0");
-      await expect(panel.getByRole("rowheader")).toHaveText(["数学Ⅱ", "数学B"]);
-      await expect(panel.getByRole("cell")).toHaveText(["67.4", "48.4"]);
+      await expect(panel.getByRole("rowheader")).toHaveText([
+        "数学Ⅱ",
+        "英語",
+        "国語",
+        "数学B",
+      ]);
+      await expect(panel.getByRole("cell")).toHaveText([
+        "67.4",
+        "59.1",
+        "56.2",
+        "48.4",
+      ]);
+      await panel.getByRole("button", { name: "3科目" }).click();
+      await expect(panel.getByRole("img")).toHaveAttribute(
+        "aria-label",
+        /(?=.*数学)(?=.*英語)(?=.*国語)/,
+      );
+      await expect(panel.getByRole("rowheader")).toHaveCount(3);
+      await panel.getByRole("button", { name: "全科目" }).click();
+      await expect(panel.getByRole("rowheader")).toHaveCount(4);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth > innerWidth,

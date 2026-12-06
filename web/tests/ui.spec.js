@@ -29,23 +29,20 @@ for (const width of [1440, 390]) {
     await page.getByRole("button", { name: "結果を記録する" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await navigate(page, "学習の記録");
-    await expect(page.locator(".score")).toHaveText("5 / 10");
-    await page.getByRole("button", { name: "採点を訂正" }).click();
+    const review = page.locator(".review-entry").first();
+    await expect(review).toContainText("誤答・部分点 1回");
+    await review.locator("summary").click();
+    await expect(review.getByText(/部分点 · 5\/10点/)).toBeVisible();
+    await review.getByRole("button", { name: "採点を訂正" }).click();
     await page.getByRole("spinbutton", { name: "獲得点" }).fill("8");
     await page.getByRole("button", { name: "訂正を記録する" }).click();
-    await expect(page.getByText("訂正前", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "読んだ・覚えたを記録" }).click();
-    await page.locator("dialog select[name=subject]").selectOption("数II");
-    await page.getByRole("spinbutton", { name: "学習時間" }).fill("15");
-    await page
-      .getByRole("button", { name: "学習を記録する", exact: true })
-      .click();
-    await expect(page.getByText(/解説読了 ・ 15分/)).toBeVisible();
+    await review.locator("summary").click();
+    await expect(review.getByText(/部分点 · 8\/10点/)).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "読んだ・覚えたを記録" }),
+    ).toHaveCount(0);
     await navigate(page, "学習の見取り図");
     await expect(page.getByText("80.0% / 1問")).toBeVisible();
-    await expect(
-      page.getByRole("cell", { name: /未評価/ }).first(),
-    ).toBeVisible();
     await expect(page.locator("#notice")).toBeEmpty({ timeout: 12000 });
     await page.screenshot({
       path: testInfo.outputPath(`analysis-${width}.png`),
@@ -87,7 +84,7 @@ for (const width of [1440, 390]) {
     await page.reload();
     await page.getByRole("button", { name: "サンプルで試す" }).click();
     await navigate(page, "学習の記録");
-    await expect(page.locator(".score")).toHaveCount(2);
+    await expect(review).toContainText("誤答・部分点 1回");
     expect(errors).toEqual([]);
   });
 }
