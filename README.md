@@ -53,6 +53,8 @@ GitHub Actions Variablesの `VITE_SUPABASE_URL` と `VITE_SUPABASE_PUBLISHABLE_K
 
 ## 公開
 
+[Scramble 構文とイディオム](https://ry32767.github.io/4Study-web/?worksheet=LE2-SCRAMBLE-MEMORY-20261206)は Extension Test 1〜4・26〜28 の暗記140項目と穴埋め演習140問を収録します。[鴻門之会](https://ry32767.github.io/4Study-web/?worksheet=KOBUN-KOUMON-MEMORY-20261206)は「剣舞・頭髪上指す」の語句60項目と書き下し・口語訳12項目を収録します。どちらも共通の暗記画面で付箋と解答一覧を使えます。
+
 [授業スライド・農業](https://ry32767.github.io/4Study-web/?worksheet=GEO-AGRI-MEMORY-20261205) 第2版は、栽培種や農場経営などを比較表で表示します。情報Ⅰ第3版では通信形態や真理値表を、Active Writing第3版では総称表現や few／little を表で確認できます。Active Writingでは原本で確認した短い見出しを太字で示します。3教材の既存の空欄番号と学習記録は更新後も引き継がれます。
 
 PagesのSourceはGitHub Actions。push時は検証のみ、公開はworkflow_dispatchで実施します。

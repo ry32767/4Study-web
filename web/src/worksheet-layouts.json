@@ -3679,5 +3679,1413 @@
         ]
       }
     ]
+  },
+  "KOBUN-KOUMON-MEMORY-20261206": {
+    "version": 1,
+    "units": [
+      {
+        "name": "剣舞：語句",
+        "sections": [0],
+        "lines": [
+          {
+            "title": "1. 旦日",
+            "parts": ["「旦日」の読みと、この場面での意味は。", " ", 1],
+            "figures": []
+          },
+          {
+            "title": "2. 勠力",
+            "parts": ["「勠力」の読みと、この場面での意味は。", " ", 2],
+            "figures": []
+          },
+          {
+            "title": "3. 然不自意",
+            "parts": ["「然不自意」の読みと、この場面での意味は。", " ", 3],
+            "figures": []
+          },
+          {
+            "title": "4. 今者",
+            "parts": ["「今者」の読みと、この場面での意味は。", " ", 4],
+            "figures": []
+          },
+          {
+            "title": "5. 小人",
+            "parts": ["「小人」の読みと、この場面での意味は。", " ", 5],
+            "figures": []
+          },
+          {
+            "title": "6. 郤",
+            "parts": ["「郤」の読みと、この場面での意味は。", " ", 6],
+            "figures": []
+          },
+          {
+            "title": "7. 不然",
+            "parts": ["「不然」の読みと、この場面での意味は。", " ", 7],
+            "figures": []
+          },
+          {
+            "title": "8. 因",
+            "parts": ["「因」の読みと、この場面での意味は。", " ", 8],
+            "figures": []
+          },
+          {
+            "title": "9. 数",
+            "parts": ["「数」の読みと、この場面での意味は。", " ", 9],
+            "figures": []
+          },
+          {
+            "title": "10. 目",
+            "parts": ["「目」の読みと、この場面での意味は。", " ", 10],
+            "figures": []
+          },
+          {
+            "title": "11. （示之）者",
+            "parts": ["「（示之）者」の読みと、この場面での意味は。", " ", 11],
+            "figures": []
+          },
+          {
+            "title": "12. 為人",
+            "parts": ["「為人」の読みと、この場面での意味は。", " ", 12],
+            "figures": []
+          },
+          {
+            "title": "13. 不忍",
+            "parts": ["「不忍」の読みと、この場面での意味は。", " ", 13],
+            "figures": []
+          },
+          {
+            "title": "14. 畢",
+            "parts": ["「畢」の読みと、この場面での意味は。", " ", 14],
+            "figures": []
+          },
+          {
+            "title": "15. 不者",
+            "parts": ["「不者」の読みと、この場面での意味は。", " ", 15],
+            "figures": []
+          },
+          {
+            "title": "16. 若",
+            "parts": ["「若」の読みと、この場面での意味は。", " ", 16],
+            "figures": []
+          },
+          {
+            "title": "17. 虜",
+            "parts": ["「虜」の読みと、この場面での意味は。", " ", 17],
+            "figures": []
+          },
+          {
+            "title": "18. 則",
+            "parts": ["「則」の読みと、この場面での意味は。", " ", 18],
+            "figures": []
+          },
+          {
+            "title": "19. 楽",
+            "parts": ["「楽」の読みと、この場面での意味は。", " ", 19],
+            "figures": []
+          },
+          {
+            "title": "20. 諾",
+            "parts": ["「諾」の読みと、この場面での意味は。", " ", 20],
+            "figures": []
+          },
+          {
+            "title": "21. 翼蔽",
+            "parts": ["「翼蔽」の読みと、この場面での意味は。", " ", 21],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "drills": []
+      },
+      {
+        "name": "頭髪上指す：語句",
+        "sections": [1],
+        "lines": [
+          {
+            "title": "1. 於是",
+            "parts": ["「於是」の読みと、この場面での意味は。", " ", 22],
+            "figures": []
+          },
+          {
+            "title": "2. 何如",
+            "parts": ["「何如」の読みと、この場面での意味は。", " ", 23],
+            "figures": []
+          },
+          {
+            "title": "3. 甚",
+            "parts": ["「甚」の読みと、この場面での意味は。", " ", 24],
+            "figures": []
+          },
+          {
+            "title": "4. 急",
+            "parts": ["「急」の読みと、この場面での意味は。", " ", 25],
+            "figures": []
+          },
+          {
+            "title": "5. 迫",
+            "parts": ["「迫」の読みと、この場面での意味は。", " ", 26],
+            "figures": []
+          },
+          {
+            "title": "6. 即",
+            "parts": ["「即」の読みと、この場面での意味は。", " ", 27],
+            "figures": []
+          },
+          {
+            "title": "7. 擁",
+            "parts": ["「擁」の読みと、この場面での意味は。", " ", 28],
+            "figures": []
+          },
+          {
+            "title": "8. 交戟之衛士",
+            "parts": ["「交戟之衛士」の読みと、この場面での意味は。", " ", 29],
+            "figures": []
+          },
+          {
+            "title": "9. 内",
+            "parts": ["「内」の読みと、この場面での意味は。", " ", 30],
+            "figures": []
+          },
+          {
+            "title": "10. 側",
+            "parts": ["「側」の読みと、この場面での意味は。", " ", 31],
+            "figures": []
+          },
+          {
+            "title": "11. 撞",
+            "parts": ["「撞」の読みと、この場面での意味は。", " ", 32],
+            "figures": []
+          },
+          {
+            "title": "12. 仆",
+            "parts": ["「仆」の読みと、この場面での意味は。", " ", 33],
+            "figures": []
+          },
+          {
+            "title": "13. 遂",
+            "parts": ["「遂」の読みと、この場面での意味は。", " ", 34],
+            "figures": []
+          },
+          {
+            "title": "14. 披",
+            "parts": ["「披」の読みと、この場面での意味は。", " ", 35],
+            "figures": []
+          },
+          {
+            "title": "15. 瞋",
+            "parts": ["「瞋」の読みと、この場面での意味は。", " ", 36],
+            "figures": []
+          },
+          {
+            "title": "16. 目眦",
+            "parts": ["「目眦」の読みと、この場面での意味は。", " ", 37],
+            "figures": []
+          },
+          {
+            "title": "17. 尽",
+            "parts": ["「尽」の読みと、この場面での意味は。", " ", 38],
+            "figures": []
+          },
+          {
+            "title": "18. 按",
+            "parts": ["「按」の読みと、この場面での意味は。", " ", 39],
+            "figures": []
+          },
+          {
+            "title": "19. 跪",
+            "parts": ["「跪」の読みと、この場面での意味は。", " ", 40],
+            "figures": []
+          },
+          {
+            "title": "20. 客何為者",
+            "parts": ["「客何為者」の読みと、この場面での意味は。", " ", 41],
+            "figures": []
+          },
+          {
+            "title": "21. 壮士",
+            "parts": ["「壮士」の読みと、この場面での意味は。", " ", 42],
+            "figures": []
+          },
+          {
+            "title": "22. 賜",
+            "parts": ["「賜」の読みと、この場面での意味は。", " ", 43],
+            "figures": []
+          },
+          {
+            "title": "23. 卮酒",
+            "parts": ["「卮酒」の読みと、この場面での意味は。", " ", 44],
+            "figures": []
+          },
+          {
+            "title": "24. 彘肩",
+            "parts": ["「彘肩」の読みと、この場面での意味は。", " ", 45],
+            "figures": []
+          },
+          {
+            "title": "25. 啗",
+            "parts": ["「啗」の読みと、この場面での意味は。", " ", 46],
+            "figures": []
+          },
+          {
+            "title": "26. 夫",
+            "parts": ["「夫」の読みと、この場面での意味は。", " ", 47],
+            "figures": []
+          },
+          {
+            "title": "27. 勝",
+            "parts": ["「勝」の読みと、この場面での意味は。", " ", 48],
+            "figures": []
+          },
+          {
+            "title": "28. 叛",
+            "parts": ["「叛」の読みと、この場面での意味は。", " ", 49],
+            "figures": []
+          },
+          {
+            "title": "29. 毫毛",
+            "parts": ["「毫毛」の読みと、この場面での意味は。", " ", 50],
+            "figures": []
+          },
+          {
+            "title": "30. 敢",
+            "parts": ["「敢」の読みと、この場面での意味は。", " ", 51],
+            "figures": []
+          },
+          {
+            "title": "31. 故",
+            "parts": ["「故」の読みと、この場面での意味は。", " ", 52],
+            "figures": []
+          },
+          {
+            "title": "32. 封侯之賞",
+            "parts": ["「封侯之賞」の読みと、この場面での意味は。", " ", 53],
+            "figures": []
+          },
+          {
+            "title": "33. 而",
+            "parts": ["「而」の読みと、この場面での意味は。", " ", 54],
+            "figures": []
+          },
+          {
+            "title": "34. 細説",
+            "parts": ["「細説」の読みと、この場面での意味は。", " ", 55],
+            "figures": []
+          },
+          {
+            "title": "35. 誅",
+            "parts": ["「誅」の読みと、この場面での意味は。", " ", 56],
+            "figures": []
+          },
+          {
+            "title": "36. 耳",
+            "parts": ["「耳」の読みと、この場面での意味は。", " ", 57],
+            "figures": []
+          },
+          {
+            "title": "37. 窃",
+            "parts": ["「窃」の読みと、この場面での意味は。", " ", 58],
+            "figures": []
+          },
+          {
+            "title": "38. 須臾",
+            "parts": ["「須臾」の読みと、この場面での意味は。", " ", 59],
+            "figures": []
+          },
+          {
+            "title": "39. 厠",
+            "parts": ["「厠」の読みと、この場面での意味は。", " ", 60],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "drills": []
+      },
+      {
+        "name": "書き下しと口語訳",
+        "sections": [2],
+        "lines": [
+          {
+            "title": "1. 今者有小人之言、令将軍与臣有郤。",
+            "parts": [
+              "「今者有小人之言、令将軍与臣有郤。」の書き下しと口語訳は。",
+              " ",
+              61
+            ],
+            "figures": []
+          },
+          {
+            "title": "2. 不然、籍何以至此。",
+            "parts": ["「不然、籍何以至此。」の書き下しと口語訳は。", " ", 62],
+            "figures": []
+          },
+          {
+            "title": "3. 君王為人不忍。",
+            "parts": ["「君王為人不忍。」の書き下しと口語訳は。", " ", 63],
+            "figures": []
+          },
+          {
+            "title": "4. 不者、若属皆且為所虜。",
+            "parts": [
+              "「不者、若属皆且為所虜。」の書き下しと口語訳は。",
+              " ",
+              64
+            ],
+            "figures": []
+          },
+          {
+            "title": "5. 今日之事何如。",
+            "parts": ["「今日之事何如。」の書き下しと口語訳は。", " ", 65],
+            "figures": []
+          },
+          {
+            "title": "6. 此迫矣。臣請、入与之同命。",
+            "parts": [
+              "「此迫矣。臣請、入与之同命。」の書き下しと口語訳は。",
+              " ",
+              66
+            ],
+            "figures": []
+          },
+          {
+            "title": "7. 客何為者。",
+            "parts": ["「客何為者。」の書き下しと口語訳は。", " ", 67],
+            "figures": []
+          },
+          {
+            "title": "8. 臣死且不避。卮酒安足辞。",
+            "parts": [
+              "「臣死且不避。卮酒安足辞。」の書き下しと口語訳は。",
+              " ",
+              68
+            ],
+            "figures": []
+          },
+          {
+            "title": "9. 夫秦王有虎狼之心。殺人如不能挙、刑人如恐不勝。",
+            "parts": [
+              "「夫秦王有虎狼之心。殺人如不能挙、刑人如恐不勝。」の書き下しと口語訳は。",
+              " ",
+              69
+            ],
+            "figures": []
+          },
+          {
+            "title": "10. 毫毛不敢有所近。",
+            "parts": ["「毫毛不敢有所近。」の書き下しと口語訳は。", " ", 70],
+            "figures": []
+          },
+          {
+            "title": "11. 故遣将守関者、備他盗出入与非常也。",
+            "parts": [
+              "「故遣将守関者、備他盗出入与非常也。」の書き下しと口語訳は。",
+              " ",
+              71
+            ],
+            "figures": []
+          },
+          {
+            "title": "12. 窃為大王不取也。",
+            "parts": ["「窃為大王不取也。」の書き下しと口語訳は。", " ", 72],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "drills": []
+      }
+    ],
+    "scopeNote": "プリントの語句60項目と書き下し・口語訳12項目。解答は『史記』本文に基づく解答例です。学校の解答・指定の訓読は未確認です。"
+  },
+  "LE2-SCRAMBLE-MEMORY-20261206": {
+    "version": 1,
+    "scopeNote": "Extension Test 1〜4・26〜28。各回20問の学習項目を練習できます。第26回の原問には独自の解答例を付け、第1〜4・27・28回は写真の解答・解説と照合しました。",
+    "units": [
+      {
+        "name": "Test 1　形式主語・代名詞",
+        "sections": [0],
+        "lines": [
+          {
+            "title": "必要である",
+            "parts": ["It is necessary for us ", 1, " leave early."],
+            "figures": []
+          },
+          {
+            "title": "人が〜するのは愚かだ",
+            "parts": ["It was foolish ", 2, " him to ignore the warning."],
+            "figures": []
+          },
+          {
+            "title": "人に考えが浮かぶ",
+            "parts": ["An idea occurred ", 3, " me during lunch."],
+            "figures": []
+          },
+          {
+            "title": "前出の不可算名詞の代用",
+            "parts": ["The climate here is milder than ", 4, " of the north."],
+            "figures": []
+          },
+          {
+            "title": "〜する人々",
+            "parts": ["Only ", 5, " who applied can attend."],
+            "figures": []
+          },
+          {
+            "title": "2つのうち残りの1つ",
+            "parts": ["Of the two cups, one is blue and ", 6, " is green."],
+            "figures": []
+          },
+          {
+            "title": "ほかの複数のもの",
+            "parts": ["Some birds stay here; ", 7, " migrate."],
+            "figures": []
+          },
+          {
+            "title": "関係がない",
+            "parts": ["The error has ", 8, " to do with the new plan."],
+            "figures": []
+          },
+          {
+            "title": "〜だけ",
+            "parts": ["The trip brought us ", 9, " but joy."],
+            "figures": []
+          },
+          {
+            "title": "無駄に",
+            "parts": ["We searched ", 10, " for the missing key."],
+            "figures": []
+          },
+          {
+            "title": "自由に取って食べる",
+            "parts": ["Please ", 11, " yourself to some fruit."],
+            "figures": []
+          },
+          {
+            "title": "違いがない",
+            "parts": ["It makes ", 12, " to me who leads."],
+            "figures": []
+          },
+          {
+            "title": "費用がかかる",
+            "parts": ["The repair will ", 13, " me twenty dollars."],
+            "figures": []
+          },
+          {
+            "title": "〜するのは当然だ",
+            "parts": ["It is ", 14, " that she should feel nervous."],
+            "figures": []
+          },
+          {
+            "title": "〜するのが難しいと分かる",
+            "parts": ["I found it ", 15, " to open the lid."],
+            "figures": []
+          },
+          {
+            "title": "当然だと思う",
+            "parts": ["Do not take it for ", 16, " that everyone agrees."],
+            "figures": []
+          },
+          {
+            "title": "まるで〜のように聞こえる",
+            "parts": ["It sounds ", 17, " the rain is getting heavier."],
+            "figures": []
+          },
+          {
+            "title": "くつろぐ",
+            "parts": ["Please make yourself ", 18, "."],
+            "figures": []
+          },
+          {
+            "title": "〜だと言われる",
+            "parts": ["The painting is said ", 19, " very old."],
+            "figures": []
+          },
+          {
+            "title": "〜の調子が悪い",
+            "parts": ["There is something ", 20, " my phone."],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "coverage": [
+          [
+            "Test 1",
+            [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20
+            ]
+          ]
+        ],
+        "coverageLabel": "小テスト問題番号",
+        "practiceTitle": "確認",
+        "drills": [
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-01-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-02-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-03-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-04-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-05-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-06-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-07-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-08-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-09-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-10-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-11-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-12-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-13-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-14-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-15-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-16-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-17-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-18-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-19-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T1-20-DRILL@1"
+        ]
+      },
+      {
+        "name": "Test 2　助動詞・不定詞",
+        "sections": [1],
+        "lines": [
+          {
+            "title": "過去の習慣",
+            "parts": ["We ", 21, " often walk there as children."],
+            "figures": []
+          },
+          {
+            "title": "以前は〜したものだ",
+            "parts": ["I ", 22, " live near the station."],
+            "figures": []
+          },
+          {
+            "title": "過去の推量",
+            "parts": ["She ", 23, " forgotten the appointment."],
+            "figures": []
+          },
+          {
+            "title": "過去の不可能の仮定",
+            "parts": ["Without a map, we ", 24, " found the place."],
+            "figures": []
+          },
+          {
+            "title": "過去の後悔・非難",
+            "parts": ["You ", 25, " checked the timetable first."],
+            "figures": []
+          },
+          {
+            "title": "〜するのももっともだ",
+            "parts": ["He ", 26, " feel worried after the delay."],
+            "figures": []
+          },
+          {
+            "title": "〜したほうがよい",
+            "parts": ["We ", 27, " take a break while we wait."],
+            "figures": []
+          },
+          {
+            "title": "〜したほうがよい",
+            "parts": ["You ", 28, " bring a jacket; it is cold."],
+            "figures": []
+          },
+          {
+            "title": "提案する",
+            "parts": ["I ", 29, " that she take a rest."],
+            "figures": []
+          },
+          {
+            "title": "人がするのを見る",
+            "parts": ["I saw the child ", 30, " at her friend."],
+            "figures": []
+          },
+          {
+            "title": "人がするのを聞く",
+            "parts": ["We heard them ", 31, " the piano."],
+            "figures": []
+          },
+          {
+            "title": "人に〜させる",
+            "parts": ["The diagram made him ", 32, " the rule."],
+            "figures": []
+          },
+          {
+            "title": "人に〜してもらう",
+            "parts": ["We had the technician ", 33, " the tank."],
+            "figures": []
+          },
+          {
+            "title": "なんとか〜する",
+            "parts": ["She ", 34, " to finish before noon."],
+            "figures": []
+          },
+          {
+            "title": "〜する余裕がある",
+            "parts": ["I cannot ", 35, " to buy a new laptop."],
+            "figures": []
+          },
+          {
+            "title": "むしろ〜したい",
+            "parts": ["I would ", 36, " read than watch television."],
+            "figures": []
+          },
+          {
+            "title": "〜の仕方",
+            "parts": ["She showed me ", 37, " use the app."],
+            "figures": []
+          },
+          {
+            "title": "見られない",
+            "parts": ["No stars were ", 38, " through the clouds."],
+            "figures": []
+          },
+          {
+            "title": "人が〜できるようにする",
+            "parts": ["This pass ", 39, " visitors to enter early."],
+            "figures": []
+          },
+          {
+            "title": "〜できない",
+            "parts": ["The machine ", 40, " to start this morning."],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "coverage": [
+          [
+            "Test 2",
+            [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20
+            ]
+          ]
+        ],
+        "coverageLabel": "小テスト問題番号",
+        "practiceTitle": "確認",
+        "drills": [
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-01-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-02-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-03-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-04-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-05-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-06-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-07-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-08-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-09-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-10-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-11-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-12-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-13-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-14-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-15-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-16-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-17-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-18-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-19-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T2-20-DRILL@1"
+        ]
+      },
+      {
+        "name": "Test 3　動名詞",
+        "sections": [2],
+        "lines": [
+          {
+            "title": "〜することに慣れる",
+            "parts": ["She became accustomed ", 41, " abroad."],
+            "figures": []
+          },
+          {
+            "title": "〜するのはどうですか",
+            "parts": ["", 42, " do you say to taking a walk?"],
+            "figures": []
+          },
+          {
+            "title": "動名詞の意味上の主語",
+            "parts": ["They complained about ", 43, " late."],
+            "figures": []
+          },
+          {
+            "title": "しなかったことを後悔",
+            "parts": ["I regret ", 44, " studied the subject earlier."],
+            "figures": []
+          },
+          {
+            "title": "〜できない",
+            "parts": ["There is ", 45, " what the weather will do."],
+            "figures": []
+          },
+          {
+            "title": "〜する価値がある",
+            "parts": ["This song is worth ", 46, "."],
+            "figures": []
+          },
+          {
+            "title": "〜したい気分",
+            "parts": ["I feel ", 47, " staying home today."],
+            "figures": []
+          },
+          {
+            "title": "〜するとすぐに",
+            "parts": ["On ", 48, " the room, she opened the window."],
+            "figures": []
+          },
+          {
+            "title": "〜を楽しみにする",
+            "parts": ["I look forward to ", 49, " from you soon."],
+            "figures": []
+          },
+          {
+            "title": "〜するのを楽しむ",
+            "parts": ["They enjoyed ", 50, " the stars."],
+            "figures": []
+          },
+          {
+            "title": "〜するのを気にする",
+            "parts": ["Would you mind ", 51, " the window?"],
+            "figures": []
+          },
+          {
+            "title": "〜し終える",
+            "parts": ["Have you finished ", 52, " the report?"],
+            "figures": []
+          },
+          {
+            "title": "〜したことを覚える",
+            "parts": ["I remember ", 53, " her at the festival."],
+            "figures": []
+          },
+          {
+            "title": "〜するのを忘れない",
+            "parts": ["Do not forget ", 54, " the door tonight."],
+            "figures": []
+          },
+          {
+            "title": "〜される必要がある",
+            "parts": ["The floor needs ", 55, "."],
+            "figures": []
+          },
+          {
+            "title": "言うまでもない",
+            "parts": ["It goes ", 56, " that practice matters."],
+            "figures": []
+          },
+          {
+            "title": "〜するのに苦労する",
+            "parts": ["She had no ", 57, " finding the address."],
+            "figures": []
+          },
+          {
+            "title": "〜するのに時間を費やす",
+            "parts": ["We ", 58, " an hour preparing dinner."],
+            "figures": []
+          },
+          {
+            "title": "〜のこととなると",
+            "parts": ["When it ", 59, " music, she knows a lot."],
+            "figures": []
+          },
+          {
+            "title": "〜に反対する",
+            "parts": ["They objected ", 60, " changing the schedule."],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "coverage": [
+          [
+            "Test 3",
+            [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20
+            ]
+          ]
+        ],
+        "coverageLabel": "小テスト問題番号",
+        "practiceTitle": "確認",
+        "drills": [
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-01-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-02-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-03-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-04-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-05-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-06-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-07-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-08-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-09-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-10-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-11-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-12-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-13-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-14-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-15-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-16-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-17-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-18-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-19-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T3-20-DRILL@1"
+        ]
+      },
+      {
+        "name": "Test 4　分詞・構文",
+        "sections": [3],
+        "lines": [
+          {
+            "title": "人がしているのを聞く",
+            "parts": ["I heard the children ", 61, " outside."],
+            "figures": []
+          },
+          {
+            "title": "〜してもらう",
+            "parts": ["We had the work ", 62, " by Friday."],
+            "figures": []
+          },
+          {
+            "title": "〜を考慮すると",
+            "parts": ["", 63, " the weather, the event went well."],
+            "figures": []
+          },
+          {
+            "title": "残ったもの",
+            "parts": ["There is little food ", 64, " in the fridge."],
+            "figures": []
+          },
+          {
+            "title": "すでに〜したので",
+            "parts": ["", 65, " the book, she knew the ending."],
+            "figures": []
+          },
+          {
+            "title": "〜から見ると",
+            "parts": ["", 66, " from above, the island looks round."],
+            "figures": []
+          },
+          {
+            "title": "すべてを考慮すると",
+            "parts": ["All things ", 67, ", the result was good."],
+            "figures": []
+          },
+          {
+            "title": "自分の考えを理解させる",
+            "parts": ["I made ", 68, " in English."],
+            "figures": []
+          },
+          {
+            "title": "〜を動かしたままにする",
+            "parts": ["Keep the motor ", 69, " for a minute."],
+            "figures": []
+          },
+          {
+            "title": "〜の状態で",
+            "parts": ["He sat ", 70, " his eyes closed."],
+            "figures": []
+          },
+          {
+            "title": "人がしているのを見る",
+            "parts": ["I saw her ", 71, " into the library."],
+            "figures": []
+          },
+          {
+            "title": "〜される被害を受ける",
+            "parts": ["He had his cap ", 72, " by the wind."],
+            "figures": []
+          },
+          {
+            "title": "〜を修理してもらう",
+            "parts": ["She got her watch ", 73, " yesterday."],
+            "figures": []
+          },
+          {
+            "title": "〜が分からなかったので",
+            "parts": ["", 74, " the answer, I stayed silent."],
+            "figures": []
+          },
+          {
+            "title": "〜したままにする",
+            "parts": ["Do not leave the lights ", 75, "."],
+            "figures": []
+          },
+          {
+            "title": "〜をくわえて",
+            "parts": ["He stood ", 76, " a pen in his hand."],
+            "figures": []
+          },
+          {
+            "title": "〜を抜いてもらう",
+            "parts": ["She had a tooth ", 77, "."],
+            "figures": []
+          },
+          {
+            "title": "目を閉じて",
+            "parts": ["She rested with her eyes ", 78, "."],
+            "figures": []
+          },
+          {
+            "title": "〜しているとき",
+            "parts": ["", 79, " along the river, I found a flower."],
+            "figures": []
+          },
+          {
+            "title": "〜と言われるのを聞く",
+            "parts": ["We often hear it ", 80, " that practice helps."],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "coverage": [
+          [
+            "Test 4",
+            [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20
+            ]
+          ]
+        ],
+        "coverageLabel": "小テスト問題番号",
+        "practiceTitle": "確認",
+        "drills": [
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-01-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-02-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-03-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-04-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-05-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-06-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-07-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-08-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-09-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-10-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-11-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-12-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-13-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-14-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-15-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-16-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-17-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-18-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-19-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T4-20-DRILL@1"
+        ]
+      },
+      {
+        "name": "Test 26　重要熟語①〜③",
+        "sections": [4],
+        "lines": [
+          {
+            "title": "人から物を奪う",
+            "parts": ["The storm robbed them ", 81, " their shelter."],
+            "figures": []
+          },
+          {
+            "title": "人に物事を知らせる",
+            "parts": ["Please inform us ", 82, " any changes."],
+            "figures": []
+          },
+          {
+            "title": "〜につながる",
+            "parts": ["Small changes can ", 83, " to big results."],
+            "figures": []
+          },
+          {
+            "title": "〜に言及する",
+            "parts": ["The article referred ", 84, " a recent study."],
+            "figures": []
+          },
+          {
+            "title": "合計〜に達する",
+            "parts": ["The total amounted ", 85, " fifty dollars."],
+            "figures": []
+          },
+          {
+            "title": "AをBと交換する",
+            "parts": ["She exchanged the blue pen ", 86, " a red one."],
+            "figures": []
+          },
+          {
+            "title": "増やす",
+            "parts": [
+              "The new evidence added to our confidence. Here, added to means ",
+              87,
+              "."
+            ],
+            "figures": []
+          },
+          {
+            "title": "人から物を奪う",
+            "parts": ["The delay deprived us ", 88, " a chance to talk."],
+            "figures": []
+          },
+          {
+            "title": "〜を認める",
+            "parts": ["I do not ", 89, " wasting food."],
+            "figures": []
+          },
+          {
+            "title": "〜の理由を説明する",
+            "parts": ["The heavy rain accounts ", 90, " the delay."],
+            "figures": []
+          },
+          {
+            "title": "〜を主張する",
+            "parts": ["She insisted ", 91, " paying her share."],
+            "figures": []
+          },
+          {
+            "title": "〜を控える",
+            "parts": ["Please refrain ", 92, " talking during the film."],
+            "figures": []
+          },
+          {
+            "title": "〜に苦しむ",
+            "parts": ["He suffers ", 93, " seasonal allergies."],
+            "figures": []
+          },
+          {
+            "title": "人を訪ねる",
+            "parts": ["We dropped ", 94, " our neighbors yesterday."],
+            "figures": []
+          },
+          {
+            "title": "〜を手伝う",
+            "parts": ["Can you help me ", 95, " this project?"],
+            "figures": []
+          },
+          {
+            "title": "AをBのおかげとする",
+            "parts": ["We ", 96, " our success to teamwork."],
+            "figures": []
+          },
+          {
+            "title": "AをBと共有する",
+            "parts": ["She shares her desk ", 97, " a classmate."],
+            "figures": []
+          },
+          {
+            "title": "〜の責任を負う",
+            "parts": ["The manager must answer ", 98, " the mistake."],
+            "figures": []
+          },
+          {
+            "title": "AをBのせいにする",
+            "parts": ["He attributed the delay ", 99, " bad weather."],
+            "figures": []
+          },
+          {
+            "title": "AをBにたとえる",
+            "parts": ["She compared the clouds ", 100, " cotton."],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "coverage": [
+          [
+            "Test 26",
+            [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20
+            ]
+          ]
+        ],
+        "coverageLabel": "小テスト問題番号",
+        "practiceTitle": "確認",
+        "drills": [
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-01-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-02-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-03-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-04-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-05-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-06-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-07-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-08-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-09-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-10-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-11-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-12-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-13-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-14-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-15-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-16-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-17-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-18-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-19-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T26-20-DRILL@1"
+        ]
+      },
+      {
+        "name": "Test 27　重要熟語④〜⑥",
+        "sections": [5],
+        "lines": [
+          {
+            "title": "〜が好きだ",
+            "parts": ["My brother is fond ", 101, " hiking."],
+            "figures": []
+          },
+          {
+            "title": "〜しそうだ",
+            "parts": ["It is ", 102, " to rain this afternoon."],
+            "figures": []
+          },
+          {
+            "title": "暗記する",
+            "parts": ["She learned the poem by ", 103, "."],
+            "figures": []
+          },
+          {
+            "title": "訪問する",
+            "parts": ["We will ", 104, " a visit to the museum."],
+            "figures": []
+          },
+          {
+            "title": "〜に似ている",
+            "parts": ["This design is ", 105, " to the old one."],
+            "figures": []
+          },
+          {
+            "title": "〜に基づく",
+            "parts": ["The film is ", 106, " on a true story."],
+            "figures": []
+          },
+          {
+            "title": "〜にうるさい",
+            "parts": ["He is particular ", 107, " the quality of coffee."],
+            "figures": []
+          },
+          {
+            "title": "〜に反対する",
+            "parts": ["The residents are ", 108, " to the proposal."],
+            "figures": []
+          },
+          {
+            "title": "〜に特有だ",
+            "parts": ["This plant is peculiar ", 109, " the island."],
+            "figures": []
+          },
+          {
+            "title": "〜は言うまでもなく",
+            "parts": ["I cannot afford a bicycle, ", 110, " a car."],
+            "figures": []
+          },
+          {
+            "title": "〜の責任がある",
+            "parts": ["Who is ", 111, " for this task?"],
+            "figures": []
+          },
+          {
+            "title": "重要な役割を果たす",
+            "parts": ["Trees play an important ", 112, " in the ecosystem."],
+            "figures": []
+          },
+          {
+            "title": "〜の影響を受けやすい",
+            "parts": ["The timetable is ", 113, " to change."],
+            "figures": []
+          },
+          {
+            "title": "〜することになっている",
+            "parts": ["We are ", 114, " to arrive by noon."],
+            "figures": []
+          },
+          {
+            "title": "時間をつぶす",
+            "parts": ["I read a book to ", 115, " time."],
+            "figures": []
+          },
+          {
+            "title": "〜に従事する",
+            "parts": ["She is ", 116, " in scientific research."],
+            "figures": []
+          },
+          {
+            "title": "誰にも劣らない",
+            "parts": ["Her skill is second to ", 117, "."],
+            "figures": []
+          },
+          {
+            "title": "ほとんど〜ない",
+            "parts": ["The ticket cost ", 118, " to nothing."],
+            "figures": []
+          },
+          {
+            "title": "〜に満足する",
+            "parts": ["He is content ", 119, " his results."],
+            "figures": []
+          },
+          {
+            "title": "〜が好きだ",
+            "parts": ["She is keen ", 120, " classical music."],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "coverage": [
+          [
+            "Test 27",
+            [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20
+            ]
+          ]
+        ],
+        "coverageLabel": "小テスト問題番号",
+        "practiceTitle": "確認",
+        "drills": [
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-01-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-02-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-03-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-04-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-05-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-06-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-07-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-08-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-09-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-10-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-11-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-12-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-13-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-14-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-15-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-16-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-17-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-18-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-19-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T27-20-DRILL@1"
+        ]
+      },
+      {
+        "name": "Test 28　重要熟語⑦〜⑩",
+        "sections": [6],
+        "lines": [
+          {
+            "title": "問題外である",
+            "parts": [
+              "Traveling today is out of the question; it is ",
+              121,
+              "."
+            ],
+            "figures": []
+          },
+          {
+            "title": "特に",
+            "parts": ["I like all seasons, spring in ", 122, "."],
+            "figures": []
+          },
+          {
+            "title": "進行中で",
+            "parts": ["The project is already ", 123, "."],
+            "figures": []
+          },
+          {
+            "title": "食事制限をする",
+            "parts": ["He is ", 124, " a special diet for medical reasons."],
+            "figures": []
+          },
+          {
+            "title": "〜に加えて",
+            "parts": ["In ", 125, " to English, she studies French."],
+            "figures": []
+          },
+          {
+            "title": "人次第である",
+            "parts": ["The choice is ", 126, " you."],
+            "figures": []
+          },
+          {
+            "title": "前もって",
+            "parts": ["Please book your seat ", 127, " advance."],
+            "figures": []
+          },
+          {
+            "title": "逃走中で",
+            "parts": ["The missing animal is still ", 128, "."],
+            "figures": []
+          },
+          {
+            "title": "〜を除いて",
+            "parts": ["Everyone attended ", 129, " one member."],
+            "figures": []
+          },
+          {
+            "title": "必ず",
+            "parts": ["Please call me tonight ", 130, "."],
+            "figures": []
+          },
+          {
+            "title": "途方に暮れて",
+            "parts": ["I was ", 131, " a loss for words."],
+            "figures": []
+          },
+          {
+            "title": "〜によれば",
+            "parts": ["", 132, " the forecast, it will rain."],
+            "figures": []
+          },
+          {
+            "title": "〜の点では",
+            "parts": ["Let’s compare both options in ", 133, " of cost."],
+            "figures": []
+          },
+          {
+            "title": "〜のなすがままで",
+            "parts": ["The boat was ", 134, " the mercy of the wind."],
+            "figures": []
+          },
+          {
+            "title": "〜に賛成して",
+            "parts": ["Most members are in ", 135, " of the idea."],
+            "figures": []
+          },
+          {
+            "title": "〜の責任者で",
+            "parts": ["She is in ", 136, " of the library."],
+            "figures": []
+          },
+          {
+            "title": "永久に",
+            "parts": ["He left the town ", 137, "."],
+            "figures": []
+          },
+          {
+            "title": "〜の観点から",
+            "parts": ["From my ", 138, " of view, the plan is practical."],
+            "figures": []
+          },
+          {
+            "title": "〜経由で",
+            "parts": ["We traveled to Osaka ", 139, " way of Kyoto."],
+            "figures": []
+          },
+          {
+            "title": "ある程度",
+            "parts": ["I agree with you ", 140, " some extent."],
+            "figures": []
+          }
+        ],
+        "reading": [],
+        "coverage": [
+          [
+            "Test 28",
+            [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20
+            ]
+          ]
+        ],
+        "coverageLabel": "小テスト問題番号",
+        "practiceTitle": "確認",
+        "drills": [
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-01-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-02-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-03-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-04-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-05-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-06-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-07-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-08-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-09-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-10-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-11-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-12-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-13-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-14-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-15-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-16-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-17-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-18-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-19-DRILL@1",
+          "LE2-SCRAMBLE-MEMORY-20261206-T28-20-DRILL@1"
+        ]
+      }
+    ]
   }
 }
