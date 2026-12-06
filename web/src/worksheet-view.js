@@ -11,10 +11,19 @@ import {
   figureFootprint,
   hasFigureSize,
   mistakeCount,
+  practiceChoices,
 } from "./practice.js";
 
 const scrambleSheetId = "LE2-SCRAMBLE-MEMORY-20261206";
 const scrambleFirstEdition = layouts[scrambleSheetId];
+const scrambleSecondEdition = {
+  ...scrambleFirstEdition,
+  version: 2,
+  units: scrambleFirstEdition.units.map((unit) => ({
+    ...unit,
+    drills: unit.drills.map((key) => key.replace(/@1$/, "@2")),
+  })),
+};
 
 export const worksheetLayouts = {
   ...layouts,
@@ -23,13 +32,11 @@ export const worksheetLayouts = {
   "INFO1-LESSON-MEMORY-20261205": infoRecallLayout,
   "LE2-ACTIVE-WRITING-MEMORY-20261205": activeWritingRecallLayout,
   [scrambleSheetId]: {
-    ...scrambleFirstEdition,
-    version: 2,
-    scopeNote: "各回20問の4択演習。 " + scrambleFirstEdition.scopeNote,
-    units: scrambleFirstEdition.units.map((unit) => ({
-      ...unit,
-      drills: unit.drills.map((key) => key.replace(/@1$/, "@2")),
-    })),
+    ...scrambleSecondEdition,
+    version: 3,
+    recallChoiceVersion: 2,
+    scopeNote:
+      "空欄をタップして4択で答えます。 " + scrambleFirstEdition.scopeNote,
   },
 };
 
@@ -37,7 +44,22 @@ function worksheetLayout(key, version) {
   const latest = worksheetLayouts[key];
   const previous = layouts[key];
   if (latest?.version === version) return latest;
+  if (key === scrambleSheetId && version === 2) return scrambleSecondEdition;
   return previous?.version === version ? previous : null;
+}
+
+export function recallChoices(sheetView, item, questions) {
+  if (!item) return [];
+  const version = worksheetLayout(
+    sheetView.key,
+    sheetView.sheet?.catalogVersion,
+  )?.recallChoiceVersion;
+  if (!version) return [];
+  const id = `${item.q.id}-DRILL`;
+  const drill = questions.find(
+    (q) => q.id === id && q.version === version && q.status === "verified",
+  );
+  return drill?.answer === item.b.answer ? practiceChoices(drill) : [];
 }
 
 function blockNumbers(block) {
@@ -139,7 +161,8 @@ export function unitPracticeKeys(unit, questions) {
 
 export function memoryView(data, state, sheetView, { esc, catalog }) {
   const { key, sheet, sheets } = sheetView;
-  const scopeNote = worksheetLayout(key, sheet?.catalogVersion)?.scopeNote;
+  const layout = worksheetLayout(key, sheet?.catalogVersion);
+  const scopeNote = layout?.scopeNote;
   const versions = new Map(
     latestRecords(data.study_records ?? [], "sheet").map(
       ({ record_key, payload }) => [record_key, payload.catalogVersion ?? 0],
@@ -205,6 +228,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   const active = scope.find(
     (item) => item.number === Number(state.memoryActive),
   );
+  const choices = recallChoices(sheetView, active, data.questions);
   const recorded =
     active &&
     activeSessionEvent(
@@ -225,14 +249,31 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
     const count = marked.get(number);
     const box = onFigure && figureFootprint(item);
     const open = state.memoryOpen.has(String(number));
-    const label = `${number}番、${count}回。${open ? "答えを隠す" : "答えを表示"}${box ? "。" + b.before + b.after : ""}`;
+    const choiceMode = Boolean(layout?.recallChoiceVersion);
+    const choosing = choiceMode && active?.number === number && !open;
+    const actionLabel = open
+      ? "答えを隠す"
+      : choosing
+        ? "選択肢を閉じる"
+        : choiceMode
+          ? "選択肢を表示"
+          : "答えを表示";
+    const label = `${number}番、${count}回。${actionLabel}${box ? "。" + b.before + b.after : ""}`;
     const style = onFigure
       ? `style="--x:${x}%;--y:${y}%${box ? `;--pin-width:${box.width}%;--pin-height:${box.height}%` : ""}"`
       : "";
     const text = onFigure
       ? esc(box && open ? b.answer : numberText(number))
       : `<span class="recall-number">${numberText(number)}</span><span class="recall-slot">${open ? esc(b.answer) : '<span aria-hidden="true">＿＿</span>'}</span>`;
-    return `<button type="button" ${anchor} class="sticky-answer ${onFigure ? "diagram-pin" : "recall-inline"} ${box ? "diagram-pin-box" : ""}" data-action="flip-blank" data-number="${number}" data-memory-key="${esc(keyOf(q))}" data-level="${Math.min(count, 5)}" ${style} aria-expanded="${open}" aria-label="${esc(label)}"><span class="sticky-content">${text}</span>${count ? `<span class="memory-count" aria-hidden="true">${count}</span>` : ""}</button>`;
+    return `<button type="button" ${anchor} class="sticky-answer ${onFigure ? "diagram-pin" : "recall-inline"} ${box ? "diagram-pin-box" : ""}" data-action="flip-blank" data-number="${number}" data-memory-key="${esc(keyOf(q))}" data-level="${Math.min(count, 5)}" ${style} aria-expanded="${open || choosing}" aria-label="${esc(label)}"><span class="sticky-content">${text}</span>${count ? `<span class="memory-count" aria-hidden="true">${count}</span>` : ""}</button>`;
+  }
+
+  function choicePanel(parts) {
+    if (!choices.length || !parts.includes(active.number)) return "";
+    if (!state.memoryOpen.has(String(active.number)))
+      return `<div class="recall-options" role="group" aria-label="${active.number}番の選択肢">${choices.map((choice, index) => `<button type="button" data-action="memory-choice" data-option="${index}">${esc(choice.text)}</button>`).join("")}</div>`;
+    const verdict = state.memoryChoice ? "正解" : "不正解";
+    return `<div class="recall-choice-feedback"><p role="status" tabindex="-1"><strong>${verdict}　答え ${esc(active.b.answer)}</strong></p>${active.q.explanation ? `<p>${esc(active.q.explanation)}</p>` : ""}${!state.memoryChoice && recorded ? '<button type="button" data-action="memory-minus">間違いの記録を取り消す</button>' : ""}</div>`;
   }
 
   function image(figure) {
@@ -314,7 +355,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
           pictures && !state.onlyMarked
             ? `<details class="recall-disclosure" data-disclosure="figures-${unit.index}-${index}"><summary>図を見る</summary>${pictures}</details>`
             : pictures;
-        return `<section class="recall-block">${title}<p class="recall-prose">${renderParts(block.parts)}</p>${figures}</section>`;
+        return `<section class="recall-block">${title}<p class="recall-prose">${renderParts(block.parts)}</p>${choicePanel(block.parts)}${figures}</section>`;
       })
       .join("");
   }
@@ -447,5 +488,5 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   </div>
   <dialog id="recall-paper-dialog" aria-labelledby="recall-paper-title"><form id="memory-paper" class="stack" aria-describedby="recall-paper-error"><h2 id="recall-paper-title">紙の結果を記録</h2><p>間違えた問題番号をまとめて入力します。</p><label>シート番号（${sheet.version ? `第${sheet.version}版` : "表示中のシート"}）<input name="numbers" maxlength="2000" placeholder="03, 12, 27〜29" required></label><p id="recall-paper-error" class="error" role="alert"></p><div class="actions"><button class="primary" type="submit">まとめて記録</button><button type="button" data-action="close">閉じる</button></div></form></dialog>
   <dialog id="recall-finish-dialog" aria-labelledby="recall-finish-title"><h2 id="recall-finish-title">今回の復習</h2><p>今回 ${checked}箇所の答えを確認しました。</p><div class="actions"><button class="primary" type="button" data-action="memory-new">新しい復習を始める</button><button type="button" data-action="close">復習に戻る</button></div></dialog>
-  ${active ? `<section class="memory-record" aria-label="暗記の記録"><div aria-live="polite"><strong>${active.number}番${active.x == null ? "" : "　" + esc(active.b.answer)} · 累計 ${marked.get(active.number)}回</strong>${active.q.explanation ? `<p>${esc(active.q.explanation)}</p>` : ""}</div><div class="actions"><button data-action="memory-minus" ${recorded ? "" : "disabled"}>−1</button><button class="primary" data-action="memory-plus" ${recorded ? "disabled" : ""} aria-label="間違えた ＋1">＋1</button><button data-action="memory-close">閉じる</button></div></section>` : ""}`;
+  ${active && !choices.length ? `<section class="memory-record" aria-label="暗記の記録"><div aria-live="polite"><strong>${active.number}番${active.x == null ? "" : "　" + esc(active.b.answer)} · 累計 ${marked.get(active.number)}回</strong>${active.q.explanation ? `<p>${esc(active.q.explanation)}</p>` : ""}</div><div class="actions"><button data-action="memory-minus" ${recorded ? "" : "disabled"}>−1</button><button class="primary" data-action="memory-plus" ${recorded ? "disabled" : ""} aria-label="間違えた ＋1">＋1</button><button data-action="memory-close">閉じる</button></div></section>` : ""}`;
 }

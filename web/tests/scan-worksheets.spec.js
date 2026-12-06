@@ -39,7 +39,7 @@ for (const { id, blanks, drills, units } of [
       expect(rendered).toEqual(numbers);
       publishedBlanks.push(...numbers);
       for (const oldKey of unit.drills ?? []) {
-        const key = oldKey.replace(/@1$/, `@${entry.version}`);
+        const key = oldKey.replace(/@1$/, "@2");
         const question = keys.get(key);
         expect(question).toMatchObject({
           status: "verified",
@@ -71,6 +71,7 @@ test("Scramble keeps the original recall sheet and stable question IDs", () => {
     );
   const original = packageAt(1);
   const current = packageAt(2);
+  expect(packageAt(3)).toEqual(current);
   expect(current.sheet).toEqual(original.sheet);
   expect(current.questions.map((q) => q.id)).toEqual(
     original.questions.map((q) => q.id),
@@ -78,12 +79,15 @@ test("Scramble keeps the original recall sheet and stable question IDs", () => {
   const memory = (pack) =>
     pack.questions.filter((question) => question.answer_format === "memory");
   expect(memory(current)).toEqual(memory(original));
+  const choicesById = new Map(current.questions.map((q) => [q.id, q.choices]));
+  for (const question of memory(current))
+    expect(choicesById.get(`${question.id}-DRILL`)).toContain(question.answer);
 });
 
 for (const width of [390, 1440]) {
   test(`new scan worksheets support recall and Scramble practice at ${width}px`, async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`/?worksheet=${scramble}`);
     await page.getByRole("button", { name: "サンプルで試す" }).click();
@@ -91,9 +95,33 @@ for (const width of [390, 1440]) {
     await expect(pin).toHaveAttribute("aria-expanded", "false");
     await pin.click();
     await expect(pin).toHaveAttribute("aria-expanded", "true");
+    const options = page.getByRole("group", { name: "1番の選択肢" });
+    await expect(options.getByRole("button")).toHaveCount(4);
+    await expect(options.getByRole("button").first()).toBeFocused();
+    await expect(pin.locator(".recall-slot")).not.toHaveText("to");
+    await page.screenshot({ path: testInfo.outputPath("recall-choices.png") });
+    await options.getByRole("button", { name: "for", exact: true }).click();
+    const feedback = page.locator(".recall-choice-feedback");
+    await expect(feedback.getByRole("status")).toContainText("不正解");
+    await expect(feedback.getByRole("status")).toContainText("to");
     await expect(pin.locator(".recall-slot")).toHaveText("to");
-    await page.getByRole("button", { name: "間違えた ＋1" }).click();
     await expect(pin.locator(".memory-count")).toHaveText("1");
+    await feedback
+      .getByRole("button", { name: "間違いの記録を取り消す" })
+      .click();
+    await expect(pin.locator(".memory-count")).toHaveCount(0);
+    await pin.click();
+    await pin.click();
+    await options.getByRole("button", { name: "for", exact: true }).click();
+    await pin.click();
+    await pin.click();
+    await options.getByRole("button", { name: "to", exact: true }).click();
+    await expect(feedback.getByRole("status")).toContainText("正解　答え to");
+    await expect(feedback.getByRole("button")).toHaveCount(0);
+    await expect(pin.locator(".memory-count")).toHaveText("1");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
     await page.reload();
     await page.getByRole("button", { name: "サンプルで試す" }).click();
     await expect(pin.locator(".memory-count")).toHaveText("1");

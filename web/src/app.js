@@ -32,6 +32,7 @@ import {
   memoryUnitItems,
   memoryView,
   memoryUnits,
+  recallChoices,
   unitPracticeKeys,
   worksheetLayouts,
 } from "./worksheet-view.js";
@@ -143,6 +144,7 @@ const state = {
   memorySeen: new Set(),
   memoryUnit: 0,
   memoryActive: "",
+  memoryChoice: null,
   recallSession: "",
   includeVariants: false,
   practiceMode: "all",
@@ -256,6 +258,7 @@ function recordRoute() {
     snapshot.libraryOpen = structuredClone(state.libraryOpen);
     snapshot.memoryOpen = new Set(state.memoryOpen);
     snapshot.memoryActive = state.memoryActive;
+    snapshot.memoryChoice = state.memoryChoice;
   }
   if (state.tab === "practice") {
     snapshot.practice = state.practice;
@@ -1723,6 +1726,7 @@ document.addEventListener("click", async (event) => {
         "memory-new",
         "memory-close",
         "flip-blank",
+        "memory-choice",
         "memory-plus",
         "memory-minus",
       ].includes(action)
@@ -1766,11 +1770,34 @@ document.addEventListener("click", async (event) => {
         if (state.memoryOpen.has(focusNumber)) {
           state.memoryOpen.delete(focusNumber);
           if (state.memoryActive === focusNumber) state.memoryActive = "";
+        } else if (
+          recallChoices(
+            sheet,
+            items.find((item) => String(item.number) === focusNumber),
+            state.store.data.questions,
+          ).length
+        ) {
+          state.memoryActive =
+            state.memoryActive === focusNumber ? "" : focusNumber;
+          state.memoryChoice = null;
         } else {
           state.memoryOpen.add(focusNumber);
           state.memorySeen.add(`${sheet.key}:${focusNumber}`);
           state.memoryActive = focusNumber;
         }
+      }
+      if (action === "memory-choice") {
+        const item = items.find((i) => String(i.number) === state.memoryActive);
+        const choice = recallChoices(sheet, item, state.store.data.questions)[
+          Number(button.dataset.option)
+        ];
+        if (!choice || state.memoryOpen.has(focusNumber)) return;
+        const correct = choice.text === item.b.answer;
+        if (!correct && !sessionEvent(item))
+          await saveRecalls([recallRow(item)]);
+        state.memoryChoice = correct;
+        state.memoryOpen.add(focusNumber);
+        state.memorySeen.add(`${sheet.key}:${focusNumber}`);
       }
       if (action === "memory-plus" || action === "memory-minus") {
         const item = items.find((i) => String(i.number) === state.memoryActive);
@@ -1782,6 +1809,16 @@ document.addEventListener("click", async (event) => {
           await saveRecalls([recallRow(item)]);
       }
       await render();
+      const choiceFocus =
+        action === "flip-blank" && focusNumber === state.memoryActive
+          ? document.querySelector(".recall-options button")
+          : ["memory-choice", "memory-minus"].includes(action)
+            ? document.querySelector('.recall-choice-feedback [role="status"]')
+            : null;
+      if (choiceFocus) {
+        choiceFocus.focus();
+        return;
+      }
       const focus = ["flip-blank", "memory-close"].includes(action)
         ? document.querySelectorAll(`[data-number="${focusNumber}"]`)[
             focusOccurrence
