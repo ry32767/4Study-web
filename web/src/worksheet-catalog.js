@@ -28,22 +28,22 @@ export async function loadCatalogWorksheet(id) {
   return { entry, questions, sheet };
 }
 
-// Version 4 changes only explanations. Earlier attempts keep their original question keys.
+// Use the corrected presentation when someone resumes an older version.
 const winningSheetId = "GEO-WINNING-COMPASS-MEMORY-20261206";
-const winningExplanations = new Map();
+const winningQuestions = new Map();
 let winningRequest;
 
-export async function preparePracticeExplanation(question) {
+export async function preparePracticeQuestion(question) {
   if (
-    question.version !== 3 ||
+    question.version >= 5 ||
     !/^GEO-WINNING-20261206-E\d{2}$/.test(question.id)
   )
     return;
   winningRequest ??= loadCatalogWorksheet(winningSheetId)
     .then(({ questions }) => {
       for (const candidate of questions)
-        if (candidate.version === 4 && candidate.status === "verified")
-          winningExplanations.set(candidate.id, candidate);
+        if (candidate.version === 5 && candidate.status === "verified")
+          winningQuestions.set(candidate.id, candidate);
     })
     .catch(() => {
       winningRequest = undefined;
@@ -51,17 +51,17 @@ export async function preparePracticeExplanation(question) {
   await winningRequest;
 }
 
-export function practiceExplanationText(question) {
-  const revision = winningExplanations.get(question.id);
+export function practicePresentation(question) {
+  const revision = winningQuestions.get(question.id);
   if (
-    question.version === 3 &&
-    revision?.prompt === question.prompt &&
+    revision &&
+    question.version < revision.version &&
     revision.answer === question.answer &&
     revision.source_id === question.source_id &&
     revision.source_question === question.source_question
   )
-    return revision.explanation;
-  return question.explanation;
+    return revision;
+  return question;
 }
 
 export async function openCatalogWorksheet(store, id) {

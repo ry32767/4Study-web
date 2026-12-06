@@ -7,7 +7,7 @@ const id = "GEO-WINNING-COMPASS-MEMORY-20261206";
 const pack = JSON.parse(
   readFileSync(
     new URL(
-      `../public/study/worksheets/${id.toLowerCase()}-4.json`,
+      `../public/study/worksheets/${id.toLowerCase()}-5.json`,
       import.meta.url,
     ),
     "utf8",
@@ -25,7 +25,7 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
   expect(items.map((item) => item.number).sort((a, b) => a - b)).toEqual(
     Array.from({ length: 60 }, (_, i) => i + 1),
   );
-  expect(layouts[id].version).toBe(4);
+  expect(layouts[id].version).toBe(5);
   expect(layouts[id].units).toHaveLength(8);
   expect(layouts[id].units.flatMap((unit) => unit.lines)).not.toHaveLength(0);
   expect(
@@ -43,7 +43,7 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
     6, 6, 6, 4,
   ]);
   for (const q of exercises) {
-    expect(q.version).toBe(4);
+    expect(q.version).toBe(5);
     expect(q.explanation).toContain("解説の出典");
     expect(q.explanation.split("\n")[0]).toContain("。");
     expect(q.choices).toHaveLength(0);
@@ -53,6 +53,18 @@ test("Winning worksheet contains every verified blank and readable exercise", ()
       false,
     );
   }
+  expect(exercises[4].prompt).toContain(
+    "これらを見て話し合った二人の生徒の会話文中",
+  );
+  expect(exercises[4].shared_context.text).toContain(
+    "マリナ「バナナの生産量上位5か国には",
+  );
+  expect(exercises[4].shared_context.text).toContain(
+    "トオル「生産量と輸出量が両方とも多い国は",
+  );
+  expect(exercises[20].shared_context.text).toContain(
+    "多国籍アグリビジネスの存在がある。",
+  );
   expect(exercises[9].shared_context.figure).toBeUndefined();
   expect(exercises[9].shared_context.text).toContain("①");
   expect(exercises[2].shared_context.crops).toHaveLength(2);
@@ -275,7 +287,7 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("a resumed version 3 exercise keeps its answer and displays the expanded explanation", async ({
+test("a resumed version 3 exercise keeps its answer and displays the original problem and explanation", async ({
   page,
 }) => {
   const previousPack = JSON.parse(
@@ -330,4 +342,41 @@ test("a resumed version 3 exercise keeps its answer and displays the expanded ex
   await page.getByRole("button", { name: "1 記録済み" }).click();
   await expect(page.getByText(/地図の凡例を見ると/)).toBeVisible();
   await expect(page.getByText(/チャパティ/)).toBeVisible();
+});
+
+test("Winning exercises show complete original dialogue and underlined text at phone width", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(`/?worksheet=${id}`);
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  await page.getByRole("button", { name: "次の範囲" }).click();
+  await page.getByRole("button", { name: /この単元の演習を解く/ }).click();
+  const prompt = page.locator(".practice-sheet .problem");
+  await expect(prompt).toContainText("下線部が最も適当なものを");
+  await expect(prompt).toHaveCSS("font-size", "16px");
+  await expect(page.locator(".shared-context u")).toContainText([
+    "気候変動によって栽培適地が拡大したことが主な要因",
+    "他の作物と比べて",
+    "3倍以上となった",
+    "十分な小麦の供給が行われたことが主な要因",
+  ]);
+  await page
+    .getByRole("navigation", { name: "問題番号" })
+    .getByRole("button", { name: "2", exact: true })
+    .click();
+  await expect(prompt).toContainText("＊調理用のバナナを含む。");
+  const context = page.locator(".shared-context");
+  await expect(context).toContainText("マリナ「バナナの生産量上位5か国には");
+  await expect(context).toContainText(
+    "トオル「生産量と輸出量が両方とも多い国は",
+  );
+  await expect(context).toContainText("商品作物");
+  await expect(context.locator(".study-crop-file img")).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(4);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth,
+    ),
+  ).toBe(false);
 });

@@ -11,8 +11,8 @@ import { prepareTests } from "./test-import.js";
 import {
   loadCatalogWorksheet,
   openCatalogWorksheet,
-  practiceExplanationText,
-  preparePracticeExplanation,
+  practicePresentation,
+  preparePracticeQuestion,
   worksheetCatalog,
 } from "./worksheet-catalog.js";
 import worksheetLayouts from "./worksheet-layouts.json";
@@ -41,6 +41,7 @@ import "./worksheet.css";
 import { Store, client, localEnabled } from "./store.js";
 import { safeStudyImage } from "./core.js";
 import { cropFigure } from "./study-figures.js";
+import winningUnderlines from "./winning-underlines.json";
 import { samples } from "./sample.js";
 import { SCHOOL, schoolGroup, schoolSummary, validateTest } from "./school.js";
 import { analysisView, testsView, testDialog, testTrend } from "./school-ui.js";
@@ -936,7 +937,7 @@ async function solve(key, old = null, unitQueue = null) {
   );
   if (!q) throw new Error("確認済みの問題が見つかりません。");
   const store = state.store;
-  await preparePracticeExplanation(q);
+  await preparePracticeQuestion(q);
   if (state.store !== store) return;
   if (!old) {
     const continuing = state.tab === "practice";
@@ -1031,13 +1032,17 @@ async function solve(key, old = null, unitQueue = null) {
     dialog.querySelector("[data-action=reveal]").hidden = true;
   }
 }
+function practiceProblem(q) {
+  return `<p class="problem prose">${esc(practicePresentation(q).prompt)}</p>`;
+}
+
 function practiceContext(q, reviewing = false) {
   const source = q.context_ref
     ? state.store.data.questions.find(
         (candidate) =>
           keyOf(candidate) === q.context_ref && candidate.status === "verified",
       )
-    : q;
+    : practicePresentation(q);
   const context = source?.shared_context;
   const figure = safeStudyImage(context?.figure);
   const cropped =
@@ -1049,7 +1054,13 @@ function practiceContext(q, reviewing = false) {
           .join("")
       : "";
   if (!context?.text && !figure) return "";
-  const content = `${context.text ? `<p class="prose">${esc(context.text)}</p>` : ""}${figure ? `${cropped || `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">`}${context.figure.startsWith("study/worksheets/") ? `<p><a href="${esc(context.figure)}" target="_blank" rel="noopener noreferrer">原本画像を拡大して開く</a></p>` : ""}` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p>`;
+  let contextText = esc(context.text);
+  if (source.version === 5)
+    for (const phrase of winningUnderlines[source.id] ?? []) {
+      const literal = esc(phrase);
+      contextText = contextText.replace(literal, `<u>${literal}</u>`);
+    }
+  const content = `${context.text ? `<p class="prose">${contextText}</p>` : ""}${figure ? `${cropped || `<img src="${esc(context.figure)}" alt="${esc(context.alt || "共通図表")}">`}${context.figure.startsWith("study/worksheets/") ? `<p><a href="${esc(context.figure)}" target="_blank" rel="noopener noreferrer">原本画像を拡大して開く</a></p>` : ""}` : ""}<p class="meta">${esc(source.source_label)} · p.${esc(source.source_page)}</p>`;
   return reviewing
     ? `<section class="shared-context" aria-label="共通本文・図表">${content}</section>`
     : `<details class="shared-context" open><summary>共通本文・図表</summary>${content}</details>`;
@@ -1066,12 +1077,12 @@ function attemptForm(q, old = null) {
   const controls = automatic
     ? '<button class="primary" type="submit">回答する</button>'
     : `<button type="button" class="primary" data-action="reveal">解答・解説を確認する</button><div id="grading" hidden>${practiceExplanation(q)}<div class="stack">${gradeFields(q, old)}<button class="primary" type="submit">${old ? "訂正を記録する" : "結果を記録する"}</button></div></div>`;
-  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2>${old ? '<p class="meta">採点訂正</p>' : ""}<p class="problem prose">${esc(q.prompt)}</p>${practiceContext(q)}<form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
+  return `<h2>${esc(q.subject)} / ${esc(q.unit)}</h2>${old ? '<p class="meta">採点訂正</p>' : ""}${practiceProblem(q)}${practiceContext(q)}<form id="attempt-form" class="stack">${response}${controls}<p class="error" role="alert" id="attempt-error"></p></form>`;
 }
 
 function practiceExplanation(q, attempt = null) {
   const answer = objectiveAnswer(q)?.label ?? q.answer;
-  return `<div class="answer-block"><dl class="answer-pair">${attempt?.response ? `<div><dt>あなたの回答</dt><dd>${esc(attempt.response)}</dd></div>` : ""}<div><dt>正答</dt><dd class="answer">${esc(answer)}</dd></div></dl><h3>解説</h3><p class="prose">${esc(practiceExplanationText(q) || "解説は未登録です。")}</p><p class="meta">${esc(q.source_label)} · p.${esc(q.source_page)}${q.source_question ? ` · 問${esc(q.source_question)}` : ""}</p></div>`;
+  return `<div class="answer-block"><dl class="answer-pair">${attempt?.response ? `<div><dt>あなたの回答</dt><dd>${esc(attempt.response)}</dd></div>` : ""}<div><dt>正答</dt><dd class="answer">${esc(answer)}</dd></div></dl><h3>解説</h3><p class="prose">${esc(practicePresentation(q).explanation || "解説は未登録です。")}</p><p class="meta">${esc(q.source_label)} · p.${esc(q.source_page)}${q.source_question ? ` · 問${esc(q.source_question)}` : ""}</p></div>`;
 }
 
 function practiceResultLabel(a) {
@@ -1082,7 +1093,7 @@ function practiceResultLabel(a) {
 }
 
 function practiceResultDetails(q, attempt, label) {
-  return `<details class="practice-feedback"><summary>${label} · ${practiceResultLabel(attempt)}<span>解説</span></summary><p class="problem prose">${esc(q.prompt)}</p>${practiceContext(q, true)}${practiceExplanation(q, attempt)}</details>`;
+  return `<details class="practice-feedback"><summary>${label} · ${practiceResultLabel(attempt)}<span>解説</span></summary>${practiceProblem(q)}${practiceContext(q, true)}${practiceExplanation(q, attempt)}</details>`;
 }
 
 function nextPracticeKey(p) {
@@ -1131,7 +1142,7 @@ function practiceScreen() {
             ? "incorrect"
             : "partial";
     const next = nextPracticeKey(p);
-    content = `<div class="practice-verdict" data-outcome="${outcome}"><h2 id="practice-verdict" tabindex="-1">${practiceResultLabel(result)}</h2><button class="primary" data-action="${next ? "practice-next" : "practice-summary"}">${next ? "次の問題へ" : "演習結果へ"}</button></div>${practiceExplanation(p.q, result)}<details class="practice-feedback"><summary>問題・図表を見る</summary><p class="problem prose">${esc(p.q.prompt)}</p>${practiceContext(p.q, true)}</details><div class="actions"><button data-action="practice-retry">この問題をもう一度</button>${recallableKeys(state.store.data).has(current) ? `<button data-action="memorize" data-key="${esc(current)}">この問題を覚える</button>` : ""}</div>`;
+    content = `<div class="practice-verdict" data-outcome="${outcome}"><h2 id="practice-verdict" tabindex="-1">${practiceResultLabel(result)}</h2><button class="primary" data-action="${next ? "practice-next" : "practice-summary"}">${next ? "次の問題へ" : "演習結果へ"}</button></div>${practiceExplanation(p.q, result)}<details class="practice-feedback"><summary>問題・図表を見る</summary>${practiceProblem(p.q)}${practiceContext(p.q, true)}</details><div class="actions"><button data-action="practice-retry">この問題をもう一度</button>${recallableKeys(state.store.data).has(current) ? `<button data-action="memorize" data-key="${esc(current)}">この問題を覚える</button>` : ""}</div>`;
   } else {
     content = attemptForm(p.q);
   }

@@ -34,6 +34,11 @@
 }
 .practice-sheet {
   margin: 12px 0 24px;
+  font-size: 0.9375rem;
+}
+.practice-sheet > h2,
+.practice-verdict h2 {
+  font-size: 1.125rem;
 }
 .practice-workspace {
   max-width: 880px;
@@ -870,9 +875,9 @@ dialog .dialog-content {
   padding: 5px 12px;
 }
 .problem {
-  font-size: 21px;
-  line-height: 1.9;
-  margin: 24px 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 14px 0;
 }
 .answer-block {
   background: var(--tint);
@@ -885,7 +890,7 @@ dialog .dialog-content {
   color: var(--primary);
 }
 .answer-block .answer {
-  font-size: 19px;
+  font-size: 1rem;
   font-weight: 700;
 }
 .two {
@@ -1077,9 +1082,6 @@ dialog .dialog-content {
   }
   .dialog-content {
     padding: 20px !important;
-  }
-  .problem {
-    font-size: 19px;
   }
   h1 {
     font-size: 30px;
