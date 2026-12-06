@@ -177,6 +177,7 @@ for (const width of [390, 1440]) {
     await expect(pin).toHaveAttribute("aria-expanded", "true");
     await expect(pin.locator(".recall-slot")).toContainText("陣");
     await page.getByRole("button", { name: "間違えた ＋1" }).click();
+    await expect(pin.locator(".memory-count")).toHaveText("1");
     await page.reload();
     await page.getByRole("button", { name: "サンプルで試す" }).click();
     await expect(pin.locator(".memory-count")).toHaveText("1");
