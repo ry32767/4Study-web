@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { validateQuestions } from "../src/core.js";
+import { objectiveAnswer } from "../src/practice.js";
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -23,7 +24,7 @@ for (const { id, blanks, drills, units } of [
     const layout = layouts[id];
     expect(sheet.title).toBe(entry.title);
     expect(entry.blanks).toBe(blanks);
-    expect(layout.version).toBe(entry.version);
+    expect(layout.version).toBe(1);
     expect(layout.units).toHaveLength(units);
     const keys = new Map(questions.map((q) => [`${q.id}@${q.version}`, q]));
     const publishedBlanks = [];
@@ -37,14 +38,21 @@ for (const { id, blanks, drills, units } of [
         .filter((part) => typeof part === "number");
       expect(rendered).toEqual(numbers);
       publishedBlanks.push(...numbers);
-      for (const key of unit.drills ?? []) {
-        expect(keys.get(key)).toMatchObject({
+      for (const oldKey of unit.drills ?? []) {
+        const key = oldKey.replace(/@1$/, `@${entry.version}`);
+        const question = keys.get(key);
+        expect(question).toMatchObject({
           status: "verified",
           source_fidelity: "adapted",
           answer_format: "short",
           source_question: expect.any(String),
           explanation: expect.any(String),
         });
+        expect(question.version).toBe(2);
+        expect(question.choices).toHaveLength(4);
+        expect(
+          question.choices.filter(objectiveAnswer(question).matches),
+        ).toEqual([question.answer]);
         publishedDrills.push(key);
       }
     }
@@ -55,6 +63,22 @@ for (const { id, blanks, drills, units } of [
     expect(publishedDrills).toHaveLength(drills);
   });
 }
+
+test("Scramble keeps the original recall sheet and stable question IDs", () => {
+  const packageAt = (version) =>
+    read(
+      `../public/study/worksheets/${scramble.toLowerCase()}-${version}.json`,
+    );
+  const original = packageAt(1);
+  const current = packageAt(2);
+  expect(current.sheet).toEqual(original.sheet);
+  expect(current.questions.map((q) => q.id)).toEqual(
+    original.questions.map((q) => q.id),
+  );
+  const memory = (pack) =>
+    pack.questions.filter((question) => question.answer_format === "memory");
+  expect(memory(current)).toEqual(memory(original));
+});
 
 for (const width of [390, 1440]) {
   test(`new scan worksheets support recall and Scramble practice at ${width}px`, async ({
@@ -78,7 +102,13 @@ for (const width of [390, 1440]) {
     await expect(
       page.getByRole("navigation", { name: "問題番号" }).getByRole("button"),
     ).toHaveCount(20);
-    await page.locator('input[name="response"]').fill("to");
+    await expect(page.getByRole("radio")).toHaveCount(4);
+    await expect(
+      page.getByText("for 人 to do で不定詞の意味上の主語を表す。"),
+    ).toHaveCount(0);
+    await page
+      .locator('input[type="radio"][name="response"][value="to"]')
+      .check();
     await page.getByRole("button", { name: "回答する" }).click();
     await expect(page.locator(".practice-verdict")).toContainText("正解");
     await expect(

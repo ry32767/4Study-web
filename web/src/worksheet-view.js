@@ -13,12 +13,24 @@ import {
   mistakeCount,
 } from "./practice.js";
 
+const scrambleSheetId = "LE2-SCRAMBLE-MEMORY-20261206";
+const scrambleFirstEdition = layouts[scrambleSheetId];
+
 export const worksheetLayouts = {
   ...layouts,
   "GEO-WINNING-COMPASS-MEMORY-20261206": winningRecallLayout,
   "GEO-AGRI-MEMORY-20261205": agriRecallLayout,
   "INFO1-LESSON-MEMORY-20261205": infoRecallLayout,
   "LE2-ACTIVE-WRITING-MEMORY-20261205": activeWritingRecallLayout,
+  [scrambleSheetId]: {
+    ...scrambleFirstEdition,
+    version: 2,
+    scopeNote: "各回20問の4択演習。 " + scrambleFirstEdition.scopeNote,
+    units: scrambleFirstEdition.units.map((unit) => ({
+      ...unit,
+      drills: unit.drills.map((key) => key.replace(/@1$/, "@2")),
+    })),
+  },
 };
 
 function worksheetLayout(key, version) {
