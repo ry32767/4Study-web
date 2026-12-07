@@ -15,15 +15,17 @@ import {
 } from "./practice.js";
 
 const scrambleSheetId = "LE2-SCRAMBLE-MEMORY-20261206";
+const healthSheetId = "HEALTH-TEST-MEMORY-20261208";
 const scrambleFirstEdition = layouts[scrambleSheetId];
-const scrambleSecondEdition = {
-  ...scrambleFirstEdition,
+const withSecondEditionDrills = (layout) => ({
+  ...layout,
   version: 2,
-  units: scrambleFirstEdition.units.map((unit) => ({
+  units: layout.units.map((unit) => ({
     ...unit,
     drills: unit.drills.map((key) => key.replace(/@1$/, "@2")),
   })),
-};
+});
+const scrambleSecondEdition = withSecondEditionDrills(scrambleFirstEdition);
 
 export const worksheetLayouts = {
   ...layouts,
@@ -31,6 +33,10 @@ export const worksheetLayouts = {
   "GEO-AGRI-MEMORY-20261205": agriRecallLayout,
   "INFO1-LESSON-MEMORY-20261205": infoRecallLayout,
   "LE2-ACTIVE-WRITING-MEMORY-20261205": activeWritingRecallLayout,
+  [healthSheetId]: {
+    ...withSecondEditionDrills(layouts[healthSheetId]),
+    recallChoiceVersion: 2,
+  },
   [scrambleSheetId]: {
     ...scrambleSecondEdition,
     version: 3,

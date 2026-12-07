@@ -22,6 +22,7 @@ test("health questions match the recall items and unit drills", () => {
   expect(sheet.sections.flatMap((section) => section.items)).toHaveLength(
     catalog.blanks,
   );
+  const correctPositions = new Set();
   for (const [index, unit] of layout.units.entries()) {
     const { items } = sheet.sections[index];
     expect(unit.blocks.map(({ parts }) => parts[0])).toEqual(
@@ -30,13 +31,15 @@ test("health questions match the recall items and unit drills", () => {
     expect(unit.drills).toHaveLength(items.length);
     for (const [position, drillKey] of unit.drills.entries()) {
       const recall = byKey.get(items[position].question);
-      const drill = byKey.get(drillKey);
+      const drill = byKey.get(drillKey.replace(/@1$/, `@${catalog.version}`));
       expect(drill.id).toBe(`${recall.id}-DRILL`);
       expect(drill.answer).toBe(recall.answer);
       expect(practiceChoices(drill)).toHaveLength(4);
+      correctPositions.add(drill.choices.indexOf(drill.answer));
       expect(drill.source_fidelity).toBe("adapted");
     }
   }
+  expect(correctPositions.size).toBe(4);
 });
 
 for (const width of [390, 1440]) {
