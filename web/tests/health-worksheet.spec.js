@@ -14,6 +14,37 @@ const pack = read(
   `../public/study/worksheets/${id.toLowerCase()}-${catalog.version}.json`,
 );
 
+test("health opens from the public list before and after adding it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  await page.getByRole("button", { name: "メニュー", exact: true }).click();
+  await page.getByRole("link", { name: "教科別の演習", exact: true }).click();
+  await page.getByRole("link", { name: "暗記シート", exact: true }).click();
+  const picker = page.getByLabel("暗記ワークシート");
+  const publicSheets = picker.locator('optgroup[label="公開ワークシート"]');
+  const health = publicSheets
+    .locator("option")
+    .filter({ hasText: catalog.title });
+  const filter = page.getByRole("region", { name: "教材の絞り込み" });
+  await filter.getByRole("checkbox", { name: "保健", exact: true }).check();
+  await expect(health).toHaveAttribute("value", `catalog:${id}`);
+  await picker.selectOption(`catalog:${id}`);
+  await expect(health).toHaveAttribute("value", id);
+  await expect(picker).toHaveValue(id);
+  await expect(
+    page.getByRole("heading", { name: catalog.title }),
+  ).toBeVisible();
+  await expect(page.locator("#recall-q-1")).toBeVisible();
+  await page.goto("/?view=memory");
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  await filter.getByRole("checkbox", { name: "保健", exact: true }).check();
+  await expect(health).toHaveAttribute("value", id);
+  await expect(picker).toHaveValue(id);
+});
+
 test("health questions match the recall items and unit drills", () => {
   const questions = validateQuestions(pack.questions);
   const { sheet } = pack;

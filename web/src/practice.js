@@ -267,6 +267,13 @@ export function sheetData(data, state) {
     if (!blanks.length) continue;
     const { materials, materialLabel } = libraryItem(q);
     const registered = available.get(materials);
+    // The source-faithful health sheet supersedes the adapted draft items.
+    if (
+      registered?.catalogVersion >= 3 &&
+      q.version < 3 &&
+      q.id.startsWith("HEALTH-TEST-MEMORY-20261208-")
+    )
+      continue;
     const key = registered ? materials : `source:${materials}`;
     const covered = coveredBlanks.get(q.id);
     let number =

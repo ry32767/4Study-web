@@ -182,12 +182,8 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       ({ record_key, payload }) => [record_key, payload.catalogVersion ?? 0],
     ),
   );
-  const offered = catalog.filter(
-    ({ id }) =>
-      !sheets.some(
-        ([installed]) => installed === id || installed === `source:${id}`,
-      ),
-  );
+  const installed = new Map(sheets);
+  const publicKeys = new Set();
   const update = catalog.find(
     ({ id, version }) => id === key && version > (versions.get(id) ?? 0),
   );
@@ -197,10 +193,25 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
     : add
       ? `<button data-action="worksheet-update" data-key="${esc(add.id)}">公開ワークシートを追加</button>`
       : "";
-  const publicOptions = offered.length
-    ? `<optgroup label="公開ワークシート">${offered.map((entry) => `<option value="catalog:${esc(entry.id)}">${esc(entry.title)}（${entry.blanks}${worksheetCountLabel(worksheetLayout(entry.id, entry.version))}）${versions.has(entry.id) ? "・更新あり" : ""}</option>`).join("")}</optgroup>`
-    : "";
-  const picker = `<label class="recall-picker">暗記ワークシート<select id="memory-sheet" ${sheets.length || publicOptions ? "" : "disabled"}>${sheets.length ? "" : `<option value="" selected disabled>${publicOptions ? "暗記ワークシートを選ぶ" : "条件に合うワークシートがありません"}</option>`}${sheets.map(([id, entry]) => `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(entry.label)}</option>`).join("")}${publicOptions}</select></label>${catalogAction}`;
+  const option = (id, label) =>
+    `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(label)}</option>`;
+  const publicOptions = catalog
+    .map(({ id, title, version, blanks }) => {
+      const current = installed.has(id) ? id : `source:${id}`;
+      if (installed.has(current)) {
+        publicKeys.add(current);
+        return option(current, installed.get(current).label);
+      }
+      const count = worksheetCountLabel(worksheetLayout(id, version));
+      const update = versions.has(id) ? "・更新あり" : "";
+      return option(`catalog:${id}`, `${title}（${blanks}${count}）${update}`);
+    })
+    .join("");
+  const privateOptions = sheets
+    .filter(([id]) => !publicKeys.has(id))
+    .map(([id, entry]) => option(id, entry.label))
+    .join("");
+  const picker = `<label class="recall-picker">暗記ワークシート<select id="memory-sheet" ${sheets.length || publicOptions ? "" : "disabled"}>${sheets.length ? "" : `<option value="" selected disabled>${publicOptions ? "暗記ワークシートを選ぶ" : "条件に合うワークシートがありません"}</option>`}${privateOptions}${publicOptions ? `<optgroup label="公開ワークシート">${publicOptions}</optgroup>` : ""}</select></label>${catalogAction}`;
   if (!sheet) return picker;
 
   const ordered = (items) => [...items].sort((a, b) => a.number - b.number);

@@ -21,6 +21,12 @@ const agricultureSources = [
 
 const knownMaterials = [
   {
+    id: "HEALTH-TEST-MEMORY-20261208",
+    title: "保健 テスト対策暗記シート",
+    subject: "保健",
+    source: /^保健テスト対策プリント$/,
+  },
+  {
     id: "GEO-WINNING-COMPASS-MEMORY-20261206",
     title: "Winning COM.-PASS 農林水産業",
     subject: "地理",
@@ -62,7 +68,9 @@ export function librarySelection() {
 const normalized = (value) =>
   value.normalize("NFKC").trim().replace(/\s+/g, " ");
 const subjectName = (subject, course) =>
-  schoolGroup(subject, course) || subject;
+  subject === "保健体育" && course === "保健"
+    ? course
+    : schoolGroup(subject, course) || subject;
 
 export function libraryItem(q, material = q.source_id, label = q.source_label) {
   const subject = subjectName(q.subject, q.course);
