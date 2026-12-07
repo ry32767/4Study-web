@@ -188,6 +188,15 @@
   min-height: 44px;
   overflow-wrap: anywhere;
 }
+.recall-options-direct {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.recall-options-direct button {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .recall-choice-feedback {
   margin: 4px 5px 10px;
   padding: 8px 12px;

@@ -59,6 +59,8 @@ GitHub Actions Variablesの `VITE_SUPABASE_URL` と `VITE_SUPABASE_PUBLISHABLE_K
 
 ## 公開
 
+保健のテスト対策プリント8単元の要点を61問の4択に組み直しました。暗記画面で選択肢を押すと答えと解説が表示され、間違えた問題を絞り込めます。各単元から演習も開けます。 [保健 テスト対策暗記シート](https://ry32767.github.io/4Study-web/?worksheet=HEALTH-TEST-MEMORY-20261208)
+
 [Scramble 構文とイディオム](https://ry32767.github.io/4Study-web/?worksheet=LE2-SCRAMBLE-MEMORY-20261206)は Extension Test 1〜4・26〜28 の4択の暗記140項目と4択の穴埋め演習140問を収録します。[鴻門之会](https://ry32767.github.io/4Study-web/?worksheet=KOBUN-KOUMON-MEMORY-20261206)は「剣舞・頭髪上指す」の語句60項目と書き下し・口語訳12項目を収録します。どちらも共通の暗記画面で付箋と解答一覧を使えます。
 
 [四面楚歌・項王自刎](https://ry32767.github.io/4Study-web/?worksheet=KOBUN-SHIMENSOKA-MEMORY-20261207)は『史記』項羽本紀の語句43項目と書き下し・口語訳8項目を収録します。

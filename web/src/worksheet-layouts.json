@@ -5388,5 +5388,321 @@
       }
     ],
     "scopeNote": "『史記』項羽本紀の語句43項目と書き下し・口語訳8項目。解答は本文に基づく例です。学校指定の表記や訳は未確認です。"
+  },
+  "HEALTH-TEST-MEMORY-20261208": {
+    "version": 1,
+    "recallChoiceVersion": 1,
+    "directChoices": true,
+    "scopeNote": "保健テスト対策プリントの要点を4択で確認できます。",
+    "units": [
+      {
+        "name": "中高年期と健康",
+        "sections": [0],
+        "blocks": [
+          {
+            "parts": [1]
+          },
+          {
+            "parts": [2]
+          },
+          {
+            "parts": [3]
+          },
+          {
+            "parts": [4]
+          },
+          {
+            "parts": [5]
+          },
+          {
+            "parts": [6]
+          },
+          {
+            "parts": [7]
+          },
+          {
+            "parts": [8]
+          },
+          {
+            "parts": [9]
+          },
+          {
+            "parts": [10]
+          },
+          {
+            "parts": [11]
+          }
+        ],
+        "drills": [
+          "HEALTH-TEST-MEMORY-20261208-307-01-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-02-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-03-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-04-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-05-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-06-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-07-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-08-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-09-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-10-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-307-11-DRILL@1"
+        ]
+      },
+      {
+        "name": "働くことと健康",
+        "sections": [1],
+        "blocks": [
+          {
+            "parts": [12]
+          },
+          {
+            "parts": [13]
+          },
+          {
+            "parts": [14]
+          },
+          {
+            "parts": [15]
+          },
+          {
+            "parts": [16]
+          }
+        ],
+        "drills": [
+          "HEALTH-TEST-MEMORY-20261208-308-01-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-308-02-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-308-03-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-308-04-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-308-05-DRILL@1"
+        ]
+      },
+      {
+        "name": "労働災害と健康",
+        "sections": [2],
+        "blocks": [
+          {
+            "parts": [17]
+          },
+          {
+            "parts": [18]
+          },
+          {
+            "parts": [19]
+          },
+          {
+            "parts": [20]
+          },
+          {
+            "parts": [21]
+          },
+          {
+            "parts": [22]
+          },
+          {
+            "parts": [23]
+          },
+          {
+            "parts": [24]
+          },
+          {
+            "parts": [25]
+          }
+        ],
+        "drills": [
+          "HEALTH-TEST-MEMORY-20261208-309-01-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-309-02-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-309-03-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-309-04-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-309-05-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-309-06-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-309-07-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-309-08-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-309-09-DRILL@1"
+        ]
+      },
+      {
+        "name": "健康的な職業生活",
+        "sections": [3],
+        "blocks": [
+          {
+            "parts": [26]
+          },
+          {
+            "parts": [27]
+          },
+          {
+            "parts": [28]
+          },
+          {
+            "parts": [29]
+          },
+          {
+            "parts": [30]
+          },
+          {
+            "parts": [31]
+          },
+          {
+            "parts": [32]
+          },
+          {
+            "parts": [33]
+          }
+        ],
+        "drills": [
+          "HEALTH-TEST-MEMORY-20261208-310-01-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-310-02-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-310-03-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-310-04-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-310-05-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-310-06-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-310-07-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-310-08-DRILL@1"
+        ]
+      },
+      {
+        "name": "大気汚染と健康",
+        "sections": [4],
+        "blocks": [
+          {
+            "parts": [34]
+          },
+          {
+            "parts": [35]
+          },
+          {
+            "parts": [36]
+          },
+          {
+            "parts": [37]
+          },
+          {
+            "parts": [38]
+          },
+          {
+            "parts": [39]
+          },
+          {
+            "parts": [40]
+          },
+          {
+            "parts": [41]
+          }
+        ],
+        "drills": [
+          "HEALTH-TEST-MEMORY-20261208-401-01-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-401-02-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-401-03-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-401-04-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-401-05-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-401-06-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-401-07-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-401-08-DRILL@1"
+        ]
+      },
+      {
+        "name": "水質汚濁・土壌汚染と健康",
+        "sections": [5],
+        "blocks": [
+          {
+            "parts": [42]
+          },
+          {
+            "parts": [43]
+          },
+          {
+            "parts": [44]
+          },
+          {
+            "parts": [45]
+          },
+          {
+            "parts": [46]
+          },
+          {
+            "parts": [47]
+          },
+          {
+            "parts": [48]
+          },
+          {
+            "parts": [49]
+          }
+        ],
+        "drills": [
+          "HEALTH-TEST-MEMORY-20261208-402-01-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-402-02-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-402-03-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-402-04-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-402-05-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-402-06-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-402-07-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-402-08-DRILL@1"
+        ]
+      },
+      {
+        "name": "環境と健康にかかわる対策",
+        "sections": [6],
+        "blocks": [
+          {
+            "parts": [50]
+          },
+          {
+            "parts": [51]
+          },
+          {
+            "parts": [52]
+          },
+          {
+            "parts": [53]
+          },
+          {
+            "parts": [54]
+          }
+        ],
+        "drills": [
+          "HEALTH-TEST-MEMORY-20261208-403-01-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-403-02-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-403-03-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-403-04-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-403-05-DRILL@1"
+        ]
+      },
+      {
+        "name": "ごみの処理と上下水道の整備",
+        "sections": [7],
+        "blocks": [
+          {
+            "parts": [55]
+          },
+          {
+            "parts": [56]
+          },
+          {
+            "parts": [57]
+          },
+          {
+            "parts": [58]
+          },
+          {
+            "parts": [59]
+          },
+          {
+            "parts": [60]
+          },
+          {
+            "parts": [61]
+          }
+        ],
+        "drills": [
+          "HEALTH-TEST-MEMORY-20261208-404-01-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-404-02-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-404-03-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-404-04-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-404-05-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-404-06-DRILL@1",
+          "HEALTH-TEST-MEMORY-20261208-404-07-DRILL@1"
+        ]
+      }
+    ]
   }
 }

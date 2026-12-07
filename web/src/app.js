@@ -1787,7 +1787,8 @@ document.addEventListener("click", async (event) => {
         }
       }
       if (action === "memory-choice") {
-        const item = items.find((i) => String(i.number) === state.memoryActive);
+        focusNumber = button.dataset.questionNumber ?? state.memoryActive;
+        const item = items.find((i) => String(i.number) === focusNumber);
         const choice = recallChoices(sheet, item, state.store.data.questions)[
           Number(button.dataset.option)
         ];
@@ -1795,6 +1796,7 @@ document.addEventListener("click", async (event) => {
         const correct = choice.text === item.b.answer;
         if (!correct && !sessionEvent(item))
           await saveRecalls([recallRow(item)]);
+        state.memoryActive = focusNumber;
         state.memoryChoice = correct;
         state.memoryOpen.add(focusNumber);
         state.memorySeen.add(`${sheet.key}:${focusNumber}`);
@@ -1810,8 +1812,13 @@ document.addEventListener("click", async (event) => {
       }
       await render();
       const choiceFocus =
-        action === "flip-blank" && focusNumber === state.memoryActive
-          ? document.querySelector(".recall-options button")
+        action === "flip-blank"
+          ? (document.querySelector(
+              `[data-question-number="${focusNumber}"]`,
+            ) ??
+            (focusNumber === state.memoryActive
+              ? document.querySelector(".recall-options button")
+              : null))
           : ["memory-choice", "memory-minus"].includes(action)
             ? document.querySelector('.recall-choice-feedback [role="status"]')
             : null;
