@@ -173,6 +173,7 @@
   font-size: 0.94rem;
 }
 .recall-prose {
+  white-space: pre-line;
   margin: 0;
   padding-inline: 5px;
   line-height: 2.22;

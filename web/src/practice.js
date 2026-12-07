@@ -13,6 +13,9 @@ export const originalLabels = {
 };
 
 export function practiceChoices(q) {
+  // Printed option banks keep their own size and wording.
+  if (q.shared_context?.choice_texts)
+    return q.shared_context.choice_texts.map((text) => ({ id: text, text }));
   // Image-based questions can refer to the original numbered options while
   // retaining the short-answer storage format supported by the database.
   const count = q.shared_context?.option_count;

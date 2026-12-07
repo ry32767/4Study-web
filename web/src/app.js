@@ -1108,10 +1108,14 @@ function attemptForm(q, old = null) {
   const choices = old ? [] : practiceChoices(q);
   const automatic = !old && objectiveAnswer(q);
   const words = automatic?.words;
+  const choiceLegend =
+    q.shared_context?.choice_texts && q.prompt.includes("【　】")
+      ? "【　】に入る答えを1つ選んでください"
+      : "答えを1つ選んでください";
   const response = words
     ? wordOrderFields(words, esc)
     : choices.length
-      ? `<fieldset class="choice-list"><legend>答えを1つ選んでください</legend>${choices.map((choice, i) => `<label class="choice"><input type="radio" name="response" value="${esc(choice.id)}" required><span>${i + 1}. ${esc(choice.text)}</span></label>`).join("")}</fieldset>`
+      ? `<fieldset class="choice-list"><legend>${choiceLegend}</legend>${choices.map((choice, i) => `<label class="choice"><input type="radio" name="response" value="${esc(choice.id)}" required><span>${q.shared_context?.choice_texts ? "" : `${i + 1}. `}${esc(choice.text)}</span></label>`).join("")}</fieldset>`
       : q.answer_format === "short" && !old
         ? `<label>答え<input name="response" maxlength="200" required></label>`
         : `<label>自分の回答・途中式<textarea name="response" maxlength="20000" placeholder="紙で解いた場合はメモだけでも構いません。">${esc(old?.response || "")}</textarea></label>`;

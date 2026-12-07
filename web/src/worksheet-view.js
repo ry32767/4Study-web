@@ -3,6 +3,7 @@ import winningRecallLayout from "./winning-recall-layout.json";
 import agriRecallLayout from "./agri-recall-layout.json";
 import infoRecallLayout from "./info-recall-layout.json";
 import activeWritingRecallLayout from "./active-writing-recall-layout.json";
+import healthRecallLayout from "./health-recall-layout.json";
 import { keyOf } from "./core.js";
 import { cropFigure } from "./study-figures.js";
 import { latestRecords } from "./planner.js";
@@ -26,6 +27,10 @@ const withSecondEditionDrills = (layout) => ({
   })),
 });
 const scrambleSecondEdition = withSecondEditionDrills(scrambleFirstEdition);
+const healthSecondEdition = {
+  ...withSecondEditionDrills(layouts[healthSheetId]),
+  recallChoiceVersion: 2,
+};
 
 export const worksheetLayouts = {
   ...layouts,
@@ -33,10 +38,7 @@ export const worksheetLayouts = {
   "GEO-AGRI-MEMORY-20261205": agriRecallLayout,
   "INFO1-LESSON-MEMORY-20261205": infoRecallLayout,
   "LE2-ACTIVE-WRITING-MEMORY-20261205": activeWritingRecallLayout,
-  [healthSheetId]: {
-    ...withSecondEditionDrills(layouts[healthSheetId]),
-    recallChoiceVersion: 2,
-  },
+  [healthSheetId]: healthRecallLayout,
   [scrambleSheetId]: {
     ...scrambleSecondEdition,
     version: 3,
@@ -51,8 +53,12 @@ function worksheetLayout(key, version) {
   const previous = layouts[key];
   if (latest?.version === version) return latest;
   if (key === scrambleSheetId && version === 2) return scrambleSecondEdition;
+  if (key === healthSheetId && version === 2) return healthSecondEdition;
   return previous?.version === version ? previous : null;
 }
+
+const worksheetCountLabel = (layout) =>
+  layout?.countLabel ?? (layout?.directChoices ? "問" : "空欄");
 
 export function recallChoices(sheetView, item, questions) {
   if (!item) return [];
@@ -170,7 +176,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
   const layout = worksheetLayout(key, sheet?.catalogVersion);
   const scopeNote = layout?.scopeNote;
   const directChoices = layout?.directChoices;
-  const countLabel = directChoices ? "問" : "空欄";
+  const countLabel = worksheetCountLabel(layout);
   const versions = new Map(
     latestRecords(data.study_records ?? [], "sheet").map(
       ({ record_key, payload }) => [record_key, payload.catalogVersion ?? 0],
@@ -192,7 +198,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       ? `<button data-action="worksheet-update" data-key="${esc(add.id)}">公開ワークシートを追加</button>`
       : "";
   const publicOptions = offered.length
-    ? `<optgroup label="公開ワークシート">${offered.map((entry) => `<option value="catalog:${esc(entry.id)}">${esc(entry.title)}（${entry.blanks}${worksheetLayout(entry.id, entry.version)?.directChoices ? "問" : "空欄"}）${versions.has(entry.id) ? "・更新あり" : ""}</option>`).join("")}</optgroup>`
+    ? `<optgroup label="公開ワークシート">${offered.map((entry) => `<option value="catalog:${esc(entry.id)}">${esc(entry.title)}（${entry.blanks}${worksheetCountLabel(worksheetLayout(entry.id, entry.version))}）${versions.has(entry.id) ? "・更新あり" : ""}</option>`).join("")}</optgroup>`
     : "";
   const picker = `<label class="recall-picker">暗記ワークシート<select id="memory-sheet" ${sheets.length || publicOptions ? "" : "disabled"}>${sheets.length ? "" : `<option value="" selected disabled>${publicOptions ? "暗記ワークシートを選ぶ" : "条件に合うワークシートがありません"}</option>`}${sheets.map(([id, entry]) => `<option value="${esc(id)}" ${id === key ? "selected" : ""}>${esc(entry.label)}</option>`).join("")}${publicOptions}</select></label>${catalogAction}`;
   if (!sheet) return picker;
@@ -292,7 +298,7 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       : choiceButtons(active, choices);
   }
 
-  function directQuestion(item) {
+  function directQuestion(item, title) {
     if (!item) return "";
     const { number, q, b } = item;
     const opened = state.memoryOpen.has(String(number));
@@ -308,7 +314,10 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
           true,
         );
     const count = marked.get(number);
-    return `<section class="recall-block" id="recall-q-${number}"><h4>${numberText(number)}　${esc(q.prompt)}</h4>${count ? `<p>間違い ${count}回</p>` : ""}${options}</section>`;
+    const heading = title
+      ? `<h4>${esc(title)}</h4><p class="recall-prose">${esc(q.prompt)}</p>`
+      : `<h4>${numberText(number)}　${esc(q.prompt)}</h4>`;
+    return `<section class="recall-block" id="recall-q-${number}">${heading}${count ? `<p>間違い ${count}回</p>` : ""}${options}</section>`;
   }
 
   function image(figure) {
@@ -357,6 +366,8 @@ export function memoryView(data, state, sheetView, { esc, catalog }) {
       .map((block, index) => {
         if (!block) return "";
         if (directChoices) return directQuestion(items.get(block.parts[0]));
+        if (block.standalone)
+          return directQuestion(items.get(block.parts.at(-1)), block.title);
         const title = block.title ? `<h4>${esc(block.title)}</h4>` : "";
         if (block.rows) {
           const rows = block.rows.map(

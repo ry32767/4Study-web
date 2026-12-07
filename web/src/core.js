@@ -217,7 +217,15 @@ export function validateQuestions(input) {
       typeof shared_context !== "object" ||
       Array.isArray(shared_context) ||
       Object.keys(shared_context).some(
-        (k) => !["text", "figure", "alt", "option_count", "crops"].includes(k),
+        (k) =>
+          ![
+            "text",
+            "figure",
+            "alt",
+            "option_count",
+            "choice_texts",
+            "crops",
+          ].includes(k),
       ) ||
       (shared_context.text !== undefined &&
         (typeof shared_context.text !== "string" ||
@@ -229,6 +237,22 @@ export function validateQuestions(input) {
         (typeof shared_context.figure !== "string" ||
           shared_context.figure.length > 750000 ||
           !safeStudyImage(shared_context.figure))) ||
+      (shared_context.choice_texts !== undefined &&
+        (answer_format !== "short" ||
+          choices.length !== 0 ||
+          shared_context.option_count !== undefined ||
+          !Array.isArray(shared_context.choice_texts) ||
+          shared_context.choice_texts.length < 2 ||
+          shared_context.choice_texts.length > 30 ||
+          shared_context.choice_texts.some(
+            (choice) =>
+              typeof choice !== "string" ||
+              !choice.trim() ||
+              choice.length > 20000,
+          ) ||
+          new Set(shared_context.choice_texts).size !==
+            shared_context.choice_texts.length ||
+          !shared_context.choice_texts.includes(q.answer))) ||
       (shared_context.option_count !== undefined &&
         (!Number.isInteger(shared_context.option_count) ||
           shared_context.option_count < 2 ||
@@ -264,7 +288,8 @@ export function validateQuestions(input) {
           ))) ||
       (Object.keys(shared_context).length > 0 &&
         !shared_context.text?.trim() &&
-        !shared_context.figure)
+        !shared_context.figure &&
+        !shared_context.choice_texts)
     )
       throw new Error(
         "回答形式、共通本文、図、共通の出典参照を確認してください。",
