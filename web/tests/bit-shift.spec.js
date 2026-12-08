@@ -64,6 +64,7 @@ test("typed answers, sounds, time bonus and collectible cards", async ({
   await page.clock.install();
   await page.goto("/games/index.html");
   await page.getByRole("link", { name: /BIT SHIFT/ }).click();
+  await page.waitForURL("**/games/bit-shift/index.html", { waitUntil: "load" });
   await page.keyboard.press("c");
   await expect(page.locator("#rank-list button")).toHaveCount(6);
   await expect(page.locator("#album-art")).toHaveClass(/card-back/);
