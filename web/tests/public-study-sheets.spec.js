@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import { navigate } from "./navigation.js";
 import { objectiveAnswer } from "../src/practice.js";
 
@@ -38,13 +39,47 @@ for (const [id, layout] of Object.entries(revisedLayouts)) {
   test(`${id} keeps its registered blanks and unit exercises`, () => {
     const previous = layouts[id];
     const pack = packageAt(id, layout.version);
-    expect(pack).toEqual(packageAt(id, previous.version));
     expect(layout.version).toBe(
       catalog.find((entry) => entry.id === id).version,
     );
-    expect(layout.units.map((unit) => unit.drills)).toEqual(
-      previous.units.map((unit) => unit.drills),
-    );
+    if (id === information.id && layout.version === 4) {
+      const oldPack = packageAt(id, 3);
+      const byId = new Map(pack.questions.map((q) => [q.id, q]));
+      const keys = new Set(pack.questions.map((q) => `${q.id}@${q.version}`));
+      expect(byId.size).toBe(oldPack.questions.length);
+      for (const old of oldPack.questions) {
+        const current = byId.get(old.id);
+        const { version, ...content } = current;
+        const { version: oldVersion, ...oldContent } = old;
+        expect(version).toBe(
+          isDeepStrictEqual(content, oldContent) ? oldVersion : oldVersion + 1,
+        );
+        expect(current.blanks.map(({ id }) => id)).toEqual(
+          old.blanks.map(({ id }) => id),
+        );
+      }
+      const blanks = (sheet) =>
+        sheet.sections.map(({ items }) =>
+          items.map(({ number, blank, question }) => [
+            number,
+            blank,
+            question.split("@")[0],
+          ]),
+        );
+      expect(blanks(pack.sheet)).toEqual(blanks(oldPack.sheet));
+      const drills = (source) =>
+        source.units.map((unit) => unit.drills.map((key) => key.split("@")[0]));
+      expect(drills(layout)).toEqual(drills(previous));
+      for (const unit of layout.units)
+        expect(unit.drills.every((key) => keys.has(key))).toBe(true);
+      for (const q of pack.questions.filter(({ id }) => id.includes("-GAP-")))
+        expect(q.prompt).not.toBe("【1か所穴埋め】（　）");
+    } else {
+      expect(pack).toEqual(packageAt(id, previous.version));
+      expect(layout.units.map((unit) => unit.drills)).toEqual(
+        previous.units.map((unit) => unit.drills),
+      );
+    }
     for (const unit of layout.units) {
       const expected = unit.sections.flatMap((index) =>
         pack.sheet.sections[index].items.map((item) => item.number),
@@ -109,6 +144,58 @@ for (const entry of [information, activeWriting]) {
     await page.screenshot({ path: testInfo.outputPath("updated-recall.png") });
   });
 }
+
+test("the Information I update retains recall counts when the answer is unchanged", async ({
+  page,
+}) => {
+  const before = packageAt(information.id, 3);
+  const after = packageAt(information.id, information.version);
+  const oldQuestions = new Map(
+    before.questions.map((q) => [`${q.id}@${q.version}`, q]),
+  );
+  const newQuestions = new Map(
+    after.questions.map((q) => [`${q.id}@${q.version}`, q]),
+  );
+  const number = after.sheet.sections[0].items.find((item, index) => {
+    const old = before.sheet.sections[0].items[index];
+    return (
+      old.question !== item.question &&
+      oldQuestions.get(old.question).blanks.find(({ id }) => id === old.blank)
+        .answer ===
+        newQuestions
+          .get(item.question)
+          .blanks.find(({ id }) => id === item.blank).answer
+    );
+  }).number;
+  const packageUrl = `**/${information.id.toLowerCase()}-${information.version}.json`;
+  await page.route(packageUrl, (route) => route.fulfill({ json: before }), {
+    times: 1,
+  });
+  await page.goto(`/?worksheet=${information.id}`);
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  const pin = page.locator(`#recall-q-${number}`);
+  await pin.click();
+  await page.getByRole("button", { name: "間違えた ＋1" }).click();
+  await expect(pin.locator(".memory-count")).toHaveText("1");
+  await page.evaluate((id) => {
+    const key = Object.keys(localStorage).find((name) =>
+      name.endsWith(":demo"),
+    );
+    const data = JSON.parse(localStorage.getItem(key));
+    data.study_records.find(
+      (row) => row.record_key === id,
+    ).payload.catalogVersion = 3;
+    localStorage.setItem(key, JSON.stringify(data));
+  }, information.id);
+
+  await page.reload();
+  await page.getByRole("button", { name: "サンプルで試す" }).click();
+  await expect(pin).toHaveAttribute("data-memory-key", /@2$/);
+  await expect(pin.locator(".memory-count")).toHaveText("1");
+  await pin.click();
+  await page.getByRole("button", { name: "間違えた ＋1" }).click();
+  await expect(pin.locator(".memory-count")).toHaveText("2");
+});
 
 test("all published Active Writing ordering exercises grade the given words in order", () => {
   const { questions } = read(

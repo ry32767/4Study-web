@@ -67,7 +67,7 @@ GitHub Actions Variablesの `VITE_SUPABASE_URL` と `VITE_SUPABASE_PUBLISHABLE_K
 
 [四面楚歌・項王自刎](https://ry32767.github.io/4Study-web/?worksheet=KOBUN-SHIMENSOKA-MEMORY-20261207)は『史記』項羽本紀の語句43項目と書き下し・口語訳8項目を収録します。
 
-[授業スライド・農業](https://ry32767.github.io/4Study-web/?worksheet=GEO-AGRI-MEMORY-20261205) 第2版は、栽培種や農場経営などを比較表で表示します。情報Ⅰ第3版では通信形態や真理値表を、Active Writing第3版では総称表現や few／little を表で確認できます。Active Writingでは原本で確認した短い見出しを太字で示します。3教材の既存の空欄番号と学習記録は更新後も引き継がれます。
+[授業スライド・農業](https://ry32767.github.io/4Study-web/?worksheet=GEO-AGRI-MEMORY-20261205) 第2版は、栽培種や農場経営などを比較表で表示します。情報Ⅰ第4版では、授業プリントの定義と説明を照合し、比較する条件や具体例を補いました。図表に対応する3問の穴埋めも演習画面だけで解けます。Active Writing第3版では総称表現や few／little を表で確認できます。Active Writingでは原本で確認した短い見出しを太字で示します。3教材の既存の空欄番号と学習記録は更新後も引き継がれます。
 
 PagesのSourceはGitHub Actions。push時は検証のみ、公開はworkflow_dispatchで実施します。
 本番Supabaseの認証・RLS・端末間同期とバックアップは、各導入環境で別途確認が必要です。

@@ -2,6 +2,7 @@ import layouts from "./worksheet-layouts.json";
 import winningRecallLayout from "./winning-recall-layout.json";
 import agriRecallLayout from "./agri-recall-layout.json";
 import infoRecallLayout from "./info-recall-layout.json";
+import infoRecallThirdEdition from "./info-recall-layout-v3.json";
 import activeWritingRecallLayout from "./active-writing-recall-layout.json";
 import healthRecallLayout from "./health-recall-layout.json";
 import { keyOf } from "./core.js";
@@ -52,6 +53,8 @@ function worksheetLayout(key, version) {
   const latest = worksheetLayouts[key];
   const previous = layouts[key];
   if (latest?.version === version) return latest;
+  if (key === "INFO1-LESSON-MEMORY-20261205" && version === 3)
+    return infoRecallThirdEdition;
   if (key === scrambleSheetId && version === 2) return scrambleSecondEdition;
   if (key === healthSheetId && version === 2) return healthSecondEdition;
   return previous?.version === version ? previous : null;

@@ -102,7 +102,8 @@ export function mistakeCount(events, q, blankId) {
   return events.filter(
     (e) =>
       e.question_id === q.id &&
-      e.question_version === q.version &&
+      (e.question_version === q.version ||
+        q.previousRecall?.[e.blank_id] === e.question_version) &&
       (!blankId || e.blank_id === blankId) &&
       e.result === "wrong" &&
       !undone.has(e.id),
@@ -238,12 +239,28 @@ export function sheetData(data, state) {
           const q = verified.get(item.question);
           const b = q && recallBlanks(q, true).find((b) => b.id === item.blank);
           if (!b) return [];
+          // Revised descriptions can refer to the same recall item.
+          const previous =
+            row.record_key === "INFO1-LESSON-MEMORY-20261205" &&
+            q.version === 2 &&
+            verified.get(`${q.id}@1`);
+          const sameAnswer = previous
+            ? recallBlanks(previous, true).some(
+                (blank) => blank.id === b.id && blank.answer === b.answer,
+              )
+            : false;
           if (!coveredBlanks.has(q.id)) coveredBlanks.set(q.id, new Set());
           coveredBlanks.get(q.id).add(b.id);
           const coordinate = (v) =>
             Number.isFinite(v) && v >= 0 && v <= 100 ? v : null;
           return [
-            { ...item, x: coordinate(item.x), y: coordinate(item.y), q, b },
+            {
+              ...item,
+              x: coordinate(item.x),
+              y: coordinate(item.y),
+              q: sameAnswer ? { ...q, previousRecall: { [b.id]: 1 } } : q,
+              b,
+            },
           ];
         }),
       }));

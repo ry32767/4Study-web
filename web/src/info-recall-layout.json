@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "scopeNote": "今回のプリントは第1・2・3・5・6章。",
   "units": [
     {
@@ -25,47 +25,47 @@
         "INFO1-LESSON-MEMORY-20261205-DRILL-U1-05@1",
         "INFO1-LESSON-MEMORY-20261205-DRILL-U1-06@1",
         "INFO1-LESSON-MEMORY-20261205-DRILL-U1-07@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P3-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P3-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-1-GAP-answer-4@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-5-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P1-8-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P3-4-GAP-answer-2@2",
         "INFO1-LESSON-MEMORY-20261205-U1-P3-6-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U1-P3-6-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U1-P3-6-GAP-answer-3@1",
         "INFO1-LESSON-MEMORY-20261205-U1-P3-6-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P9-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P9-4-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-1-GAP-answer-4@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P5-5-GAP-answer-4@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P6-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P9-4-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P10-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U1-P13-1-GAP-answer-3@2",
         "INFO1-LESSON-MEMORY-20261205-U1-P13-4-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U1-P13-4-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U1-P13-4-GAP-answer-3@1"
@@ -91,7 +91,7 @@
                 "header": "row"
               },
               {
-                "parts": ["観察した事実を数字や記号にしたもの"]
+                "parts": ["事象や事柄を数字・文字・記号で表したもの"]
               }
             ],
             [
@@ -100,7 +100,9 @@
                 "header": "row"
               },
               {
-                "parts": ["データを目的に合わせて整理し意味を持たせたもの"]
+                "parts": [
+                  "データを目的に応じて整理し、意味や価値を付加したもの"
+                ]
               }
             ],
             [
@@ -109,7 +111,7 @@
                 "header": "row"
               },
               {
-                "parts": ["情報を分析・蓄積したもの"]
+                "parts": ["情報を分析し、問題解決に役立つよう蓄積したもの"]
               }
             ],
             [
@@ -118,7 +120,7 @@
                 "header": "row"
               },
               {
-                "parts": ["知識を判断や価値の創造に生かす力"]
+                "parts": ["知識をもとに価値を創造する力"]
               }
             ]
           ]
@@ -143,7 +145,7 @@
                 "header": "row"
               },
               {
-                "parts": ["人に知らせた後も手元に残る"]
+                "parts": ["情報は他者に与えても手元から消えずに残る"]
               }
             ],
             [
@@ -152,7 +154,7 @@
                 "header": "row"
               },
               {
-                "parts": ["同じものをコピーできる"]
+                "parts": ["情報は同じ内容を複製できる"]
               }
             ],
             [
@@ -161,7 +163,7 @@
                 "header": "row"
               },
               {
-                "parts": ["短時間で広く伝わる"]
+                "parts": ["情報は物に比べ短時間で広く伝えられる"]
               }
             ]
           ]
@@ -186,7 +188,7 @@
                 "header": "row"
               },
               {
-                "parts": ["生物にとって固有の意味を持つ"]
+                "parts": ["生物それぞれにとって個別の意味を持つ情報"]
               }
             ],
             [
@@ -195,7 +197,7 @@
                 "header": "row"
               },
               {
-                "parts": ["意思疎通に使う"]
+                "parts": ["人どうしのコミュニケーションで使う情報"]
               }
             ],
             [
@@ -204,7 +206,7 @@
                 "header": "row"
               },
               {
-                "parts": ["記号が意味から切り離されて扱われる"]
+                "parts": ["意味する内容から切り離され、記号だけが独立した情報"]
               }
             ]
           ]
@@ -212,22 +214,22 @@
         {
           "title": "情報を見極める",
           "parts": [
-            "情報を吟味しメディアを活用する力を",
+            "情報を多面的に分析・評価して真偽を判断し、メディアを活用して表現する力を",
             11,
-            "と呼ぶ。複数の出典を比べる方法は",
+            "という。情報の信憑性を確かめるため複数の情報を比較することが",
             12,
-            "。授業資料では内容の確からしさを",
+            "。情報の内容の正確さ・信用できる度合いを",
             13,
-            "と呼んでいる。"
+            "という。"
           ],
           "figures": []
         },
         {
           "title": "偏りが生まれる仕組み",
           "parts": [
-            "似た意見の人の間で同じ主張が反響するのは",
+            "SNSなどで似た意見の人が集まり、賛同する意見が繰り返し返ってくる現象は",
             14,
-            "。個人向けの情報選別で別の立場が見えにくくなるのは",
+            "。個人に合わせた情報選別によって、異なる価値観の情報から隔離されやすくなる現象は",
             15,
             "。"
           ],
@@ -268,7 +270,9 @@
                 "header": "row"
               },
               {
-                "parts": ["発明"]
+                "parts": [
+                  "自然法則を利用した高度な技術的思想の創作である発明を保護する権利"
+                ]
               }
             ],
             [
@@ -277,7 +281,7 @@
                 "header": "row"
               },
               {
-                "parts": ["物品の形状・構造などの考案"]
+                "parts": ["物品の形状・構造などに関する考案を保護する権利"]
               }
             ],
             [
@@ -286,7 +290,9 @@
                 "header": "row"
               },
               {
-                "parts": ["デザイン"]
+                "parts": [
+                  "物品の形状・色彩など、視覚を通じて美感を起こさせるデザインを保護する権利"
+                ]
               }
             ],
             [
@@ -295,7 +301,9 @@
                 "header": "row"
               },
               {
-                "parts": ["商品やサービスの目印"]
+                "parts": [
+                  "商品やサービスを他者のものと区別するマークを保護する権利"
+                ]
               }
             ]
           ]
@@ -303,39 +311,39 @@
         {
           "title": "著作権と人格権",
           "parts": [
-            "創作とともに権利が生じ、登録を要しない考え方は",
+            "著作物は創作と同時に権利が生じ、登録を要しない。この原則を",
             24,
-            "。公表するかを決めるのは",
+            "という。著作者人格権には、著作物を公表するか決める",
             25,
-            "、名前の表示を決めるのは",
+            "、氏名を表示するか・本名か変名かを決める",
             26,
-            "、意に反する変更を受けないのは",
+            "、意に反する改変を受けない",
             27,
-            "。"
+            "がある。"
           ],
           "figures": []
         },
         {
           "title": "引用の考え方",
           "parts": [
-            "プリントで確認する引用の条件には、引用する側とされる側の",
+            "他人の著作物を引用するとき、プリントに示された条件は、自分の著作物と引用部分の",
             28,
             "が明白であること、",
             29,
-            "が区別できること、",
+            "が明確に区別できること、",
             30,
-            "を示すことがある。"
+            "を明記すること。"
           ],
           "figures": []
         },
         {
           "title": "個人情報",
           "parts": [
-            "氏名などから特定の本人を識別できる情報を",
+            "生存する個人に関する情報で、氏名などから特定の個人を識別できるもの（他の情報と容易に照合して識別できるものを含む）や、個人識別符号を含むものを",
             31,
-            "という。取り扱いに特別な配慮を要するものは",
+            "という。不当な差別や偏見を防ぐため特に取扱いに配慮を要する個人情報を",
             32,
-            "。識別も復元もできないよう加工したものは",
+            "という。特定の個人を識別できず、元の個人情報も復元できないよう加工した情報は",
             33,
             "。"
           ],
@@ -344,9 +352,9 @@
         {
           "title": "同意の方式",
           "parts": [
-            "本人が受け入れる意思を先に示す方式は",
+            "広告やサービスの受取りについて、本人があらかじめ同意した場合に提供する方式は",
             34,
-            "、本人が拒否の意思を示せるようにする方式は",
+            "。提供を前提とし、本人が拒否を申し出る方式は",
             35,
             "。"
           ],
@@ -355,13 +363,13 @@
         {
           "title": "個人の権利",
           "parts": [
-            "私生活に関する情報の保護が",
+            "他人に知られたくない私生活上の情報に関わるのは",
             36,
-            "、顔や姿を無断で利用されない利益が",
+            "。自分の顔や姿をみだりに撮影・利用されない利益に関わるのは",
             37,
-            "、氏名・肖像などが持つ顧客吸引力の経済的な利益が",
+            "。著名人の氏名や肖像が持つ顧客吸引力の経済的価値に関わるのは",
             38,
-            "に関わる。"
+            "。"
           ],
           "figures": []
         },
@@ -385,7 +393,7 @@
                 "header": "row"
               },
               {
-                "parts": ["権限のある人だけがアクセスできる"]
+                "parts": ["許可された人だけが情報にアクセスできる性質"]
               }
             ],
             [
@@ -394,7 +402,9 @@
                 "header": "row"
               },
               {
-                "parts": ["情報が正確で改ざんされていない"]
+                "parts": [
+                  "情報が正確で、改ざんなどによって損なわれていない性質"
+                ]
               }
             ],
             [
@@ -403,7 +413,7 @@
                 "header": "row"
               },
               {
-                "parts": ["必要なとき使える"]
+                "parts": ["必要なときに情報やシステムを利用できる性質"]
               }
             ]
           ]
@@ -451,36 +461,36 @@
         "INFO1-LESSON-MEMORY-20261205-DRILL-U2-07@1",
         "INFO1-LESSON-MEMORY-20261205-U2-P1-1-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U2-P1-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P1-7-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P1-7-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U2-F15-7-GAP-answer-1@1"
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-3-GAP-answer-4@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-7-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P1-7-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P3-1-GAP-answer-4@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P15-4-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P17-4-GAP-answer-4@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-P19-4-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U2-F15-7-GAP-answer-1@2"
       ],
       "blocks": [
         {
@@ -547,7 +557,7 @@
                 "header": "row"
               },
               {
-                "parts": ["物の形などが行動を連想させる性質"]
+                "parts": ["物の形などが利用者に行動を連想させる性質"]
               }
             ],
             [
@@ -556,7 +566,7 @@
                 "header": "row"
               },
               {
-                "parts": ["操作を案内する目印"]
+                "parts": ["どのように操作すればよいかを示す手がかり・目印"]
               }
             ],
             [
@@ -565,7 +575,7 @@
                 "header": "row"
               },
               {
-                "parts": ["操作のしやすさ"]
+                "parts": ["製品やシステムの使いやすさ"]
               }
             ],
             [
@@ -574,7 +584,9 @@
                 "header": "row"
               },
               {
-                "parts": ["必要な情報への到達しやすさ"]
+                "parts": [
+                  "年齢や障害の有無などにかかわらず情報にアクセスし利用できること"
+                ]
               }
             ]
           ]
@@ -599,7 +611,7 @@
                 "header": "row"
               },
               {
-                "parts": ["既にある障壁を取り除く考え方"]
+                "parts": ["生活の中に既に存在する障壁を取り除く考え方"]
               }
             ],
             [
@@ -608,7 +620,9 @@
                 "header": "row"
               },
               {
-                "parts": ["初めから多様な人が利用しやすいように設計する考え方"]
+                "parts": [
+                  "初めからできるだけ多様な人が利用しやすいように設計する考え方"
+                ]
               }
             ]
           ]
@@ -616,28 +630,28 @@
         {
           "title": "情報量と表し方",
           "parts": [
-            "連続量による表現は",
+            "時間や値が連続的に変化する量で情報を表すのは",
             53,
-            "、離散量による表現は",
+            "、段階的な値で表すのは",
             54,
-            "。2通りを区別する単位は",
+            "。0と1の2通りを区別する情報量の単位は",
             55,
-            "で、",
+            "で、1バイトは",
             56,
-            "ビットは1バイト。"
+            "ビット。"
           ],
           "figures": []
         },
         {
           "title": "文字のデジタル化",
           "parts": [
-            "文字と番号の対応を定めるのは",
+            "文字と数値の対応を定める規則が",
             57,
-            "。26種類の文字を固定長で識別するには1文字",
+            "。英大文字26種類だけをすべて同じ長さの2進数で表すとき、1文字に必要な最小の桁数は",
             58,
-            "ビットが最小で、6文字は",
+            "ビット（2⁴＝16、2⁵＝32）。この条件で6文字を表すと",
             59,
-            "ビットになる。"
+            "ビット。"
           ],
           "figures": []
         },
@@ -661,7 +675,7 @@
                 "header": "row"
               },
               {
-                "parts": ["波形から一定間隔で値を拾う"]
+                "parts": ["アナログの波形から一定の時間間隔で値を取り出す"]
               }
             ],
             [
@@ -670,7 +684,7 @@
                 "header": "row"
               },
               {
-                "parts": ["値を決められた段階に丸める"]
+                "parts": ["取り出した値を決められた段階の値に近づける"]
               }
             ],
             [
@@ -679,7 +693,7 @@
                 "header": "row"
               },
               {
-                "parts": ["各段階をビット列にする"]
+                "parts": ["決められた段階の値を0と1のビット列で表す"]
               }
             ]
           ]
@@ -687,41 +701,41 @@
         {
           "title": "音の記録",
           "parts": [
-            "1秒当たりの波の繰り返し数は",
+            "1秒間に波が繰り返す回数を",
             63,
-            "、1回にかかる時間は",
+            "（Hz）、波が1回繰り返す時間を",
             64,
-            "。標本化周波数は、元の信号に含まれる最大周波数の",
+            "（秒）という。標本化定理では、元の信号の最大周波数の",
             65,
-            "より大きくする。"
+            "を超える周波数で標本化する。"
           ],
           "figures": []
         },
         {
           "title": "画像の記録",
           "parts": [
-            "画像を構成する最小の点は",
+            "デジタル画像を構成する最小単位は",
             66,
-            "。点の細かさは",
+            "。画像の細かさを画素数などで表す尺度は",
             67,
-            "、色や明るさを表す段階は",
+            "、色や明るさの段階は",
             68,
             "。光の三原色は",
             69,
-            "。"
+            "である。"
           ],
           "figures": []
         },
         {
           "title": "データの圧縮",
           "parts": [
-            "完全に元へ戻せる圧縮を",
+            "圧縮したデータから元のデータを完全に復元できるのは",
             70,
-            "、一部の情報を省く圧縮を",
+            "、一部の情報を失うのは",
             71,
-            "と呼ぶ。復元処理は",
+            "。圧縮データを復元する処理を",
             72,
-            "。"
+            "という。"
           ],
           "figures": []
         },
@@ -745,7 +759,7 @@
                 "header": "row"
               },
               {
-                "parts": ["同じ記号の連続回数を記録する"]
+                "parts": ["同じデータが連続する部分を、データと連続回数で表す"]
               }
             ],
             [
@@ -754,7 +768,7 @@
                 "header": "row"
               },
               {
-                "parts": ["頻度が高い記号に短い符号を割り当てる"]
+                "parts": ["出現頻度の高いデータに短い符号を割り当てる"]
               }
             ],
             [
@@ -763,7 +777,7 @@
                 "header": "row"
               },
               {
-                "parts": ["既出パターンの位置などを利用する"]
+                "parts": ["以前に現れたパターンを利用し、その位置などで表す"]
               }
             ]
           ]
@@ -799,32 +813,32 @@
         "INFO1-LESSON-MEMORY-20261205-U3-P4-1-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U3-P4-1-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U3-P4-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P4-7-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P4-7-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-3@1",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-4-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-7-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P4-7-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P7-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P8-1-GAP-answer-3@2",
         "INFO1-LESSON-MEMORY-20261205-U3-P8-4-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U3-P8-4-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U3-P11-1-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U3-P11-1-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U3-P11-1-GAP-answer-3@1",
         "INFO1-LESSON-MEMORY-20261205-U3-P11-1-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P23-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-P23-4-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U3-F12-4-GAP-answer-1@1"
+        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P12-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-P23-4-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U3-F12-4-GAP-answer-1@2"
       ],
       "blocks": [
         {
@@ -843,11 +857,11 @@
         {
           "title": "記憶とOS",
           "parts": [
-            "実行時に使う揮発性のメモリは",
+            "実行中のプログラムやデータを置くメインメモリは",
             80,
-            "、長期保存には",
+            "。電源を切ってもデータを保存するストレージは",
             81,
-            "を使う。ハードウェアの資源を管理し応用ソフトを支えるのは",
+            "。ハードウェア資源を管理し、アプリケーションを動かす基本ソフトウェアは",
             82,
             "。"
           ],
@@ -856,35 +870,35 @@
         {
           "title": "2進数と補数",
           "parts": [
-            "2進数1011を10進数で表すと",
+            "2進数1011は、1×8＋0×4＋1×2＋1×1なので、10進数では",
             83,
-            "。固定ビット幅で負の整数を表す方法の一つが",
+            "。固定された桁数で負の整数を表す方法が",
             84,
-            "で、符号付き4ビットでは1111が−1に対応する。"
+            "で、例えば符号付き4ビットの1111は−1を表す。"
           ],
           "figures": []
         },
         {
           "title": "浮動小数点数",
           "parts": [
-            "正負を表す",
+            "浮動小数点数は、正負を表す",
             85,
             "、小数点の位置に関わる",
             86,
             "、有効な数字を表す",
             87,
-            "で構成する。プリントでは単精度が32ビット、倍精度が64ビット。"
+            "で構成する。プリントでは単精度32ビット、倍精度64ビットとする。"
           ],
           "figures": []
         },
         {
           "title": "演算誤差の違い",
           "parts": [
-            "表現できる大きさを超えるのは",
+            "計算結果の絶対値が表現できる最大値を超えることを",
             88,
-            "、極めて小さく表せないのは",
+            "、0でない結果の絶対値が表現できる範囲より小さくなることを",
             89,
-            "。桁数の制限で近い値を使うと",
+            "という。表現できる桁数が限られるため近い値に置き換えると",
             90,
             "が生じる。"
           ],
@@ -1032,11 +1046,11 @@
         {
           "title": "半加算器",
           "parts": [
-            "1ビットの加算で和Sを求めるのは",
+            "半加算器で、2つの1ビット入力から和Sを求める論理演算は",
             97,
-            "、桁上がりCを求めるのは",
+            "、桁上がりCを求める論理演算は",
             98,
-            "。下位桁からの桁上がりも扱うのは",
+            "。さらに下位桁からの桁上がりも入力に含める回路は",
             99,
             "。"
           ],
@@ -1045,11 +1059,11 @@
         {
           "title": "CPUとメモリの間",
           "parts": [
-            "よく使うデータを置いて読み込みを速めるのは",
+            "CPUと主記憶装置の間で、よく使うデータを一時的に置いて読出しを速めるのは",
             100,
-            "。CPU内部で処理中の値を保持するのは",
+            "。CPU内部で処理中のデータや命令を保持するのは",
             101,
-            "。次の命令の番地を保持するのは",
+            "。次に実行する命令のメモリ上の番地を保持するのは",
             102,
             "。"
           ],
@@ -1058,11 +1072,11 @@
         {
           "title": "命令とデータの向き",
           "parts": [
-            "主記憶からレジスタへ値を移す命令は",
+            "プリントのCPU命令例では、主記憶からレジスタへ値を読み込む命令は",
             103,
-            "、レジスタから主記憶へ値を書き戻す命令は",
+            "、レジスタの値を主記憶へ書き込む命令は",
             104,
-            "。プリント中では計算途中の値をレジスタAに入れる。"
+            "。プリントの計算例では途中の値をレジスタAに保持する。"
           ],
           "figures": []
         }
@@ -1104,8 +1118,8 @@
         "INFO1-LESSON-MEMORY-20261205-U5-P3-1-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U5-P3-1-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U5-P3-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P3-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P3-4-GAP-answer-2@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P3-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P3-4-GAP-answer-2@2",
         "INFO1-LESSON-MEMORY-20261205-U5-P5-1-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U5-P5-1-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U5-P5-1-GAP-answer-3@1",
@@ -1116,21 +1130,21 @@
         "INFO1-LESSON-MEMORY-20261205-U5-P6-1-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U5-P6-1-GAP-answer-3@1",
         "INFO1-LESSON-MEMORY-20261205-U5-P6-1-GAP-answer-4@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P9-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P9-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-4@1",
+        "INFO1-LESSON-MEMORY-20261205-U5-P9-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P9-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P10-1-GAP-answer-4@2",
         "INFO1-LESSON-MEMORY-20261205-U5-P10-5-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U5-P10-5-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-3@1",
-        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-4@1"
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-1-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-3@2",
+        "INFO1-LESSON-MEMORY-20261205-U5-P13-4-GAP-answer-4@2"
       ],
       "blocks": [
         {
@@ -1188,9 +1202,9 @@
         {
           "title": "IPアドレスの区分",
           "parts": [
-            "IPv4でネットワーク部とホスト部を区別するのが",
+            "IPv4アドレスのうちネットワーク部とホスト部を区別する値は",
             118,
-            "。例として192.168.1.0/24では192.168.1.0がネットワークアドレス、192.168.1.255が",
+            "。例えば192.168.1.0/24は先頭24ビットがネットワーク部で、192.168.1.0がネットワークアドレス、ホスト部がすべて1の192.168.1.255が",
             119,
             "。"
           ],
@@ -1240,9 +1254,9 @@
         {
           "title": "仮想ネットワークと誤り検出",
           "parts": [
-            "公共のネットワーク上で仮想の専用ネットワークを構成するのは",
+            "公衆網などを利用して仮想的な専用ネットワークを構築する技術は",
             130,
-            "。ビット列に冗長な検査用ビットを付ける例は",
+            "。データ中の1の個数が偶数または奇数になるよう付け加え、誤りを検出するためのビットは",
             131,
             "。"
           ],
@@ -1251,13 +1265,13 @@
         {
           "title": "暗号と署名",
           "parts": [
-            "暗号化前のデータは",
+            "暗号化されていない元のデータは",
             132,
-            "、元に戻す操作は",
+            "、暗号化されたデータを元に戻す操作は",
             133,
-            "。Web通信の暗号化に使われるのが",
+            "。ブラウザとWebサーバ間の通信の暗号化に使われるのは",
             134,
-            "、送信者の確認や改ざん検知に使われるのが",
+            "。送信者の確認やメッセージの改ざん検知に使われるのは",
             135,
             "。"
           ],
@@ -1294,7 +1308,9 @@
                 "header": "row"
               },
               {
-                "parts": ["すべて保存する"]
+                "parts": [
+                  "対象となるデータをすべて保存する。復元にはこの保存データを使う"
+                ]
               }
             ],
             [
@@ -1303,7 +1319,9 @@
                 "header": "row"
               },
               {
-                "parts": ["直近のフル以降の変更をまとめる"]
+                "parts": [
+                  "直近のフルバックアップ以降に変更・追加されたデータを保存する。復元にはフルと最新の差分が必要"
+                ]
               }
             ],
             [
@@ -1312,7 +1330,9 @@
                 "header": "row"
               },
               {
-                "parts": ["直前のバックアップ以降の変更を積み重ねる"]
+                "parts": [
+                  "直近のバックアップ以降に変更・追加されたデータを保存する。復元にはフルと必要な増分がすべて必要"
+                ]
               }
             ]
           ]
@@ -1320,15 +1340,15 @@
         {
           "title": "関係データベース",
           "parts": [
-            "表の行は",
+            "関係データベースの表では、1件分に当たる行を",
             141,
-            "、列は",
+            "、各項目に当たる列を",
             142,
-            "。行を一意に識別するのは",
+            "という。表の各行を一意に識別する項目は",
             143,
-            "。別の表のキーを参照する列は",
+            "。別の表のキーを参照し、表同士を関連づけるための項目は",
             144,
-            "として使える。"
+            "。"
           ],
           "figures": []
         }
@@ -1354,9 +1374,9 @@
         "INFO1-LESSON-MEMORY-20261205-U6-P14-1-GAP-answer-2@1",
         "INFO1-LESSON-MEMORY-20261205-U6-P14-3-GAP-answer-1@1",
         "INFO1-LESSON-MEMORY-20261205-U6-P14-3-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U6-P14-5-GAP-answer-1@1",
-        "INFO1-LESSON-MEMORY-20261205-U6-P14-5-GAP-answer-2@1",
-        "INFO1-LESSON-MEMORY-20261205-U6-F14-7-GAP-answer-1@1"
+        "INFO1-LESSON-MEMORY-20261205-U6-P14-5-GAP-answer-1@2",
+        "INFO1-LESSON-MEMORY-20261205-U6-P14-5-GAP-answer-2@2",
+        "INFO1-LESSON-MEMORY-20261205-U6-F14-7-GAP-answer-1@2"
       ],
       "blocks": [
         {
@@ -1449,7 +1469,9 @@
                 "header": "row"
               },
               {
-                "parts": ["摂氏温度のように差に意味がある尺度"]
+                "parts": [
+                  "摂氏温度や時刻のように値の差は比較できるが、ゼロ点が任意で比に意味がない尺度"
+                ]
               }
             ],
             [
@@ -1459,7 +1481,7 @@
               },
               {
                 "parts": [
-                  "経過時間のように意味のあるゼロ点があり比も使える尺度"
+                  "長さや経過時間のように意味のあるゼロ点があり、値の差だけでなく比も比較できる尺度"
                 ]
               }
             ]
