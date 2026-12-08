@@ -16,7 +16,7 @@
         "初級60秒・中級90秒・上級120秒 → 3連続正解で＋3秒",
         "得点 ＝ 正解数 ×（75 ＋ 25 × 正答率）",
       ],
-      text: "得点計算の正答率は全問正解で1。誤答で連続記録が切れます。判定中も時計は進み、ヘルプを開いたりタブを離れたりすると一時停止します。",
+      text: "得点計算の正答率は全問正解で1。誤答で連続記録が切れます。誤答後は時計が止まり、「次の問題へ」で再開します。ヘルプを開いたりタブを離れたりすると一時停止します。",
       example:
         "画面のキーかキーボードで答えを入力し、確定を押します。Enterは確定・次の問題、Hは計算方法、Mは音の切替です。",
     },
@@ -93,7 +93,8 @@
     }
   }
   function syncClock() {
-    if (scene === "play" && !modal && !document.hidden) {
+    const reviewingMiss = answered && feedbackLeft === null;
+    if (scene === "play" && !modal && !document.hidden && !reviewingMiss) {
       if (lastTick === null) {
         lastTick = performance.now();
         ticker = setInterval(advanceClock, 100);
@@ -251,12 +252,17 @@
     const extra = streakBonus(streak);
     remaining += extra;
     paintTime();
-    feedbackLeft = hit ? 1300 : 3000;
+    feedbackLeft = hit ? 1300 : null;
+    syncClock();
     effect(hit ? (extra ? "combo" : "hit") : "miss");
     $("display").classList.add(hit ? "hit-screen" : "miss-screen");
     $("feedback").dataset.outcome = hit ? "hit" : "miss";
     $("verdict").textContent = hit ? "◎ 正解！" : "× 不正解";
-    $("bonus").textContent = extra ? streak + "連続　＋3秒" : "";
+    $("bonus").textContent = extra
+      ? streak + "連続　＋3秒"
+      : hit
+        ? ""
+        : "時計停止中";
     $("streak").textContent = streak + "連続";
     $("comparison").textContent = hit
       ? "答え　" + current.answer
@@ -305,7 +311,10 @@
   function next() {
     if (scene !== "play" || !answered || modal) return;
     advanceClock();
-    if (scene === "play" && answered) question();
+    if (scene === "play" && answered) {
+      question();
+      syncClock();
+    }
   }
   function menu() {
     show("setup");
@@ -536,6 +545,7 @@
       effect("click");
       editAnswer(k === "backspace" ? "erase" : k);
     } else if (k === "enter" && !e.target.closest("button,a,select")) {
+      if (e.repeat) return;
       e.preventDefault();
       effect("click");
       if (scene === "play") {

@@ -118,6 +118,11 @@ test("typed answers, sounds, time bonus and collectible cards", async ({
       await expect(page.locator("#streak")).toHaveText("0連続");
       await expect(page.locator("#display")).toHaveClass(/miss-screen/);
       await expect(page.locator("#comparison")).toContainText("99999");
+      const pausedTime = await page.locator("#timer").textContent();
+      await page.clock.fastForward(180000);
+      await expect(page.locator("#timer")).toHaveText(pausedTime);
+      await expect(page.locator("#comparison")).toContainText(deck[i].answer);
+      await expect(page.locator("#reason")).toBeVisible();
       expect(
         await page
           .locator("#display")
