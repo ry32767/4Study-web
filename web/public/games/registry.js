@@ -1,6 +1,15 @@
 // One directory per independent game. Register its entry page and card here.
 globalThis.arcadeGames = [
   {
+    title: "BIT SHIFT",
+    caption: "情報Ⅰの2進数アーケード",
+    description:
+      "浮動小数点やIPアドレスの答えをレトロPCに打ち込もう。60秒で何問解ける？",
+    image: "bit-shift/terminal.webp",
+    href: "bit-shift/index.html",
+    theme: "bit-shift",
+  },
+  {
     title: "LINE ATLAS",
     caption: "地理の一筆チャレンジ",
     description:

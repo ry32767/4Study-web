@@ -4,6 +4,7 @@
   for (const game of arcadeGames) {
     const link = document.createElement("a");
     link.className = "game-cover banner";
+    if (game.theme) link.classList.add(game.theme);
     link.href = game.href;
     const copy = document.createElement("div");
     copy.className = "banner-copy";

@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "public/games/bit-shift/index.html"
+        ],
+        "createdAt": "2026-12-08T14:21:36.242Z",
+        "reason": "Agent review: the picture sleeve and CRT are physical components inside the early-PC enclosure specified for BIT SHIFT; the settings use unboxed fieldsets."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "public/games/bit-shift/index.html"
+        ],
+        "createdAt": "2026-12-08T14:21:36.507Z",
+        "reason": "Agent verification: the flagged purple glow is on the shared .banner selector; this game has no .banner elements in its DOM."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "public/games/bit-shift/game.css"
+        ],
+        "createdAt": "2026-12-08T14:21:36.767Z",
+        "reason": "Agent review: both matches are the lower bevel on the selectable keyboard keys and orange Run key. The thick edge conveys physical travel in the early-PC controls."
+      }
+    ]
+  }
+}
