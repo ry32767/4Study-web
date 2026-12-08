@@ -13,7 +13,7 @@
       topic: "game",
       title: "スコアと操作",
       diagram: [
-        "制限時間 60秒 → 3連続正解で＋3秒",
+        "初級60秒・中級90秒・上級120秒 → 3連続正解で＋3秒",
         "得点 ＝ 正解数 ×（75 ＋ 25 × 正答率）",
       ],
       text: "得点計算の正答率は全問正解で1。誤答で連続記録が切れます。判定中も時計は進み、ヘルプを開いたりタブを離れたりすると一時停止します。",
@@ -58,7 +58,7 @@
     );
   let streak = 0,
     longest = 0,
-    remaining = roundMs,
+    remaining = roundMs[config.level],
     feedbackLeft = 0,
     lastTick = null,
     ticker = null;
@@ -150,6 +150,8 @@
       const button = e.target.closest("button");
       if (!button) return;
       config[key] = button.dataset[key];
+      $("round-label").textContent =
+        `${roundMs[config.level] / 1000}秒タイムアタック`;
       for (const b of $(id).children)
         b.setAttribute("aria-pressed", String(b === button));
     });
@@ -217,14 +219,14 @@
   function start() {
     draw = createDeck(config.topic, config.level);
     answers = [];
-    remaining = roundMs;
+    remaining = roundMs[config.level];
     streak = 0;
     longest = 0;
     $("disk-label").textContent =
       (TOPICS[config.topic] || "ミックス") +
       " ／ " +
       levels[config.level] +
-      " ／ 60秒";
+      ` ／ ${roundMs[config.level] / 1000}秒`;
     show("play");
     question();
     paintTime();
@@ -270,7 +272,11 @@
     stopClock();
     show("result");
     const result = summarize(answers),
-      tag = ["time60-v1", config.topic, config.level].join("/");
+      tag = [
+        `time${roundMs[config.level] / 1000}-v1`,
+        config.topic,
+        config.level,
+      ].join("/");
     const fresh = result.rank && !collected.has(result.rank.min);
     if (result.rank) {
       collected.add(result.rank.min);

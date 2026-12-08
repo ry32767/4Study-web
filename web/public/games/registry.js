@@ -4,7 +4,7 @@ globalThis.arcadeGames = [
     title: "BIT SHIFT",
     caption: "情報Ⅰの2進数アーケード",
     description:
-      "浮動小数点やIPアドレスの答えをレトロPCに打ち込もう。60秒で何問解ける？",
+      "浮動小数点やIPアドレスの答えをレトロPCに打ち込もう。制限時間内に何問解ける？",
     image: "bit-shift/terminal.webp",
     href: "bit-shift/index.html",
     theme: "bit-shift",

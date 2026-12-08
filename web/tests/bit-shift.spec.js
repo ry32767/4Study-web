@@ -136,7 +136,7 @@ test("typed answers, sounds, time bonus and collectible cards", async ({
     } else await page.keyboard.press("Enter");
   }
   await expect(page.locator("#counter")).toHaveText("第13問");
-  await page.clock.fastForward(90000);
+  await page.clock.fastForward(135000);
   await expect(page.locator("#result")).toBeVisible();
   await expect(page.locator("#solved")).toHaveText("11問");
   await expect(page.locator("#max-streak")).toHaveText("8問");
@@ -237,13 +237,13 @@ test("standalone touch keypad, editing, help, cards and expiry fit short viewpor
     await page.screenshot({ path: info.outputPath("mobile-keypad.png") });
     await page.setViewportSize({ width: 568, height: 320 });
     await fits(page);
-    await page.clock.fastForward(61000);
+    await page.clock.fastForward(121000);
     await expect(page.locator("#score")).toHaveText("0");
     await fits(page);
     await page.setViewportSize({ width: 320, height: 480 });
     await fits(page);
     await page.locator("#again").tap();
-    await page.clock.fastForward(61000);
+    await page.clock.fastForward(121000);
     await expect(page.locator("#rank")).toHaveText("タイムアップ");
     expect(errors).toEqual([]);
     expect(requests).toEqual([]);

@@ -31,7 +31,7 @@
       story: "最後の演算を終え、宇宙船は環のある惑星へ向かう。",
     },
   ];
-  const roundMs = 60000;
+  const roundMs = { easy: 60000, normal: 90000, hard: 120000 };
   const streakBonus = (streak) => (streak > 0 && streak % 3 === 0 ? 3000 : 0);
   function summarize(entries) {
     const correct = entries.filter((e) => e.hit);

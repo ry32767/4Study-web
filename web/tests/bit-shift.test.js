@@ -6,7 +6,7 @@ const { summarize, coaching, ranks, streakBonus, roundMs } =
 test("time attack rewards solved problems, accuracy and third-hit extensions", () => {
   const hit = { hit: true, skill: "mask" },
     miss = { hit: false, skill: "mask" };
-  assert.equal(roundMs, 60000);
+  assert.deepEqual(roundMs, { easy: 60000, normal: 90000, hard: 120000 });
   assert.deepEqual(
     [0, 1, 2, 3, 4, 5, 6].map(streakBonus),
     [0, 0, 0, 3000, 0, 0, 3000],
