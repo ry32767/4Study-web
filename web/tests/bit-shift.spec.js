@@ -85,7 +85,7 @@ test("typed answers, sounds, time bonus and collectible cards", async ({
   await expect
     .poll(() =>
       page.evaluate(() =>
-        sfx.some(([wave, hz]) => wave === "square" && hz !== 1568),
+        sfx.some(([wave, hz]) => wave === "sawtooth" && hz === 659),
       ),
     )
     .toBe(true);
