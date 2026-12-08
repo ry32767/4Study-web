@@ -110,7 +110,7 @@
     }
     if (scene === "play" && !modal) {
       audio.unlock();
-      audio.play();
+      audio.play(config.level);
     } else audio.pause();
   }
   function effect(name) {
