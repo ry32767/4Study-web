@@ -66,7 +66,7 @@ function verify(q) {
         end = start + size - 1;
       expected =
         q.skill === "router-if"
-          ? q.prompt.includes("割当可能な末尾")
+          ? q.prompt.includes("使える最大")
             ? end - 1
             : start + 1
           : q.prompt.includes("ネットワーク")
